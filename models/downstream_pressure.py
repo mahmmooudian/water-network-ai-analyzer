@@ -1,3 +1,4 @@
+"""
 Downstream-pressure surrogate model for Water Network AI Analyzer.
 
 This module learns:

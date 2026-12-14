@@ -1,3 +1,4 @@
+"""
 Visualization utilities for Water Network AI Analyzer.
 
 This module contains reusable matplotlib figures for:
