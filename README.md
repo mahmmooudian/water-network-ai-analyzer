@@ -2,19 +2,27 @@
 
 # 💧 Water Network AI Analyzer
 
-### Intelligent Pressure Prediction & PRV Optimization for Water Distribution Networks
+### Intelligent Pressure Prediction & Surrogate-Based PRV Optimization
 
-**Industrial AI · Machine Learning · XGBoost · Particle Swarm Optimization · WNTR / EPANET**
+**Industrial AI · Machine Learning · Optimization · Hydraulic Engineering**
 
-A desktop engineering platform that combines **leakage-safe machine learning, surrogate-based PRV optimization, and hydraulic simulation** for intelligent water-distribution analysis.
+[![CI](https://github.com/mahmmooudian/water-network-ai-analyzer/actions/workflows/ci.yml/badge.svg)](https://github.com/mahmmooudian/water-network-ai-analyzer/actions)
+![Python](https://img.shields.io/badge/Python-3.11-3776AB?logo=python&logoColor=white)
+![Tests](https://img.shields.io/badge/Tests-12%2F12_Passed-success)
+![XGBoost](https://img.shields.io/badge/ML-XGBoost-orange)
+![Optimization](https://img.shields.io/badge/Optimization-PSO-blueviolet)
+![Hydraulics](https://img.shields.io/badge/Hydraulics-WNTR%20%2F%20EPANET-blue)
+![License](https://img.shields.io/badge/License-MIT-green)
+
+An Industrial AI engineering platform integrating
+leakage-aware machine learning, surrogate-based optimization,
+and physics-based hydraulic simulation for water distribution analysis.
 
 [Overview](#overview) ·
-[Architecture](#high-level-architecture) ·
-[Machine Learning](#machine-learning-pipeline) ·
-[Optimization](#prv-optimization) ·
-[Hydraulics](#hydraulic-simulation) ·
-[Quick Start](#quick-start) ·
-[Limitations](#limitations)
+[Architecture](#system-architecture) ·
+[Results](#verified-validation-results) ·
+[Documentation](#engineering-documentation) ·
+[Quick Start](#quick-start)
 
 </div>
 
@@ -22,709 +30,221 @@ A desktop engineering platform that combines **leakage-safe machine learning, su
 
 ## Overview
 
-**Water Network AI Analyzer** is an applied Industrial AI platform designed to support data-driven analysis and decision-making in water-distribution systems.
+Water Network AI Analyzer is an applied AI research and engineering
+platform designed to support pressure prediction and optimization
+of Pressure Reducing Valve (PRV) settings.
 
-The application integrates three complementary engineering workflows:
+The platform combines three distinct analytical workflows:
 
-1. **Machine Learning** for predicting critical-point pressures.
-2. **Particle Swarm Optimization** for exploring improved Pressure Reducing Valve (PRV) settings.
-3. **WNTR / EPANET simulation** for independent physics-based hydraulic analysis.
+- Machine learning-based pressure prediction.
+- Surrogate-based Particle Swarm Optimization.
+- Independent WNTR / EPANET hydraulic simulation.
 
-The project is intentionally designed around a clear separation between **learned surrogate models** and **hydraulic simulation**.
-
-The machine-learning and optimization pipelines learn relationships from historical operational data, while the WNTR / EPANET path evaluates a physical network model when an EPANET `.inp` file is available.
-
----
-
-## Key Capabilities
-
-### Machine Learning
-
-- XGBoost regression
-- Single-output and multi-output prediction
-- Leakage-safe preprocessing
-- Distance-weighted KNN imputation
-- Fold-local IQR outlier clipping
-- Randomized hyperparameter search
-- K-Fold cross-validation
-- Hold-out evaluation
-- Feature-importance analysis
-- Model persistence with Joblib
-
-### PRV Optimization
-
-- Particle Swarm Optimization
-- Automatic PRV-variable detection
-- Dataset-derived operating bounds
-- Sequential multi-period optimization
-- Pressure-constraint penalties
-- Preferred-pressure objective
-- Stability-aware optimization
-- Historical-reference penalties
-- PSO convergence tracking
-
-### Hydraulic Analysis
-
-- WNTR network modeling
-- EPANET `.inp` loading
-- EPANET simulation through WNTR
-- Node-pressure extraction
-- Critical-node selection
-- Hydraulic-result visualization
-
-### Desktop Application
-
-- Tkinter graphical interface
-- CSV data loading
-- Automatic schema detection
-- Editable data tables
-- Model training and evaluation
-- Manual prediction
-- Actual-vs-predicted visualization
-- Feature-importance visualization
-- PRV optimization
-- Convergence visualization
-- Model save / load
-- Result export
-- Application logging
+The system is intended for engineering decision support,
+not autonomous infrastructure control.
 
 ---
 
-# High-Level Architecture
+## Engineering Highlights
+
+| Capability | Implementation |
+|---|---|
+| Predictive modeling | XGBoost regression |
+| Multi-target prediction | MultiOutputRegressor |
+| Missing-value handling | Distance-weighted KNN |
+| Outlier handling | Fold-local IQR clipping |
+| Hyperparameter tuning | RandomizedSearchCV |
+| Optimization | Particle Swarm Optimization |
+| Hydraulic analysis | WNTR / EPANET |
+| Desktop interface | Tkinter |
+| Visualization | Matplotlib |
+| Model persistence | Joblib |
+| Automated testing | Python unittest |
+| Continuous integration | GitHub Actions |
+
+---
+
+## System Architecture
 
 ```mermaid
 flowchart TD
-    A[Operational Water-Network Data] --> B[Schema Detection & Validation]
+    U[Engineering User] --> G[Desktop Application]
 
-    B --> C[Machine Learning Pipeline]
-    B --> D[PRV Optimization Pipeline]
+    G --> D[Data Management]
+    G --> M[Machine Learning]
+    G --> P[PRV Optimization]
+    G --> H[Hydraulic Simulation]
 
-    C --> E[Train / Test Split]
-    E --> F[Leakage-Safe Preprocessing]
-    F --> G[KNN Imputation]
-    G --> H[IQR Clipping]
-    H --> I[XGBoost Regression]
-    I --> J[Critical-Point Pressure Prediction]
-    J --> K[Evaluation & Diagnostics]
+    D --> M
+    M --> P
 
-    D --> L[Historical PRV Settings + Demand]
-    L --> M[Downstream Pressure Surrogate]
-    M --> N[Particle Swarm Optimization]
-    N --> O[Candidate PRV Settings]
-    O --> P[Predicted Downstream Pressure]
-    P --> Q[Critical-Point Pressure Model]
-    Q --> R[Engineering Objective]
-    R --> N
-
-    S[EPANET INP Model] --> T[WNTR]
-    T --> U[EPANET Simulator]
-    U --> V[Hydraulic Pressure Results]
+    M --> V[Visualization and Export]
+    P --> V
+    H --> V
 ```
 
-The platform contains two intentionally distinct analytical paths:
+The project maintains a clear distinction between
+data-driven predictions and physics-based hydraulic simulation.
 
-- **Data-driven AI and optimization**
-- **Physics-based hydraulic simulation**
-
-The current PSO workflow evaluates learned surrogate models rather than executing EPANET inside every optimization iteration.
+For detailed architectural documentation, see
+[System Architecture](docs/architecture.md).
 
 ---
 
-## End-to-End Workflow
+## Machine Learning Pipeline
+
+```mermaid
+flowchart TD
+    A[Raw Operational Dataset] --> B[Schema Validation]
+    B --> C[Remove Missing Targets]
+    C --> D[Train and Test Split]
+
+    D --> E[Training Pipeline]
+    E --> F[KNN Imputation]
+    F --> G[IQR Clipping]
+    G --> H[XGBoost Regression]
+    H --> I[Cross-Validation]
+    I --> J[Holdout Evaluation]
+```
+
+Preprocessing transformations are fitted within the training
+pipeline to prevent holdout statistics from influencing
+imputation and clipping thresholds.
+
+### Model Evaluation
+
+The application provides:
+
+- MAE
+- RMSE
+- R-squared
+- MAPE
+- Per-target performance
+- Feature importance
+- Actual-versus-predicted analysis
+
+---
+
+## Surrogate-Based Optimization
+
+The optimizer uses two learned relationships.
 
 ```mermaid
 flowchart LR
-    A[Load Dataset] --> B[Detect Schema]
-    B --> C[Validate Features & Targets]
-    C --> D[Train Critical-Point Model]
-    D --> E[Evaluate Model]
-    E --> F[Inspect Feature Importance]
-    F --> G[Train Downstream Surrogate]
-    G --> H[Run PSO]
-    H --> I[Analyze PRV Settings]
-    I --> J[Export Results]
+    A[PRV Settings] --> B[Downstream Model]
+    D[Demand] --> B
+
+    B --> C[Downstream Pressures]
+    C --> E[Critical Pressure Model]
+    D --> E
+
+    E --> F[Critical Pressures]
 ```
 
-Optional hydraulic analysis follows a separate workflow:
+Particle Swarm Optimization evaluates candidate PRV settings
+through the learned pressure models.
+
+```mermaid
+flowchart TD
+    A[Initialize Swarm] --> B[Candidate PRV Settings]
+    B --> C[Predict Pressures]
+    C --> D[Evaluate Objective]
+    D --> E[Update Particle Bests]
+    E --> F{Converged or Iteration Limit?}
+    F -->|No| G[Update Swarm]
+    G --> B
+    F -->|Yes| H[Best Candidate]
+```
+
+### Optimization Objectives
+
+- Pressure-range violation penalties
+- Preferred-pressure deviation
+- Sequential control stability
+- Historical reference deviation
+
+The search space is derived from historical PRV observations
+and configured operating bounds.
+
+These objectives provide engineering-aware optimization,
+but do not guarantee physical feasibility.
+
+---
+
+## Hydraulic Simulation
 
 ```mermaid
 flowchart LR
     A[EPANET INP] --> B[WNTR Network Model]
     B --> C[EPANET Simulator]
-    C --> D[Node Pressure Results]
+    C --> D[Node Pressures]
     D --> E[Engineering Visualization]
 ```
 
----
+The hydraulic simulation workflow operates independently
+from the surrogate-based optimization loop.
 
-# Machine Learning Pipeline
-
-## Leakage-Safe Preprocessing
-
-Preventing information leakage is a central design principle.
-
-```mermaid
-flowchart TD
-    A[Raw Dataset] --> B[Schema Validation]
-    B --> C[Remove Missing Targets]
-    C --> D[Train / Test Split]
-
-    D --> E[Scikit-learn Pipeline]
-    E --> F[KNN Imputer]
-    F --> G[IQR Clipper]
-    G --> H[XGBoost]
-
-    H --> I[K-Fold Cross-Validation]
-    I --> J[RandomizedSearchCV]
-    J --> K[Hold-Out Evaluation]
-```
-
-Preprocessing operations are fitted inside the machine-learning pipeline rather than on the full dataset before splitting.
-
-This prevents hold-out data from influencing:
-
-- Missing-value imputation
-- Outlier thresholds
-- Hyperparameter selection
-- Model training
+The current implementation does not execute EPANET during
+individual PSO particle evaluations.
 
 ---
 
-## Missing-Value Handling
+## Verified Validation Results
 
-Missing input features are handled using distance-weighted KNN imputation:
+### Synthetic Machine Learning and PSO Benchmark
 
-```python
-KNNImputer(
-    n_neighbors=5,
-    weights="distance"
-)
-```
-
-Target variables are not imputed.
-
-Rows with missing target values are excluded because artificially generating regression targets would compromise evaluation validity.
-
----
-
-## IQR Outlier Handling
-
-The project implements a custom scikit-learn-compatible `IQRClipper`.
-
-For each feature:
-
-```text
-IQR = Q3 - Q1
-
-Lower Bound = Q1 - 1.5 × IQR
-Upper Bound = Q3 + 1.5 × IQR
-```
-
-Values outside these limits are clipped rather than removed.
-
-Because `IQRClipper` is part of the training pipeline, its thresholds are independently fitted within each cross-validation fold.
-
----
-
-## Predictive Modeling
-
-The primary prediction model is **XGBoost Regressor**.
-
-For single-target regression:
-
-```text
-Network Features
-      │
-      ▼
-   XGBoost
-      │
-      ▼
-Target Pressure
-```
-
-For multiple pressure targets, the implementation uses:
-
-```python
-MultiOutputRegressor(
-    XGBRegressor(...)
-)
-```
-
-This allows several critical-point pressures to be predicted simultaneously.
-
----
-
-## Critical-Point Pressure Model
-
-The critical-point model learns the relationship between downstream network conditions and critical locations.
-
-```mermaid
-flowchart LR
-    A[Downstream Pressures] --> C[XGBoost Model]
-    B[Demand] --> C
-    C --> D[Critical-Point Pressures]
-```
-
-The trained model can also be reused within the optimization workflow to evaluate candidate valve configurations.
-
----
-
-## Hyperparameter Optimization
-
-Model tuning is performed using:
-
-```text
-RandomizedSearchCV
-```
-
-The search space includes parameters such as:
-
-- Number of estimators
-- Maximum tree depth
-- Learning rate
-- Subsample ratio
-- Column sampling
-- Minimum child weight
-- L1 regularization
-- L2 regularization
-
-Cross-validation uses shuffled K-Fold splitting with a fixed random seed.
-
-The current default configuration uses:
-
-```text
-5 cross-validation folds
-14 randomized search iterations
-```
-
-when sufficient training data is available.
-
----
-
-## Model Evaluation
-
-Regression performance is evaluated using complementary metrics.
-
-| Metric | Purpose |
-|---|---|
-| **MAE** | Mean absolute prediction error |
-| **RMSE** | Penalizes larger prediction errors more strongly |
-| **R²** | Measures explained variance / goodness of fit |
-| **MAPE** | Measures relative percentage error |
-
-For multi-output regression, metrics can also be analyzed independently for each target.
-
-Additional diagnostics include:
-
-- Actual vs. predicted plots
-- Feature-importance analysis
-- Per-target metrics
-- Selected hyperparameters
-- Cross-validation performance
-- Training duration
-- Hold-out evaluation
-
----
-
-# PRV Optimization
-
-The optimization engine uses **Particle Swarm Optimization (PSO)** to search for improved Pressure Reducing Valve configurations.
-
-> The PSO workflow is a **data-driven surrogate optimizer**, not a hydraulic solver.
-
-The optimization environment is built around two learned relationships.
-
----
-
-## Downstream Pressure Surrogate
-
-```mermaid
-flowchart LR
-    A[PRV Settings] --> C[XGBoost Surrogate]
-    B[Demand] --> C
-    C --> D[Predicted Downstream Pressures]
-```
-
-This model learns how historical PRV settings and system demand relate to downstream pressure.
-
----
-
-## Critical-Point Surrogate
-
-```mermaid
-flowchart LR
-    A[Predicted Downstream Pressures] --> C[Critical-Point Model]
-    B[Demand] --> C
-    C --> D[Predicted Critical Pressures]
-```
-
-Together, the two learned models create the environment evaluated by PSO.
-
----
-
-## PSO Workflow
-
-```mermaid
-flowchart TD
-    A[Initialize Particle Population] --> B[Candidate PRV Settings]
-
-    B --> C[Predict Downstream Pressures]
-    C --> D[Predict Critical Pressures]
-
-    D --> E[Evaluate Engineering Objective]
-
-    E --> F[Update Personal Best]
-    F --> G[Update Global Best]
-    G --> H[Update Velocity]
-    H --> I[Update Particle Position]
-
-    I --> J{Stop Criterion Reached?}
-    J -- No --> B
-    J -- Yes --> K[Optimized PRV Configuration]
-```
-
----
-
-## Optimization Objective
-
-The PSO objective combines several engineering considerations.
-
-### Pressure Constraints
-
-Candidate solutions are penalized when predicted pressure falls outside the configured operating range.
-
-Default range:
-
-```text
-10 ≤ Pressure ≤ 60
-```
-
-### Preferred Pressure
-
-The current default target pressure is:
-
-```text
-30
-```
-
-### Stability
-
-Large PRV-setting changes between consecutive optimization periods are penalized.
-
-This discourages unnecessarily aggressive control changes.
-
-### Historical Reference
-
-Candidate solutions can also be penalized when they deviate excessively from historically observed PRV settings.
-
-This helps keep optimization closer to realistic operating regions.
-
----
-
-## Default PSO Configuration
-
-The current configuration uses:
-
-| Parameter | Default |
+| Metric | Verified Result |
 |---|---:|
-| Particles | `36` |
-| Iterations | `70` |
-| Maximum inertia | `0.90` |
-| Minimum inertia | `0.40` |
-| Cognitive coefficient | `1.70` |
-| Social coefficient | `1.90` |
-| Velocity fraction | `0.20` |
-| Sequential periods | `24` |
+| Critical Pressure Model R-squared | 0.9720 |
+| Critical Pressure Model RMSE | 0.7371 |
+| PSO Objective Score | 0.7723 |
 
-These values are configurable and should not be interpreted as universally optimal settings.
+### Automated Engineering Validation
 
----
+| Validation Check | Result |
+|---|---|
+| Python syntax | PASS |
+| Dependency validation | PASS |
+| ML and PSO smoke test | PASS |
+| Schema detection tests | 4/4 |
+| Data preprocessing tests | 4/4 |
+| PSO unit tests | 4/4 |
+| **Total unit tests** | **12/12 passed** |
 
-## Automatic PRV Detection
+These results were obtained using deterministic synthetic
+test data, not an operational water infrastructure benchmark.
 
-PRV variables are identified from the dataset rather than from a fixed valve count.
+[Verified CI Run](https://github.com/mahmmooudian/water-network-ai-analyzer/actions/runs/49371579517)
 
-The optimization dimensionality therefore reflects the PRV-related columns actually present in the loaded data.
-
----
-
-## Data-Driven Operating Bounds
-
-Optimization bounds are derived from observed historical PRV values and constrained by configured safety limits.
-
-This creates a search region that better reflects historical system operation than assigning identical arbitrary limits to every valve.
+[Detailed Experimental Results](results/README.md)
 
 ---
 
-## Sequential Optimization
-
-The system supports sequential optimization across multiple operating periods.
-
-The default configuration uses:
-
-```text
-24 periods
-```
-
-Previous optimized settings can influence subsequent periods through the stability component of the objective.
-
----
-
-# Hydraulic Simulation
-
-The application includes physics-based hydraulic analysis using **WNTR / EPANET**.
-
-An EPANET network file can be loaded using:
-
-```python
-wntr.network.WaterNetworkModel(...)
-```
-
-and simulated through:
-
-```python
-wntr.sim.EpanetSimulator(...)
-```
-
-The resulting node-pressure time series can then be filtered, inspected, and visualized.
+## Continuous Integration
 
 ```mermaid
 flowchart LR
-    A[EPANET INP File] --> B[WNTR Network Model]
-    B --> C[EPANET Simulator]
-    C --> D[Pressure Time Series]
-    D --> E[Node Selection]
-    E --> F[Engineering Visualization]
+    A[GitHub Push] --> B[Syntax Check]
+    B --> C[Dependencies]
+    C --> D[Smoke Test]
+    D --> E[Unit Tests]
 ```
 
-### Architectural Boundary
-
-The WNTR / EPANET simulation path and the surrogate-based optimization path currently remain separate.
-
-PSO does not execute a full hydraulic simulation inside every particle evaluation.
-
-This distinction is intentional and prevents surrogate predictions from being represented as direct physics-based hydraulic optimization results.
+GitHub Actions automatically validates the application through
+source compilation, dependency checks, synthetic model execution,
+PSO evaluation and automated unit tests.
 
 ---
 
-## Dataset Schema Detection
+## Engineering Documentation
 
-The application performs semantic detection of common water-network column naming conventions.
-
-### PRV Settings
-
-Typical examples include:
-
-```text
-PRV1
-PRV_01
-PRV_Setting_1
-```
-
-### Downstream Pressure
-
-Recognized naming patterns can include:
-
-```text
-*-B
-*_B
-after_valve
-after valve
-downstream
-```
-
-Examples:
-
-```text
-PRV-01-B
-Valve1_B
-Downstream_1
-```
-
-### Critical Points
-
-Typical conventions include:
-
-```text
-J-*
-critical*
-critical_point*
-```
-
-Examples:
-
-```text
-J-101
-J-205
-Critical_Point_1
-```
-
-### Demand
-
-Supported naming conventions can include:
-
-```text
-Demand
-Deby
-Flow
-Total_Demand
-P-676
-```
-
-The legacy `P-676` convention is retained for compatibility with the original project dataset.
-
----
-
-## Desktop Application
-
-The Tkinter-based interface provides dedicated workflows for each major system component.
-
-### Data Management
-
-- Load CSV datasets
-- Inspect detected schema
-- Browse network records
-- Edit data
-- Save modified datasets
-
-### Machine Learning
-
-- Train critical-point models
-- Review evaluation metrics
-- Inspect target-level performance
-- Analyze feature importance
-- Visualize actual vs. predicted values
-- Generate manual predictions
-- Save trained models
-- Load previously trained models
-
-### Optimization
-
-- Train downstream-pressure surrogate models
-- Run Particle Swarm Optimization
-- Select optimization periods
-- Inspect optimized PRV configurations
-- Analyze predicted pressure behavior
-- Review PSO convergence
-- Export optimization results
-
-### Hydraulic Analysis
-
-- Load EPANET `.inp` files
-- Execute WNTR / EPANET simulation
-- Select network nodes
-- Analyze pressure time series
-- Visualize hydraulic results
-
----
-
-# Quick Start
-
-## 1. Clone the Repository
-
-```bash
-git clone https://github.com/mahmmooudian/water-network-ai-analyzer.git
-cd water-network-ai-analyzer
-```
-
----
-
-## 2. Create a Virtual Environment
-
-### Windows PowerShell
-
-```powershell
-python -m venv .venv
-.venv\Scripts\Activate.ps1
-```
-
-### Windows Command Prompt
-
-```cmd
-python -m venv .venv
-.venv\Scripts\activate.bat
-```
-
-### Linux / macOS
-
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
-```
-
----
-
-## 3. Install Dependencies
-
-```bash
-python -m pip install --upgrade pip
-pip install -r requirements.txt
-```
-
-The dependency file includes the primary scientific, machine-learning, optimization-support, visualization, persistence, and WNTR packages required by the project.
-
----
-
-## 4. Run the Application
-
-```bash
-python main.py
-```
-
-The desktop application will open and provide access to the available data, prediction, optimization, and hydraulic-analysis workflows.
-
----
-
-## Model Persistence
-
-Trained machine-learning pipelines can be serialized with Joblib.
-
-A persisted model stores information such as:
-
-- Trained pipeline
-- Feature names
-- Target names
-- Evaluation metrics
-
-This allows trained models to be restored without repeating the complete training workflow.
-
----
-
-## Reproducibility
-
-A fixed random seed is used across major stochastic components.
-
-Default:
-
-```text
-42
-```
-
-This random state is used by components including:
-
-- Train / test splitting
-- Cross-validation
-- Hyperparameter search
-- XGBoost
-- PSO initialization
-
-Reproducibility reduces unnecessary experimental variation, although exact results may still depend on library versions, hardware, and execution environment.
-
----
-
-# Technology Stack
-
-| Area | Technologies |
+| Document | Description |
 |---|---|
-| **Language** | Python |
-| **Machine Learning** | XGBoost, Scikit-learn |
-| **Data Processing** | Pandas, NumPy |
-| **Optimization** | Particle Swarm Optimization |
-| **Hydraulic Simulation** | WNTR, EPANET |
-| **Visualization** | Matplotlib |
-| **Desktop Interface** | Tkinter |
-| **Model Persistence** | Joblib |
-| **Configuration** | Python dataclasses |
+| [System Architecture](docs/architecture.md) | Runtime design, components, data flows and execution |
+| [Research Methodology](docs/methodology.md) | Mathematical models and experimental methodology |
+| [Architecture Decision Records](docs/adr/README.md) | 14 documented engineering decisions |
+| [Experimental Results](results/README.md) | Verified metrics, test evidence and reproducibility |
+| [Dataset Documentation](data/README.md) | Dataset structure and publication considerations |
 
 ---
 
@@ -732,132 +252,147 @@ Reproducibility reduces unnecessary experimental variation, although exact resul
 
 ```text
 water-network-ai-analyzer/
-│
+├── .github/
+│   └── workflows/
+│       └── ci.yml
 ├── data/
 ├── docs/
+│   ├── adr/
+│   │   └── README.md
+│   ├── architecture.md
+│   └── methodology.md
 ├── gui/
 ├── hydraulics/
 ├── models/
 ├── optimization/
 ├── results/
+├── tests/
+│   └── test_core.py
 ├── visualization/
-│
 ├── config.py
 ├── main.py
 ├── requirements.txt
-├── README.md
 ├── LICENSE
-└── .gitignore
+└── README.md
 ```
 
-The repository separates major responsibilities across dedicated project areas for:
+The current executable application is implemented in `main.py`.
+Separate domain modules are also maintained in the repository.
 
-- User interface
-- Machine learning
-- Optimization
-- Hydraulic analysis
-- Visualization
-- Data
-- Results
-- Documentation
+---
 
-`main.py` serves as the primary application entry point.
+## Dataset Schema
 
-`config.py` centralizes application, machine-learning, hydraulic, and optimization settings.
+Supported dataset naming conventions include:
+
+| Feature Group | Example |
+|---|---|
+| PRV settings | `PRV-1` |
+| Downstream pressure | `J-101-B` |
+| Critical pressure | `J-201` |
+| Demand | `Demand`, `P-676` |
+
+The system detects supported column patterns dynamically.
+
+Actual infrastructure datasets are not required to run
+the synthetic validation workflow.
+
+---
+
+## Quick Start
+
+### Clone the Repository
+
+```bash
+git clone https://github.com/mahmmooudian/water-network-ai-analyzer.git
+cd water-network-ai-analyzer
+```
+
+### Create a Virtual Environment
+
+Windows PowerShell:
+
+```powershell
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+```
+
+Linux / macOS:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+```
+
+### Install Dependencies
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+### Launch the Desktop Application
+
+```bash
+python main.py
+```
+
+### Run the Synthetic Smoke Test
+
+```bash
+python main.py --smoke-test
+```
+
+### Run Automated Unit Tests
+
+```bash
+python -m unittest discover -s tests -v
+```
 
 ---
 
 ## Engineering Principles
 
-### Leakage-Safe ML
-
-Preprocessing is learned only within the appropriate training context.
-
-### Reproducible Experiments
-
-Major stochastic operations use a centralized random state.
-
-### Clear Model Boundaries
-
-Surrogate prediction and physics-based simulation remain explicitly distinguished.
-
-### Engineering-Aware Optimization
-
-The optimization objective considers pressure constraints, preferred operation, control stability, and historical settings.
-
-### Transparent Evaluation
-
-Multiple metrics and diagnostic visualizations are exposed rather than relying on a single performance score.
-
-### Realistic Search Spaces
-
-PRV optimization ranges are informed by historical operation and configuration limits.
-
-### Reusable Models
-
-Trained pipelines can be persisted and reused for later prediction workflows.
-
-### Explicit Limitations
-
-The project distinguishes research decision support from validated autonomous infrastructure control.
+- Leakage-aware machine learning.
+- Reproducible experiments.
+- Transparent model evaluation.
+- Data-driven optimization bounds.
+- Explicit separation of statistical and physical models.
+- Synthetic testing for public reproducibility.
+- Confidential infrastructure data protection.
 
 ---
 
-# Limitations
+## Limitations
 
-Water Network AI Analyzer is an **applied AI and engineering research platform**, not an autonomous production control system.
+- Surrogate predictions require engineering validation.
+- PSO does not guarantee global optimality.
+- Pressure penalties do not guarantee physical feasibility.
+- Current regression validation uses shuffled data splitting.
+- Hydraulic simulation is outside the PSO evaluation loop.
+- Real-time SCADA integration is not implemented.
+- Comprehensive hydraulic and GUI integration testing
+  remains future work.
 
-Current limitations include:
-
-- Predictive performance depends on the quality, coverage, and representativeness of historical operational data.
-- Learned surrogate models require engineering validation before operational use.
-- Model calibration is dataset-specific.
-- The PSO workflow optimizes learned surrogate models rather than hydraulic equations directly.
-- WNTR / EPANET simulation is currently outside the PSO inner loop.
-- Real-time SCADA / IoT ingestion is not implemented.
-- Comprehensive automated unit and integration test coverage is not yet provided.
-- Optimized PRV configurations should be reviewed by qualified domain experts before any real infrastructure application.
-
-These limitations are documented explicitly to distinguish **research and decision-support capabilities** from **validated operational control**.
+The project is a research and decision-support platform,
+not a validated autonomous infrastructure controller.
 
 ---
 
 ## Roadmap
 
-Potential future development includes:
-
-- Direct WNTR-in-the-loop optimization
-- Automated unit and integration testing
-- Continuous integration
-- Time-series demand forecasting
-- Leak and anomaly detection
-- SCADA / IoT integration
-- Model monitoring
-- Experiment tracking
-- Web-based engineering dashboard
-- Containerized deployment
-- Benchmark datasets
-- Expanded hydraulic validation
-- Comparative optimization studies
-
----
-
-## Project Status
-
-**Active Development**
-
-The current platform provides:
-
-- Leakage-safe XGBoost modeling
-- Single-output and multi-output regression
-- Critical-pressure prediction
-- Hyperparameter optimization
-- Feature-importance analysis
-- Surrogate-based PRV optimization
-- Engineering visualization
-- Model persistence
-- Desktop interaction
-- WNTR / EPANET simulation
+- [x] Dynamic dataset schema detection
+- [x] XGBoost regression pipeline
+- [x] Multi-output prediction
+- [x] Surrogate-based PSO
+- [x] Independent hydraulic simulation
+- [x] Automated unit testing
+- [x] Continuous integration
+- [x] Engineering architecture documentation
+- [ ] Extended integration tests
+- [ ] Temporal and network-group validation
+- [ ] Uncertainty estimation
+- [ ] Physics-in-the-loop optimization
+- [ ] Real-world comparative benchmarks
 
 ---
 
@@ -865,18 +400,15 @@ The current platform provides:
 
 **Amir Mohammad Mahmoudian**
 
-AI Engineer focused on **applied AI, machine learning, optimization, intelligent infrastructure, and ML systems**.
+AI Engineer | Machine Learning | Industrial AI | Optimization
 
 [GitHub](https://github.com/mahmmooudian) ·
-[LinkedIn](https://www.linkedin.com/in/amirmohmmadmahmoudian)
-
----
+[LinkedIn](https://www.linkedin.com/in/amirmohmmadmahmoudian/) ·
+[Portfolio](https://mahmmooudian.github.io/)
 
 ## License
 
-This project is released under the **MIT License**.
-
-See [`LICENSE`](LICENSE) for details.
+This project is released under the [MIT License](LICENSE).
 
 ---
 
@@ -884,8 +416,8 @@ See [`LICENSE`](LICENSE) for details.
 
 ### Machine Learning × Optimization × Hydraulic Engineering
 
-**Building intelligent decision-support systems for real-world infrastructure.**
+Building intelligent engineering decision-support systems.
 
-If this repository is useful to your work or research, consider giving it a ⭐.
+**If you find this project useful, consider giving it a ⭐.**
 
 </div>
