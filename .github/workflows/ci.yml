@@ -69,3 +69,6 @@ jobs:
 
       - name: Run headless smoke test
         run: python main.py --smoke-test
+        
+      - name: Run automated unit tests
+        run: python -m unittest discover -s tests -v
