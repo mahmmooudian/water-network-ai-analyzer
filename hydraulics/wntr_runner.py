@@ -1,3 +1,4 @@
+"""
 WNTR / EPANET hydraulic simulation adapter.
 
 This module provides the physics-based analysis path for
