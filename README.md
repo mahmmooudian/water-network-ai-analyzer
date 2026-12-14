@@ -385,12 +385,12 @@ distance-weighted KNN imputation.
 For an observed feature j, a weighted neighbor estimate
 can be expressed as:
 
-$$
+```math
 \hat{x}_{ij}
 =
 \frac{\sum_{k\in\mathcal{N}_{i,j}}w_{ik}x_{kj}}
 {\sum_{k\in\mathcal{N}_{i,j}}w_{ik}}
-$$
+```
 
 where the weights are determined by neighbor distances.
 
@@ -412,27 +412,27 @@ differences in feature magnitudes.
 
 The IQRClipper estimates feature-specific quartiles:
 
-$$
+```math
 IQR_j=Q_{3,j}-Q_{1,j}
-$$
+```
 
 The lower threshold is:
 
-$$
+```math
 L_j=Q_{1,j}-1.5IQR_j
-$$
+```
 
 The upper threshold is:
 
-$$
+```math
 U_j=Q_{3,j}+1.5IQR_j
-$$
+```
 
 Feature observations are transformed through clipping:
 
-$$
+```math
 x'_{ij}=\min(U_j,\max(L_j,x_{ij}))
-$$
+```
 
 Unlike row-removal-based outlier filtering, clipping
 preserves the number of feature observations.
@@ -504,21 +504,21 @@ The primary predictive algorithm is XGBoost regression.
 
 Its additive tree-ensemble representation can be expressed as:
 
-$$
+```math
 \hat{y}_i=\sum_{k=1}^{K}f_k(x_i)
-$$
+```
 
 where each function represents a regression tree.
 
 A conventional regularized boosting objective is:
 
-$$
+```math
 \mathcal{L}
 =
 \sum_{i=1}^{n}l(y_i,\hat{y}_i)
 +
 \sum_{k=1}^{K}\Omega(f_k)
-$$
+```
 
 The project uses the XGBoost implementation rather than
 implementing gradient boosting from scratch.
@@ -550,11 +550,11 @@ MultiOutputRegressor(
 
 The multi-target formulation is:
 
-$$
+```math
 \hat{\mathbf{y}}
 =
 [f_1(X),f_2(X),\ldots,f_m(X)]
-$$
+```
 
 Separate estimators predict individual targets while
 sharing the prepared feature representation.
@@ -609,23 +609,23 @@ target-specific performance measurements.
 
 ### Mean Absolute Error
 
-$$
+```math
 MAE=\frac{1}{n}\sum_{i=1}^{n}|y_i-\hat{y}_i|
-$$
+```
 
 ### Root Mean Squared Error
 
-$$
+```math
 RMSE=
 \sqrt{
 \frac{1}{n}
 \sum_{i=1}^{n}(y_i-\hat{y}_i)^2
 }
-$$
+```
 
 ### Coefficient of Determination
 
-$$
+```math
 R^2=
 1-
 \frac{
@@ -633,18 +633,18 @@ R^2=
 }{
 \sum_{i=1}^{n}(y_i-\bar{y})^2
 }
-$$
+```
 
 ### Mean Absolute Percentage Error
 
-$$
+```math
 MAPE=
 \frac{100}{|S|}
 \sum_{i\in S}
 \left|
 \frac{y_i-\hat{y}_i}{y_i}
 \right|
-$$
+```
 
 where S contains target observations with non-negligible
 absolute values.
@@ -659,7 +659,7 @@ The application extracts XGBoost feature importance.
 For multi-output models, available importance vectors
 are averaged across individual trained estimators.
 
-Feature importance is an model-specific diagnostic
+Feature importance is a model-specific diagnostic
 and must not be interpreted as causal evidence.
 
 ### Regression Result Contract
@@ -689,11 +689,11 @@ Pressure Reducing Valve configurations.
 
 Let the decision vector be:
 
-$$
+```math
 \mathbf{v}
 =
 [v_1,v_2,\ldots,v_m]
-$$
+```
 
 where m is the number of detected PRV-setting variables.
 
@@ -707,11 +707,11 @@ learned pressure relationships.
 The first model predicts downstream pressures from
 historical valve settings and demand.
 
-$$
+```math
 \hat{\mathbf{p}}_d
 =
 f_{\theta}(\mathbf{v},d)
-$$
+```
 
 Inputs:
 
@@ -727,19 +727,19 @@ Outputs:
 The second model predicts critical-point pressures
 from downstream pressure estimates and demand.
 
-$$
+```math
 \hat{\mathbf{p}}_c
 =
 g_{\phi}(\hat{\mathbf{p}}_d,d)
-$$
+```
 
 The combined surrogate relationship is:
 
-$$
+```math
 \hat{\mathbf{p}}_c
 =
 g_{\phi}(f_{\theta}(\mathbf{v},d),d)
-$$
+```
 
 ```mermaid
 flowchart LR
@@ -790,7 +790,7 @@ Each particle represents a candidate PRV-setting vector.
 
 The particle velocity is updated using:
 
-$$
+```math
 \mathbf{u}_i^{t+1}
 =
 w_t\mathbf{u}_i^t
@@ -798,7 +798,7 @@ w_t\mathbf{u}_i^t
 c_1r_1(\mathbf{b}_i-\mathbf{x}_i^t)
 +
 c_2r_2(\mathbf{g}-\mathbf{x}_i^t)
-$$
+```
 
 Where:
 
@@ -812,11 +812,11 @@ Where:
 
 ### 2. Particle Position
 
-$$
+```math
 \mathbf{x}_i^{t+1}
 =
 \mathbf{x}_i^t+\mathbf{u}_i^{t+1}
-$$
+```
 
 Candidate positions are clipped to valve-specific bounds.
 
@@ -828,14 +828,14 @@ the configured fraction of the allowed search range.
 The runtime decreases inertia linearly across
 the configured optimization iterations.
 
-$$
+```math
 w_t
 =
 w_{\max}
 -
 (w_{\max}-w_{\min})
 \frac{t}{\max(1,T-1)}
-$$
+```
 
 This balances broader exploration during early iterations
 with more localized search during later iterations.
@@ -907,7 +907,7 @@ pressure-management considerations.
 
 The general objective is:
 
-$$
+```math
 J(\mathbf{v})
 =
 \lambda_1J_{\mathrm{violation}}
@@ -917,7 +917,7 @@ J(\mathbf{v})
 \lambda_3J_{\mathrm{stability}}
 +
 \lambda_4J_{\mathrm{reference}}
-$$
+```
 
 where each term represents a distinct optimization penalty.
 
@@ -925,21 +925,21 @@ where each term represents a distinct optimization penalty.
 
 For a predicted pressure p, define:
 
-$$
+```math
 e_{\mathrm{low}}
 =
 \max(p_{\min}-p,0)
-$$
+```
 
-$$
+```math
 e_{\mathrm{high}}
 =
 \max(p-p_{\max},0)
-$$
+```
 
 The aggregate penalty is:
 
-$$
+```math
 J_{\mathrm{violation}}
 =
 \frac{1}{n_p}
@@ -949,46 +949,46 @@ e_{\mathrm{low},j}^{2}
 +
 e_{\mathrm{high},j}^{2}
 \right)
-$$
+```
 
 The pressure vector includes downstream predictions
 and valid critical-pressure predictions when available.
 
 ### 2. Preferred Pressure Penalty
 
-$$
+```math
 J_{\mathrm{target}}
 =
 \frac{1}{n_p}
 \sum_{j=1}^{n_p}
 (p_j-p_{\mathrm{target}})^2
-$$
+```
 
 This term discourages unnecessarily large deviations
 from the configured preferred-pressure representation.
 
 ### 3. Sequential Stability Penalty
 
-$$
+```math
 J_{\mathrm{stability}}
 =
 \frac{1}{m}
 \sum_{j=1}^{m}
 (v_j-v_{j,t-1})^2
-$$
+```
 
 The stability penalty is applied when previous-period
 settings are available.
 
 ### 4. Historical Reference Penalty
 
-$$
+```math
 J_{\mathrm{reference}}
 =
 \frac{1}{m}
 \sum_{j=1}^{m}
 (v_j-v_{j,\mathrm{ref}})^2
-$$
+```
 
 The reference penalty discourages excessive deviation
 from historical reference settings.
@@ -1032,19 +1032,19 @@ valve-specific operating ranges.
 
 For sufficient observed values, the application calculates:
 
-$$
+```math
 q_{\mathrm{low}}=Q_{0.01}(\mathbf{v})
-$$
+```
 
-$$
+```math
 q_{\mathrm{high}}=Q_{0.99}(\mathbf{v})
-$$
+```
 
 A spread term is defined as:
 
-$$
+```math
 s=\max(q_{\mathrm{high}}-q_{\mathrm{low}},1)
-$$
+```
 
 The observed interval is expanded using a margin
 of eight percent of the estimated spread.
@@ -1634,11 +1634,11 @@ followed by a final best-candidate evaluation.
 
 A conceptual candidate evaluation count is:
 
-$$
+```math
 N_{\mathrm{eval}}
 =
 H[P(T+1)+1]
-$$
+```
 
 This excludes the cost of model training and
 additional result-processing predictions.
