@@ -37,6 +37,29 @@ def main():
         page.locator("#register-filter").select_option("all");page.locator("#asset-register").scroll_into_view_if_needed();page.screenshot(path=str(a.out/"asset_register.png"),full_page=True);page.locator("#asset-register summary").click();page.locator("#asset-picker").select_option("J-08");page.evaluate("window.scrollTo(0,0)")
         expect(page.locator("#hour-label")).to_have_text("00:00")
         page.screenshot(path=str(a.out/"monitoring_desktop.png"),full_page=True)
+        # Detailed layers and equipment inspector controls.
+        page.get_by_role("button",name="Head",exact=True).click();expect(page.locator("#metric-legend")).to_contain_text("m")
+        page.get_by_role("button",name="Demand",exact=True).click();expect(page.locator("#metric-legend")).to_contain_text("L/s")
+        page.locator("#map-values").check();expect(page.locator("#network-svg .map-value")).to_have_count(20)
+        page.screenshot(path=str(a.out/"schematic_readings.png"),full_page=False)
+        page.locator("#map-labels").uncheck();expect(page.locator("#network-svg .map-label")).to_have_count(0)
+        page.locator("#map-labels").check();page.locator("#map-values").uncheck();page.locator("#map-direction").check()
+        page.get_by_role("button",name="Pressure",exact=True).click();page.locator("#map-direction").uncheck()
+        page.get_by_role("button",name="Expand schematic").click();expect(page.locator(".graph-panel")).to_have_class("panel graph-panel expanded")
+        page.get_by_role("button",name="Restore schematic").click()
+        page.get_by_role("button",name="Connections",exact=True).click();expect(page.locator("#asset-extra .connection-row").first).to_be_visible()
+        page.locator("#asset-extra [data-asset-link]").first.click();expect(page.locator("#asset-card")).to_contain_text("Signed simulated flow")
+        page.get_by_role("button",name="Statistics",exact=True).click();expect(page.locator("#asset-extra")).to_contain_text("Std. deviation")
+        with page.expect_download() as d:page.get_by_role("link",name="Export series").click()
+        assert d.value.suggested_filename.endswith("-synthetic.csv")
+        page.locator("#asset-picker").select_option("J-08");page.get_by_role("button",name="Readings",exact=True).click()
+        page.locator("#asset-metric").select_option("demand_lps");expect(page.locator("#asset-chart-title")).to_contain_text("demand")
+        page.locator("#asset-metric").select_option("pressure_m")
+        expect(page.locator("#distribution-summary")).to_contain_text("Median:")
+        expect(page.locator("#snapshot-summary")).to_contain_text("Simulator")
+        page.locator(".analysis-heading").scroll_into_view_if_needed();page.screenshot(path=str(a.out/"network_analytics.png"),full_page=True)
+        page.locator("#network-chart").click(position={"x":150,"y":70});assert int(page.locator("#timeline-slider").input_value())>0
+        page.locator("#timeline-slider").fill("0");page.evaluate("window.scrollTo(0,0)")
         page.locator("#asset-picker").select_option("PU-01");expect(page.locator("#asset-card h3")).to_have_text("PU-01")
         expect(page.locator("#asset-card")).to_contain_text("Signed simulated flow")
         page.locator("#asset-picker").select_option("V-01");expect(page.locator("#asset-card h3")).to_have_text("V-01")
@@ -54,6 +77,12 @@ def main():
         download=info.value;assert download.suggested_filename=="evening-profile-synthetic.csv"
         page.get_by_role("button",name="Scenario comparison").click();expect(page.get_by_role("heading",name="Scenario summary")).to_be_visible()
         page.locator("#compare-b").select_option("steady-profile");expect(page.locator("#compare-body")).to_contain_text("Steady profile")
+        expect(page.get_by_role("heading",name="Asset-level comparison")).to_be_visible()
+        page.locator("#compare-asset").select_option("PU-01");expect(page.locator("#compare-metric")).to_have_value("flow_lps")
+        expect(page.locator("#compare-asset-summary")).to_contain_text("Mean difference")
+        page.locator(".asset-compare-disclosure summary").click();expect(page.locator("#compare-asset-table tbody tr")).to_have_count(25)
+        with page.expect_download() as d:page.get_by_role("link",name="Export comparison").click()
+        assert d.value.suggested_filename=="PU-01-synthetic-comparison.csv"
         page.screenshot(path=str(a.out/"scenario_comparison.png"),full_page=True)
         page.get_by_role("button",name="Model benchmark").click();expect(page.get_by_role("heading",name="Measured mean absolute error")).to_be_visible();expect(page.locator("#model-body")).to_contain_text("GraphSAGE + harmonic")
         page.locator("#model-domain").select_option("unseen");expect(page.locator("#model-body")).to_contain_text("0.4604");expect(page.get_by_role("heading",name="Frozen model estimate replay")).to_be_visible();expect(page.locator("#example-node option")).to_have_count(12);page.locator("#example-node").select_option(index=1);expect(page.locator("#example-metrics")).to_contain_text("Example MAE")
@@ -84,6 +113,6 @@ def main():
         assert not mobile_errors,mobile_errors
         browser.close()
     measurements.sort()
-    result={"status":"passed","desktop":"1440x1000","mobile":"390x844","checks":["full node/link map","asset register search and filtering","all asset types","mouse and keyboard selection","metric layer","zoom","timeline slider and replay","scenario update","CSV download","comparison","model filters","frozen example and uncertainty interval","evidence","error recovery","mobile layout"],"browser_errors":0,"request_count":50,"median_http_ms":measurements[25],"p95_http_ms":measurements[47],"scenario_response_bytes":len(body)}
+    result={"status":"passed","desktop":"1440x1000","mobile":"390x844","checks":["full node/link map","asset register search and filtering","all asset types","multi-metric layers, values and labels","expand schematic","asset connection navigation, metrics, statistics and export","network analytics and chart seek","mouse and keyboard selection","metric layer","zoom","timeline slider and replay","scenario update","CSV download","comparison and asset-level aligned CSV","model filters","frozen example and uncertainty interval","evidence","error recovery","mobile layout"],"browser_errors":0,"request_count":50,"median_http_ms":measurements[25],"p95_http_ms":measurements[47],"scenario_response_bytes":len(body)}
     (a.out/"browser_test.json").write_text(json.dumps(result,indent=2));print(json.dumps(result,indent=2))
 if __name__=="__main__":main()

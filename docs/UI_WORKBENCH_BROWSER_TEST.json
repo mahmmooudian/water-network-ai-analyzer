@@ -1,0 +1,31 @@
+{
+  "status": "passed",
+  "desktop": "1440x1000",
+  "mobile": "390x844",
+  "checks": [
+    "full node/link map",
+    "asset register search and filtering",
+    "all asset types",
+    "multi-metric layers, values and labels",
+    "expand schematic",
+    "asset connection navigation, metrics, statistics and export",
+    "network analytics and chart seek",
+    "mouse and keyboard selection",
+    "metric layer",
+    "zoom",
+    "timeline slider and replay",
+    "scenario update",
+    "CSV download",
+    "comparison and asset-level aligned CSV",
+    "model filters",
+    "frozen example and uncertainty interval",
+    "evidence",
+    "error recovery",
+    "mobile layout"
+  ],
+  "browser_errors": 0,
+  "request_count": 50,
+  "median_http_ms": 1.1163700000054178,
+  "p95_http_ms": 3.1040239999811092,
+  "scenario_response_bytes": 33453
+}
