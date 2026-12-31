@@ -1,0 +1,17 @@
+{
+  "id": "aggregate-residual-conformal-v1",
+  "phase2_protocol": "ditec-aggregate-pressure-v1",
+  "seed": 20270103,
+  "external_network": "ky10_1GB_24H",
+  "validation_split": "hash-sort per network; first 75 groups selection, remaining 75 calibration",
+  "families": ["reference", "direct_ridge", "direct_histgb", "residual_ridge", "residual_histgb", "residual_mlp"],
+  "mlp_seeds": [42, 43, 44],
+  "blend_weights": [0.25, 0.5, 1.0],
+  "transfer_selection": "minimize worst inner held-network MAE/reference MAE; then mean ratio, then prefer reference and smaller blend",
+  "known_selection": "minimize mean per-network validation MAE; calibration is held out",
+  "alpha": 0.10,
+  "uncertainty": "split conformal, scenario-max absolute error; network-stratified known, max source calibration radius for transfer; no guarantee on unseen networks",
+  "perturbations": ["clean", "feature_noise_0.15_m", "offset_0.5_m"],
+  "confirmation": "only after candidate selection on train and selection groups; reserve and external network never fit/select/calibrate; no post-confirmation retuning",
+  "scope": "public simulated aggregate-only read-only research; no control or field-performance claims"
+}

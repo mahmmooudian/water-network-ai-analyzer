@@ -1,0 +1,12 @@
+   track        network       variant      mae     rmse       r2  p95_abs     bias  row_coverage  scenario_coverage  mean_width  interval_score  groups  rows
+   state d-town_1GB_24H      selected 2.732682 2.795672 0.964680 3.809590 2.732682      0.692292              0.022    5.948151        8.699112    1000 24000
+   state d-town_1GB_24H phase2_family 2.406735 2.613728 0.969128 4.191508 2.406117      0.673458              0.486    5.593401       10.443937    1000 24000
+forecast d-town_1GB_24H      selected 0.116812 0.171330 0.999867 0.301715 0.073972      1.000000              1.000   41.954208       41.954208    1000 18000
+forecast d-town_1GB_24H phase2_family 0.209066 0.267926 0.999674 0.485103 0.095562      1.000000              1.000   40.618444       40.618444    1000 18000
+   track       partition  row_acceptance  scenario_acceptance  rows  groups    target_min  target_median  target_max  reference_median
+   state   known_reserve        1.000000                  1.0  7200     300      8.612253      58.512688  131.132370         59.307987
+   state   ky10_original        0.000083                  0.0 24000    1000 -16533.269531   -5650.107178   82.663605     -11366.612305
+   state d-town_followup        1.000000                  1.0 24000    1000     31.680872      58.608250   99.802345         61.377090
+forecast   known_reserve        1.000000                  1.0  5400     300      8.541306      57.605423  127.538689         57.561817
+forecast   ky10_original        0.000000                  0.0 18000    1000 -19847.105469   -7077.604736   82.857765      -7231.340332
+forecast d-town_followup        1.000000                  1.0 18000    1000     32.147709      58.803257   96.119614         58.856678

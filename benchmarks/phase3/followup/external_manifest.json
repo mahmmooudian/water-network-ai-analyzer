@@ -1,0 +1,39 @@
+{
+  "files": {
+    "forecast_external.parquet": {
+      "bytes": 677005,
+      "rows": 18000,
+      "sha256": "de1919b4e1b2a4328fd5d626f4e4d09e4a021ce050be90644c4c88290309898b"
+    },
+    "state_external.parquet": {
+      "bytes": 891897,
+      "rows": 24000,
+      "sha256": "94b8fa9f48b5109eccea634e33ee853ecb07f5a7b4236430cbb2cc0ca3cdd07e"
+    }
+  },
+  "note": "Unseen public simulated network; aggregate features only",
+  "qa": {
+    "affected_groups": 0,
+    "cross_scenario_exact_repeat_rows": 0,
+    "duplicate_identifiers": 0,
+    "hidden_junctions": 319,
+    "infinite_values": 0,
+    "junctions": 399,
+    "missing_values": 0,
+    "network": "d-town_1GB_24H",
+    "observed_junctions": 80,
+    "pressure_values_checked": 9576000,
+    "scenarios": 1000,
+    "sensor_hidden_intersection": 0,
+    "sensor_mask_hash": "7723635e853ca1bdde6938589c2bb3a447ed91fdd7fcee3e5c5918821e53d1a4",
+    "source_rows": 24000,
+    "steps_per_scenario": 24,
+    "within_scenario_exact_repeat_rows": 0
+  },
+  "source": {
+    "network": "d-town_1GB_24H",
+    "sha256": "81005a23cbf5fb47339f8715e1ffdb80da19e3f044d0dabf804503b0cfa630f1",
+    "size_bytes": 73466647,
+    "url": "https://huggingface.co/datasets/rugds/ditec-wdn/resolve/9a30ccd6309c03f524c0a4b5f5e6eb10b8b577c9/d-town_1GB_24H/node_pressure-0-dynamic_output.parquet"
+  }
+}

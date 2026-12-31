@@ -1,0 +1,303 @@
+{
+  "base_manifest_sha256": "cdd57973d7e1f89d083390f275894056e0d9d854dfe3d0ee99487da69587d391",
+  "phase2_protocol_hash": "f987d231555e8587d9a847bb1780f45e1c78d377afde7dd44ad8d2a5db6cacee",
+  "protocol_hash": "8cde1b57866477af671233157f2dfc5b5170c2430bbc379cfafdbc8950645d33",
+  "selection": [
+    {
+      "candidate": "residual_mlp@1",
+      "fold": "known",
+      "radii": {
+        "phase2_family": {
+          "CTOWN_1GB_24H": 0.9308733011829275,
+          "ky14_1GB_24H": 2.7967005799233178,
+          "ky5_1GB_24H": 2.146887289369417
+        },
+        "reference": {
+          "CTOWN_1GB_24H": 2.9740753173828125,
+          "ky14_1GB_24H": 2.8465042114257812,
+          "ky5_1GB_24H": 2.0622329711914062
+        },
+        "selected": {
+          "CTOWN_1GB_24H": 0.6192444643045292,
+          "ky14_1GB_24H": 1.816969795811957,
+          "ky5_1GB_24H": 1.7459709148238716
+        }
+      },
+      "source": [
+        "CTOWN_1GB_24H",
+        "ky14_1GB_24H",
+        "ky5_1GB_24H"
+      ],
+      "track": "state",
+      "variants": {
+        "phase2_family": "direct_histgb@1",
+        "reference": "reference@0",
+        "selected": "residual_mlp@1"
+      }
+    },
+    {
+      "candidate": "reference@0",
+      "fold": "lono:CTOWN_1GB_24H",
+      "radii": {
+        "phase2_family": {
+          "ky14_1GB_24H": 2.792809869417102,
+          "ky5_1GB_24H": 2.0114459204154826
+        },
+        "reference": {
+          "ky14_1GB_24H": 2.8465042114257812,
+          "ky5_1GB_24H": 2.0622329711914062
+        },
+        "selected": {
+          "ky14_1GB_24H": 2.8465042114257812,
+          "ky5_1GB_24H": 2.0622329711914062
+        }
+      },
+      "source": [
+        "ky14_1GB_24H",
+        "ky5_1GB_24H"
+      ],
+      "track": "state",
+      "variants": {
+        "phase2_family": "direct_histgb@1",
+        "reference": "reference@0",
+        "selected": "reference@0"
+      }
+    },
+    {
+      "candidate": "reference@0",
+      "fold": "lono:ky14_1GB_24H",
+      "radii": {
+        "phase2_family": {
+          "CTOWN_1GB_24H": 1.0382982110163255,
+          "ky5_1GB_24H": 2.035148366693761
+        },
+        "reference": {
+          "CTOWN_1GB_24H": 2.9740753173828125,
+          "ky5_1GB_24H": 2.0622329711914062
+        },
+        "selected": {
+          "CTOWN_1GB_24H": 2.9740753173828125,
+          "ky5_1GB_24H": 2.0622329711914062
+        }
+      },
+      "source": [
+        "CTOWN_1GB_24H",
+        "ky5_1GB_24H"
+      ],
+      "track": "state",
+      "variants": {
+        "phase2_family": "direct_histgb@1",
+        "reference": "reference@0",
+        "selected": "reference@0"
+      }
+    },
+    {
+      "candidate": "reference@0",
+      "fold": "lono:ky5_1GB_24H",
+      "radii": {
+        "phase2_family": {
+          "CTOWN_1GB_24H": 0.9702410410136793,
+          "ky14_1GB_24H": 3.076605752791295
+        },
+        "reference": {
+          "CTOWN_1GB_24H": 2.9740753173828125,
+          "ky14_1GB_24H": 2.8465042114257812
+        },
+        "selected": {
+          "CTOWN_1GB_24H": 2.9740753173828125,
+          "ky14_1GB_24H": 2.8465042114257812
+        }
+      },
+      "source": [
+        "CTOWN_1GB_24H",
+        "ky14_1GB_24H"
+      ],
+      "track": "state",
+      "variants": {
+        "phase2_family": "direct_histgb@1",
+        "reference": "reference@0",
+        "selected": "reference@0"
+      }
+    },
+    {
+      "candidate": "reference@0",
+      "fold": "external",
+      "radii": {
+        "phase2_family": {
+          "CTOWN_1GB_24H": 0.9308733011829275,
+          "ky14_1GB_24H": 2.7967005799233178,
+          "ky5_1GB_24H": 2.146887289369417
+        },
+        "reference": {
+          "CTOWN_1GB_24H": 2.9740753173828125,
+          "ky14_1GB_24H": 2.8465042114257812,
+          "ky5_1GB_24H": 2.0622329711914062
+        },
+        "selected": {
+          "CTOWN_1GB_24H": 2.9740753173828125,
+          "ky14_1GB_24H": 2.8465042114257812,
+          "ky5_1GB_24H": 2.0622329711914062
+        }
+      },
+      "source": [
+        "CTOWN_1GB_24H",
+        "ky14_1GB_24H",
+        "ky5_1GB_24H"
+      ],
+      "track": "state",
+      "variants": {
+        "phase2_family": "direct_histgb@1",
+        "reference": "reference@0",
+        "selected": "reference@0"
+      }
+    },
+    {
+      "candidate": "residual_mlp@1",
+      "fold": "known",
+      "radii": {
+        "phase2_family": {
+          "CTOWN_1GB_24H": 0.388939325008252,
+          "ky14_1GB_24H": 4.531868947621099,
+          "ky5_1GB_24H": 20.309221884913498
+        },
+        "reference": {
+          "CTOWN_1GB_24H": 0.19433212280273438,
+          "ky14_1GB_24H": 5.335849761962891,
+          "ky5_1GB_24H": 20.97710418701172
+        },
+        "selected": {
+          "CTOWN_1GB_24H": 0.27901269506829607,
+          "ky14_1GB_24H": 4.252012078616659,
+          "ky5_1GB_24H": 18.108644874192258
+        }
+      },
+      "source": [
+        "CTOWN_1GB_24H",
+        "ky14_1GB_24H",
+        "ky5_1GB_24H"
+      ],
+      "track": "forecast",
+      "variants": {
+        "phase2_family": "direct_ridge@1",
+        "reference": "reference@0",
+        "selected": "residual_mlp@1"
+      }
+    },
+    {
+      "candidate": "residual_ridge@1",
+      "fold": "lono:CTOWN_1GB_24H",
+      "radii": {
+        "phase2_family": {
+          "ky14_1GB_24H": 4.451750033573788,
+          "ky5_1GB_24H": 20.215712207968437
+        },
+        "reference": {
+          "ky14_1GB_24H": 5.335849761962891,
+          "ky5_1GB_24H": 20.97710418701172
+        },
+        "selected": {
+          "ky14_1GB_24H": 4.844541700107811,
+          "ky5_1GB_24H": 20.633760250327814
+        }
+      },
+      "source": [
+        "ky14_1GB_24H",
+        "ky5_1GB_24H"
+      ],
+      "track": "forecast",
+      "variants": {
+        "phase2_family": "direct_ridge@1",
+        "reference": "reference@0",
+        "selected": "residual_ridge@1"
+      }
+    },
+    {
+      "candidate": "reference@0",
+      "fold": "lono:ky14_1GB_24H",
+      "radii": {
+        "phase2_family": {
+          "CTOWN_1GB_24H": 0.4531199959204457,
+          "ky5_1GB_24H": 20.137869664620716
+        },
+        "reference": {
+          "CTOWN_1GB_24H": 0.19433212280273438,
+          "ky5_1GB_24H": 20.97710418701172
+        },
+        "selected": {
+          "CTOWN_1GB_24H": 0.19433212280273438,
+          "ky5_1GB_24H": 20.97710418701172
+        }
+      },
+      "source": [
+        "CTOWN_1GB_24H",
+        "ky5_1GB_24H"
+      ],
+      "track": "forecast",
+      "variants": {
+        "phase2_family": "direct_ridge@1",
+        "reference": "reference@0",
+        "selected": "reference@0"
+      }
+    },
+    {
+      "candidate": "reference@0",
+      "fold": "lono:ky5_1GB_24H",
+      "radii": {
+        "phase2_family": {
+          "CTOWN_1GB_24H": 0.288134974872321,
+          "ky14_1GB_24H": 4.817619303543708
+        },
+        "reference": {
+          "CTOWN_1GB_24H": 0.19433212280273438,
+          "ky14_1GB_24H": 5.335849761962891
+        },
+        "selected": {
+          "CTOWN_1GB_24H": 0.19433212280273438,
+          "ky14_1GB_24H": 5.335849761962891
+        }
+      },
+      "source": [
+        "CTOWN_1GB_24H",
+        "ky14_1GB_24H"
+      ],
+      "track": "forecast",
+      "variants": {
+        "phase2_family": "direct_ridge@1",
+        "reference": "reference@0",
+        "selected": "reference@0"
+      }
+    },
+    {
+      "candidate": "reference@0",
+      "fold": "external",
+      "radii": {
+        "phase2_family": {
+          "CTOWN_1GB_24H": 0.388939325008252,
+          "ky14_1GB_24H": 4.531868947621099,
+          "ky5_1GB_24H": 20.309221884913498
+        },
+        "reference": {
+          "CTOWN_1GB_24H": 0.19433212280273438,
+          "ky14_1GB_24H": 5.335849761962891,
+          "ky5_1GB_24H": 20.97710418701172
+        },
+        "selected": {
+          "CTOWN_1GB_24H": 0.19433212280273438,
+          "ky14_1GB_24H": 5.335849761962891,
+          "ky5_1GB_24H": 20.97710418701172
+        }
+      },
+      "source": [
+        "CTOWN_1GB_24H",
+        "ky14_1GB_24H",
+        "ky5_1GB_24H"
+      ],
+      "track": "forecast",
+      "variants": {
+        "phase2_family": "direct_ridge@1",
+        "reference": "reference@0",
+        "selected": "reference@0"
+      }
+    }
+  ]
+}

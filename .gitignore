@@ -66,3 +66,10 @@ dist/
 # Aggregated data is delivered separately; reserved labels are not committed.
 benchmarks/phase2/*.parquet
 !results/phase2/*.json
+
+# Phase 3 confirmation data remains separate from source distribution.
+!benchmarks/phase3/*.json
+benchmarks/phase3/*.parquet
+!results/phase3/*.json
+!benchmarks/phase3/followup/*.json
+benchmarks/phase3/followup/*.parquet

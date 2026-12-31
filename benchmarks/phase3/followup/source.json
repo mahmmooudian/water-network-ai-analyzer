@@ -1,0 +1,8 @@
+[
+  {
+    "network": "d-town_1GB_24H",
+    "sha256": "81005a23cbf5fb47339f8715e1ffdb80da19e3f044d0dabf804503b0cfa630f1",
+    "size_bytes": 73466647,
+    "url": "https://huggingface.co/datasets/rugds/ditec-wdn/resolve/9a30ccd6309c03f524c0a4b5f5e6eb10b8b577c9/d-town_1GB_24H/node_pressure-0-dynamic_output.parquet"
+  }
+]

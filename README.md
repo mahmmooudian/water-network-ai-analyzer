@@ -1,8 +1,8 @@
 # Water Network AI Analyzer V2
 
-### Hydraulic Intelligence Research Workbench · Phase 2 Benchmark
+### Hydraulic Intelligence Research Workbench · Phase 3 Scientific Validation
 
-> **Status: development checkpoint (2.0.0a2).** The canonical runtime is modular; a separate public benchmark and leakage-aware evaluation path have been implemented. This is an offline research application, not a controller, verified hydraulic optimization system, or field-certified decision aid.
+> **Status: development checkpoint (2.0.0a3).** The canonical runtime is modular; a separate public benchmark and leakage-aware evaluation path have been implemented. This is an offline research application, not a controller, verified hydraulic optimization system, or field-certified decision aid.
 
 **Author:** Amir Mohammad Mahmoudian
 **Baseline:** v1 repository commit `8dab7d7e61344fde53101f5a8055da11b15b3741`
@@ -29,7 +29,7 @@ water_network_ai/
   cli.py             Application entry point and reproducible synthetic smoke test
 ```
 
-The old duplicate modular source is preserved in `legacy/v1_modular/` for reference only. The original V1 commit and main branch are untouched during the Phase 2 checkpoint. `main.py` is a thin compatibility entry point.
+The old duplicate modular source is preserved in `legacy/v1_modular/` for reference only. The original V1 commit and main branch are untouched during the Phase 3 checkpoint. `main.py` is a thin compatibility entry point.
 
 ## Install and run
 
@@ -99,3 +99,20 @@ python -m unittest discover -s tests -v
 ```
 
 The source download is approximately 222 MB. Raw archives are intentionally not included, and blind-reserve rows are not evaluated. Alternatively, install the separately delivered aggregate benchmark data in `benchmarks/phase2/` (manifests and the two `*_benchmark.parquet` files). The protocol and derived-file checksums are verified before fitting. All Phase 2 model metrics and group-level evidence are preserved in `results/phase2/`.
+
+## Phase 3: transfer robustness and uncertainty
+
+The Phase 3 checkpoint evaluates a residual-learning candidate suite for two aggregate targets. Models are chosen using scenario-disjoint selection data; independent calibration scenarios create scenario-level split-conformal intervals. For unseen-network transfer, nested held-source validation chooses the candidate or conservatively retains the simple reference. See [Phase 3 research report](docs/PHASE3_VALIDATION.md).
+
+```bash
+# Phase 2 prepared files must be available; pristine reserve files stay separate.
+python -m water_network_ai.benchmark.phase3 prepare-external --raw data/benchmark_raw/ky10_1GB_24H.parquet
+python -m water_network_ai.benchmark.phase3 freeze
+python -m water_network_ai.benchmark.phase3 evaluate
+```
+
+The external shard is specified in `protocol/phase3_sources.json`; fetch via the existing verified fetch entry point with that source manifest. CPU use is intentional; cap BLAS/OpenMP threads at 2 for reproducibility. Model selection and calibration are frozen before reserve/external evaluation; a changed frozen result fails closed. Forecasting requires previously measured whole-network aggregate observations (not only sparse sensors).
+
+The future monitoring UI should visualize simulated asset classes, time-series playback, uncertainty and data quality coherently. No live connection or actuation is implemented. Node-level graph learning requires a separately validated graph/measurement protocol; aggregate results cannot establish node-level validity.
+
+**External transfer caveat.** The original external ky10 simulated shard contains implausibly extreme finite aggregate pressure values and completely failed clean scenario coverage. A separately frozen D-town follow-up retained the original policy and revealed severe state-interval miscalibration even for inputs within the train-only empirical envelope. The support diagnostic flags gross shifts; it does not establish reliability or replace target-domain validation. See the Phase 3 report and `results/phase3/support_diagnostics.csv`.

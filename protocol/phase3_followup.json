@@ -1,0 +1,10 @@
+{
+  "id":"phase3-ood-followup-v1",
+  "reason":"After frozen ky10 evaluation disclosed extreme source aggregates, retain that result and independently check a second new public simulation network without model retuning.",
+  "new_network":"d-town_1GB_24H",
+  "source_selection":"D-town selected by distinct benchmark family/name and small public shard size; no pressure values or outcomes consulted.",
+  "original_frozen_selection_sha256":"de7c9bf18d865cc79808162fa5e80dc6053f69cbd08447884bcb9baf89a8b8ad",
+  "support_guard":"Exploratory, fit on original training-only feature minima/maxima padded by 10 percent of observed range per feature; any outside feature flags row, any flagged row flags scenario. Flagged intervals not to be interpreted as trusted. No threshold tuning on ky10 or D-town.",
+  "evaluation":"Score unchanged external reference policy and refitted original phase2-family control; apply unchanged source radii. Report all metrics including rejected rows and separately support acceptance. No operational inference.",
+  "source":{"network":"d-town_1GB_24H","url":"https://huggingface.co/datasets/rugds/ditec-wdn/resolve/9a30ccd6309c03f524c0a4b5f5e6eb10b8b577c9/d-town_1GB_24H/node_pressure-0-dynamic_output.parquet","size_bytes":73466647,"sha256":"81005a23cbf5fb47339f8715e1ffdb80da19e3f044d0dabf804503b0cfa630f1"}
+}
