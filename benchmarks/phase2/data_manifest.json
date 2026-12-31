@@ -1,0 +1,108 @@
+{
+  "files": {
+    "forecast_benchmark.parquet": {
+      "bytes": 1836081,
+      "rows": 48600,
+      "sha256": "6d73e9cf0eabcaaa4def82915a0d81f1e0f6fb831ceb0bdf0ac44fb065d63200"
+    },
+    "forecast_reserve.parquet": {
+      "bytes": 201378,
+      "rows": 5400,
+      "sha256": "49156d12bacb227c9d59704b5544b886d9e9934f93b0cd5c426cab637f0e72d1"
+    },
+    "state_benchmark.parquet": {
+      "bytes": 2435340,
+      "rows": 64800,
+      "sha256": "5a9e034522ab3a6faf45cd15d8936928d0fea4b6f255e0c507db441d1588b580"
+    },
+    "state_reserve.parquet": {
+      "bytes": 264562,
+      "rows": 7200,
+      "sha256": "65ac1534e14b3e7630e27c0e00496b2fc9ce2544e55d190b1108fb258aa10367"
+    }
+  },
+  "forecast_window_count": 54000,
+  "note": "Public simulated aggregate junction pressure; no raw node labels, topology or actual operating data shipped.",
+  "observation_count": 72000,
+  "protocol_hash": "f987d231555e8587d9a847bb1780f45e1c78d377afde7dd44ad8d2a5db6cacee",
+  "protocol_id": "ditec-aggregate-pressure-v1",
+  "qa": [
+    {
+      "affected_groups": 0,
+      "cross_scenario_exact_repeat_rows": 0,
+      "duplicate_identifiers": 0,
+      "hidden_junctions": 310,
+      "infinite_values": 0,
+      "junctions": 388,
+      "missing_values": 0,
+      "network": "CTOWN_1GB_24H",
+      "observed_junctions": 78,
+      "pressure_values_checked": 9312000,
+      "scenarios": 1000,
+      "sensor_hidden_intersection": 0,
+      "sensor_mask_hash": "a50b038e41a4ef2d6c941a0bb14d7803255ce7f6b775921c4165eee2f86d5a17",
+      "source_rows": 24000,
+      "steps_per_scenario": 24,
+      "within_scenario_exact_repeat_rows": 0
+    },
+    {
+      "affected_groups": 0,
+      "cross_scenario_exact_repeat_rows": 0,
+      "duplicate_identifiers": 0,
+      "hidden_junctions": 301,
+      "infinite_values": 0,
+      "junctions": 377,
+      "missing_values": 0,
+      "network": "ky14_1GB_24H",
+      "observed_junctions": 76,
+      "pressure_values_checked": 9048000,
+      "scenarios": 1000,
+      "sensor_hidden_intersection": 0,
+      "sensor_mask_hash": "e39edb48da3c6ae7bb194542ef5b989a4356bc0f38e3e2c4f9f62696381bddc0",
+      "source_rows": 24000,
+      "steps_per_scenario": 24,
+      "within_scenario_exact_repeat_rows": 0
+    },
+    {
+      "affected_groups": 0,
+      "cross_scenario_exact_repeat_rows": 0,
+      "duplicate_identifiers": 0,
+      "hidden_junctions": 336,
+      "infinite_values": 0,
+      "junctions": 420,
+      "missing_values": 0,
+      "network": "ky5_1GB_24H",
+      "observed_junctions": 84,
+      "pressure_values_checked": 10080000,
+      "scenarios": 1000,
+      "sensor_hidden_intersection": 0,
+      "sensor_mask_hash": "bcf45366b7e0c24f6daa570839eedd9acb556691aa9e8351b0acc148c6fc50dd",
+      "source_rows": 24000,
+      "steps_per_scenario": 24,
+      "within_scenario_exact_repeat_rows": 0
+    }
+  ],
+  "source_license": "CC BY 4.0",
+  "source_revision": "9a30ccd6309c03f524c0a4b5f5e6eb10b8b577c9",
+  "sources": [
+    {
+      "network": "CTOWN_1GB_24H",
+      "sha256": "a0cdd566a9ad605b0ea7121896a47e6187b0c603ce577e1933289aa713f28518",
+      "size_bytes": 72210310,
+      "url": "https://huggingface.co/datasets/rugds/ditec-wdn/resolve/9a30ccd6309c03f524c0a4b5f5e6eb10b8b577c9/CTOWN_1GB_24H/node_pressure-0-dynamic_output.parquet"
+    },
+    {
+      "network": "ky14_1GB_24H",
+      "sha256": "cc3cbc673bb687b67cc43b689decbd7356caae247af0880e686b50df67345fe5",
+      "size_bytes": 70999983,
+      "url": "https://huggingface.co/datasets/rugds/ditec-wdn/resolve/9a30ccd6309c03f524c0a4b5f5e6eb10b8b577c9/ky14_1GB_24H/node_pressure-0-dynamic_output.parquet"
+    },
+    {
+      "network": "ky5_1GB_24H",
+      "sha256": "7f06fd98be97beef89a6668e38c48c586d46c318dccde58cce951b0848b8f2c8",
+      "size_bytes": 78729103,
+      "url": "https://huggingface.co/datasets/rugds/ditec-wdn/resolve/9a30ccd6309c03f524c0a4b5f5e6eb10b8b577c9/ky5_1GB_24H/node_pressure-0-dynamic_output.parquet"
+    }
+  ],
+  "split_hash": "19dd6c6c3238318ddca8acb14a0fba67486e38209bca5c0d40ac365e3c31f9f8"
+}

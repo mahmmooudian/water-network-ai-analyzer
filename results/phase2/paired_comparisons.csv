@@ -1,0 +1,9 @@
+track,fold,candidate,scenario_groups,candidate_mae,reference_mae,delta_mae_candidate_minus_reference,delta_ci_lo,delta_ci_hi,note
+forecast,leave_network_out:CTOWN_1GB_24H,ridge,150,0.220518477,0.0580259818,0.162492496,0.143347741,0.179892452,"descriptive paired scenario bootstrap, conditional on benchmark networks"
+forecast,leave_network_out:ky14_1GB_24H,histgb,150,0.878953257,0.750347762,0.128605496,0.0382553432,0.2074014,"descriptive paired scenario bootstrap, conditional on benchmark networks"
+forecast,leave_network_out:ky5_1GB_24H,ridge,150,1.61228147,1.90531189,-0.293030418,-0.348924411,-0.24858847,"descriptive paired scenario bootstrap, conditional on benchmark networks"
+forecast,scenario_grouped,ridge,450,0.765273568,0.904561876,-0.139288308,-0.162018872,-0.116202213,"descriptive paired scenario bootstrap, conditional on benchmark networks"
+state,leave_network_out:CTOWN_1GB_24H,histgb,150,3.48024976,2.27783354,1.20241622,1.03826245,1.36935101,"descriptive paired scenario bootstrap, conditional on benchmark networks"
+state,leave_network_out:ky14_1GB_24H,histgb,150,0.782378408,0.681998157,0.100380251,0.0467891459,0.153852814,"descriptive paired scenario bootstrap, conditional on benchmark networks"
+state,leave_network_out:ky5_1GB_24H,ridge,150,0.848682259,0.648254632,0.200427626,0.149066685,0.252338186,"descriptive paired scenario bootstrap, conditional on benchmark networks"
+state,scenario_grouped,histgb,450,0.543207667,1.20269544,-0.659487775,-0.689063543,-0.631702424,"descriptive paired scenario bootstrap, conditional on benchmark networks"

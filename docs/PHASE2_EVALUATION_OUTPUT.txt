@@ -1,0 +1,74 @@
+state    scenario_grouped                     train_mean seed=None val MAE=18.09942 test MAE=18.32540
+state    scenario_grouped                     reference  seed=None val MAE=1.22090 test MAE=1.20270
+state    scenario_grouped                     ridge      seed=None val MAE=0.55890 test MAE=0.55725
+state    scenario_grouped                     histgb     seed=None val MAE=0.53344 test MAE=0.54321
+state    scenario_grouped                     xgb        seed=42   val MAE=0.56176 test MAE=0.55648
+state    scenario_grouped                     xgb        seed=43   val MAE=0.56950 test MAE=0.56397
+state    scenario_grouped                     xgb        seed=44   val MAE=0.56426 test MAE=0.55593
+state    leave_network_out:CTOWN_1GB_24H      train_mean seed=None val MAE=20.87077 test MAE=13.77044
+state    leave_network_out:CTOWN_1GB_24H      reference  seed=None val MAE=0.67178 test MAE=2.27783
+state    leave_network_out:CTOWN_1GB_24H      ridge      seed=None val MAE=0.64799 test MAE=2.49899
+state    leave_network_out:CTOWN_1GB_24H      histgb     seed=None val MAE=0.61075 test MAE=3.48025
+state    leave_network_out:CTOWN_1GB_24H      xgb        seed=42   val MAE=0.61815 test MAE=3.51775
+state    leave_network_out:CTOWN_1GB_24H      xgb        seed=43   val MAE=0.63218 test MAE=3.80973
+state    leave_network_out:CTOWN_1GB_24H      xgb        seed=44   val MAE=0.62266 test MAE=3.74808
+state    leave_network_out:ky14_1GB_24H       train_mean seed=None val MAE=16.99608 test MAE=22.10009
+state    leave_network_out:ky14_1GB_24H       reference  seed=None val MAE=1.45020 test MAE=0.68200
+state    leave_network_out:ky14_1GB_24H       ridge      seed=None val MAE=0.46896 test MAE=0.66778
+state    leave_network_out:ky14_1GB_24H       histgb     seed=None val MAE=0.46014 test MAE=0.78238
+state    leave_network_out:ky14_1GB_24H       xgb        seed=42   val MAE=0.48278 test MAE=0.80182
+state    leave_network_out:ky14_1GB_24H       xgb        seed=43   val MAE=0.47068 test MAE=0.83262
+state    leave_network_out:ky14_1GB_24H       xgb        seed=44   val MAE=0.47676 test MAE=0.79137
+state    leave_network_out:ky5_1GB_24H        train_mean seed=None val MAE=15.33939 test MAE=23.84350
+state    leave_network_out:ky5_1GB_24H        reference  seed=None val MAE=1.54073 test MAE=0.64825
+state    leave_network_out:ky5_1GB_24H        ridge      seed=None val MAE=0.49577 test MAE=0.84868
+state    leave_network_out:ky5_1GB_24H        histgb     seed=None val MAE=0.51044 test MAE=2.05896
+state    leave_network_out:ky5_1GB_24H        xgb        seed=42   val MAE=0.53637 test MAE=1.84550
+state    leave_network_out:ky5_1GB_24H        xgb        seed=43   val MAE=0.54635 test MAE=1.88958
+state    leave_network_out:ky5_1GB_24H        xgb        seed=44   val MAE=0.55507 test MAE=2.03511
+forecast scenario_grouped                     train_mean seed=None val MAE=17.48706 test MAE=18.00497
+forecast scenario_grouped                     reference  seed=None val MAE=1.04100 test MAE=0.90456
+forecast scenario_grouped                     ridge      seed=None val MAE=0.86727 test MAE=0.76527
+forecast scenario_grouped                     histgb     seed=None val MAE=0.89087 test MAE=0.80855
+forecast scenario_grouped                     xgb        seed=42   val MAE=0.94400 test MAE=0.86758
+forecast scenario_grouped                     xgb        seed=43   val MAE=0.94819 test MAE=0.86614
+forecast scenario_grouped                     xgb        seed=44   val MAE=0.97589 test MAE=0.89716
+forecast leave_network_out:CTOWN_1GB_24H      train_mean seed=None val MAE=19.86613 test MAE=14.10161
+forecast leave_network_out:CTOWN_1GB_24H      reference  seed=None val MAE=1.53335 test MAE=0.05803
+forecast leave_network_out:CTOWN_1GB_24H      ridge      seed=None val MAE=1.24041 test MAE=0.22052
+forecast leave_network_out:CTOWN_1GB_24H      histgb     seed=None val MAE=1.25936 test MAE=0.26482
+forecast leave_network_out:CTOWN_1GB_24H      xgb        seed=42   val MAE=1.33677 test MAE=0.26115
+forecast leave_network_out:CTOWN_1GB_24H      xgb        seed=43   val MAE=1.34748 test MAE=0.26583
+forecast leave_network_out:CTOWN_1GB_24H      xgb        seed=44   val MAE=1.37668 test MAE=0.28422
+forecast leave_network_out:ky14_1GB_24H       train_mean seed=None val MAE=16.51547 test MAE=21.18691
+forecast leave_network_out:ky14_1GB_24H       reference  seed=None val MAE=1.21555 test MAE=0.75035
+forecast leave_network_out:ky14_1GB_24H       ridge      seed=None val MAE=1.07008 test MAE=0.60454
+forecast leave_network_out:ky14_1GB_24H       histgb     seed=None val MAE=1.04965 test MAE=0.87895
+forecast leave_network_out:ky14_1GB_24H       xgb        seed=42   val MAE=1.10188 test MAE=0.85261
+forecast leave_network_out:ky14_1GB_24H       xgb        seed=43   val MAE=1.10604 test MAE=0.85515
+forecast leave_network_out:ky14_1GB_24H       xgb        seed=44   val MAE=1.13081 test MAE=0.90474
+forecast leave_network_out:ky5_1GB_24H        train_mean seed=None val MAE=15.17720 test MAE=22.54760
+forecast leave_network_out:ky5_1GB_24H        reference  seed=None val MAE=0.37408 test MAE=1.90531
+forecast leave_network_out:ky5_1GB_24H        ridge      seed=None val MAE=0.30836 test MAE=1.61228
+forecast leave_network_out:ky5_1GB_24H        histgb     seed=None val MAE=0.34133 test MAE=2.55573
+forecast leave_network_out:ky5_1GB_24H        xgb        seed=42   val MAE=0.36956 test MAE=2.63097
+forecast leave_network_out:ky5_1GB_24H        xgb        seed=43   val MAE=0.37095 test MAE=2.60955
+forecast leave_network_out:ky5_1GB_24H        xgb        seed=44   val MAE=0.38796 test MAE=2.69056
+{
+  "protocol_hash": "f987d231555e8587d9a847bb1780f45e1c78d377afde7dd44ad8d2a5db6cacee",
+  "data_manifest_sha256": "cdd57973d7e1f89d083390f275894056e0d9d854dfe3d0ee99487da69587d391",
+  "runs": 56,
+  "benchmark_folds": 8,
+  "environment": {
+    "python": "3.12.16",
+    "machine": "x86_64",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "scikit-learn": "1.8.0",
+    "xgboost": "3.5.0",
+    "pyarrow": "25.0.1"
+  },
+  "reserve_evaluations": 0,
+  "selection": "mean validation MAE across model family seeds",
+  "metrics_scope": "synthetic DiTEC aggregate pressure; descriptive, not field performance"
+}

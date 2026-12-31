@@ -1,8 +1,8 @@
 # Water Network AI Analyzer V2
 
-### Hydraulic Intelligence Research Workbench · Phase 1 Foundation
+### Hydraulic Intelligence Research Workbench · Phase 2 Benchmark
 
-> **Status: development checkpoint (2.0.0a1).** The canonical runtime has been modularized and fail-closed numerical validation added. This is an offline research application, not a controller, verified hydraulic optimization system, or field-certified decision aid.
+> **Status: development checkpoint (2.0.0a2).** The canonical runtime is modular; a separate public benchmark and leakage-aware evaluation path have been implemented. This is an offline research application, not a controller, verified hydraulic optimization system, or field-certified decision aid.
 
 **Author:** Amir Mohammad Mahmoudian
 **Baseline:** v1 repository commit `8dab7d7e61344fde53101f5a8055da11b15b3741`
@@ -29,7 +29,7 @@ water_network_ai/
   cli.py             Application entry point and reproducible synthetic smoke test
 ```
 
-The old duplicate modular source is preserved in `legacy/v1_modular/` for reference only. The original V1 commit and main branch are untouched during the Phase 1 checkpoint. `main.py` is a thin compatibility entry point.
+The old duplicate modular source is preserved in `legacy/v1_modular/` for reference only. The original V1 commit and main branch are untouched during the Phase 2 checkpoint. `main.py` is a thin compatibility entry point.
 
 ## Install and run
 
@@ -71,11 +71,31 @@ The wheel package was built and tested locally; platform-specific Windows valida
 
 ## Scientific boundaries
 
-- The existing baseline still uses randomized holdout and shuffled cross-validation. A frozen temporal/network-group benchmark protocol is planned for Phase 2.
+- The existing baseline still uses randomized holdout and shuffled cross-validation. A separate frozen scenario- and network-group benchmark is implemented in Phase 2. The legacy workflow itself still uses randomized validation until its later migration.
 - No operational network performance, physical feasibility of proposed settings, external generalization, or autonomous control is established.
 - Public examples use synthetic or licensed public data only. Keep authorized private network inputs and run outputs local. No SCADA or device write integration is included.
-- The next phase focuses on scientific dataset manifests and leakage-aware grouped/time-aware evaluation, after review of this checkpoint.
+- The next phase examines advanced scientific models and uncertainty only after this benchmark checkpoint is reviewed.
 
 ## License
 
 See `LICENSE`. Historic source and documentation are retained for attribution. No field datasets or network operational details are published.
+
+## Phase 2 research benchmark (2.0.0a2)
+
+See [dataset card and evaluation protocol](docs/PHASE2_DATASET_CARD.md) and [measured Phase 2 validation](docs/PHASE2_VALIDATION.md).
+
+This isolated research path does **not** replace the legacy prediction workflow. It uses published, fully simulated DiTEC-WDN pressure snapshots, not real operating data. It evaluates aggregate junction-pressure reconstruction and one-step aggregate forecasting, with scenario-disjoint and network-held-out protocols. It excludes any automated control actions.
+
+Reproduce on the tested Linux CPU environment:
+
+```bash
+python -m pip install -r requirements-cpu-tested.txt
+python -m pip install --no-deps .
+python -m water_network_ai.benchmark fetch
+python -m water_network_ai.benchmark prepare
+python -m water_network_ai.benchmark evaluate
+python scripts/plot_phase2.py
+python -m unittest discover -s tests -v
+```
+
+The source download is approximately 222 MB. Raw archives are intentionally not included, and blind-reserve rows are not evaluated. Alternatively, install the separately delivered aggregate benchmark data in `benchmarks/phase2/` (manifests and the two `*_benchmark.parquet` files). The protocol and derived-file checksums are verified before fitting. All Phase 2 model metrics and group-level evidence are preserved in `results/phase2/`.

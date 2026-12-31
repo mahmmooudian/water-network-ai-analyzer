@@ -56,3 +56,13 @@ __pycache__/
 build/
 dist/
 .venv/
+
+# Benchmark manifests are reproducibility artifacts, not runtime private data.
+!protocol/*.json
+!benchmarks/phase2/*.json
+# Raw source parquet files are fetched separately by verified public URL.
+/data/benchmark_raw/
+
+# Aggregated data is delivered separately; reserved labels are not committed.
+benchmarks/phase2/*.parquet
+!results/phase2/*.json
