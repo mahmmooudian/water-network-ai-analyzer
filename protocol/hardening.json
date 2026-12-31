@@ -1,0 +1,20 @@
+{
+  "id": "rc2-independent-artificial-graph-transfer-v1",
+  "seed": 762913,
+  "scenarios_per_graph": 30,
+  "snapshots": 4,
+  "sensor_fractions": [0.25, 0.5],
+  "alpha": 0.1,
+  "noise_m": [0.0, 0.25, 0.75],
+  "graphs": {
+    "train": [["train01", "chords", 16], ["train02", "mesh", 24], ["train03", "chords", 32], ["train04", "mesh", 40]],
+    "selection": [["select01", "chords", 20], ["select02", "mesh", 28], ["select03", "chords", 36], ["select04", "mesh", 44]],
+    "calibration": [["cal01", "chords", 18], ["cal02", "mesh", 26], ["cal03", "chords", 34], ["cal04", "mesh", 46]],
+    "blind": [["blind01", "cluster", 16], ["blind02", "cluster", 24], ["blind03", "branch", 32], ["blind04", "branch", 48], ["blind05", "cluster", 56], ["blind06", "branch", 64]]
+  },
+  "spectral_candidates": [[1, 0.03], [2, 0.03], [1, 0.15], [2, 0.15]],
+  "residual_shrinkage": [0.25, 0.5, 1.0],
+  "selection_rule": "minimize worst per-graph clean MAE ratio to harmonic on selection graphs, then macro ratio, then lexicographic name; harmonic is included; no blind target access before freeze",
+  "interval_rule": "scenario-max conformal within each calibration graph and fraction; worst graph quantile by fraction; clean calibration only; scaled interval uses observed-only conditional graph uncertainty; no cross-domain guarantee",
+  "scope": "New entirely artificial passive toy simulations and separate abstract graph scaling study; read-only estimates; no actual infrastructure, field decisions, or control"
+}
