@@ -10,7 +10,7 @@
 ![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white)
 ![License](https://img.shields.io/badge/License-MIT-64748B?style=for-the-badge)
 
-![Release candidate](https://img.shields.io/badge/Version-2.0.0rc2-176B82)
+![Release candidate](https://img.shields.io/badge/Version-2.0.0rc3-176B82)
 ![Scope](https://img.shields.io/badge/Scope-Synthetic_research-DAA35F)
 ![Tests](https://img.shields.io/badge/Local_validation-See_evidence-64748B)
 
@@ -100,6 +100,33 @@ out-of-support inputs withhold estimates; in-support results remain explicitly
 unverified. Sparse algebra was checked against the dense reference and measured
 on 4,096 abstract nodes; this is a numerical-kernel test, not full operational
 network scaling. See [RC2 hardening report](docs/RC2_SCIENTIFIC_HARDENING.md).
+
+## RC3 Fixed-Policy Confirmation
+
+RC3 prospectively fixed the RC2 declared-noise policy, calibrated on 24 new
+artificial graph draws and evaluated on 36 independent blind graph draws
+(432 blind scenarios). No candidate was selected using those outcomes. The
+same broad artificial generator is used for calibration and blind data;
+this is not a test of transfer to field networks.
+
+| Declared σ | Harmonic MAE | Fixed-policy MAE | Graph wins | Holm sign-test p | Adaptive graph coverage | Adaptive scenario coverage |
+|---|---:|---:|---:|---:|---:|---:|
+| 0 m | 0.01028 | 0.01028 | 0/36 (all ties) | 1 | 86.1% | 92.2% |
+| 0.25 m | 0.12590 | 0.10435 | 32/36 | 1.94e-6 | 97.2% | 99.2% |
+| 0.75 m | 0.37376 | 0.20848 | 35/36 | 2.15e-9 | 100.0% | 100.0% |
+
+The paired sign tests establish a directional advantage on the studied
+synthetic graph distribution. They do not establish that the *mean* effect
+is significant; the descriptive graph bootstrap interval crosses zero at
+σ=0.25. Graph-level conformal coverage is simultaneous across the whole
+replay and both sensor fractions; the clean graph-level result remains below
+90%, and the high-noise interval averages 7.40 m wide. No field guarantee.
+
+The real Workbench renderer was tested with generated UI-only fixtures of
+up to 2,479 graphical assets, 25 snapshots, 100-row paginated register and
+61,975 exported CSV rows. This is an offline display load test, not a real
+hydraulic simulation. See [RC3 confirmatory report](docs/RC3_CONFIRMATORY.md)
+and [field evidence protocol](docs/FIELD_VALIDATION_PROTOCOL.md).
 
 ## Monitoring Studio
 

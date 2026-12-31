@@ -160,6 +160,23 @@ class HardeningMetric(Strict):
     support_rate:float=Field(ge=0.,le=1.)
     supported_coverage:float|None=Field(default=None,ge=0.,le=1.)
 
+class ConfirmatoryMetric(Strict):
+    noise_m:Literal[0.,.25,.75]
+    graphs:int=Field(gt=0)
+    wins:int=Field(ge=0)
+    losses:int=Field(ge=0)
+    ties:int=Field(ge=0)
+    harmonic_mae:float=Field(ge=0.)
+    selected_mae:float=Field(ge=0.)
+    holm_p:float=Field(ge=0.,le=1.)
+    adaptive_graph_coverage:float=Field(ge=0.,le=1.)
+    adaptive_scenario_coverage:float=Field(ge=0.,le=1.)
+    adaptive_width_m:float=Field(ge=0.)
+    @model_validator(mode="after")
+    def counts(self):
+        if self.wins+self.losses+self.ties!=self.graphs:raise ValueError("Paired group counts mismatch")
+        return self
+
 class Research(Strict):
     examples:list[ModelExample]
     aggregate:list[AggregateMetric]
@@ -167,6 +184,7 @@ class Research(Strict):
     verification:VerificationEvidence
     notes:list[str]
     hardening:list[HardeningMetric]=Field(default_factory=list)
+    confirmatory:list[ConfirmatoryMetric]=Field(default_factory=list)
 
 @dataclass(frozen=True)
 class Store:

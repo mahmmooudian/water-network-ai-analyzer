@@ -102,6 +102,7 @@ jobs:
           trap 'kill "$server" || true' EXIT
           python scripts/monitor_browser_test.py --url http://127.0.0.1:8767 --out browser-results/regression
           python scripts/monitor_theme_test.py --url http://127.0.0.1:8767 --preview preview/Water_Network_AI_Monitoring_Preview.html --out browser-results/theme
+          python scripts/monitor_scale_test.py --out browser-results/scale
       - uses: actions/upload-artifact@v4
         if: always()
         with:

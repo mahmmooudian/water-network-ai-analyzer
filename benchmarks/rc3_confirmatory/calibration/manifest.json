@@ -1,0 +1,247 @@
+{
+  "files": {
+    "c3-cal-00": {
+      "kind": "banded",
+      "max": 69.31121826171875,
+      "min": 44.733463287353516,
+      "n": 24,
+      "scenarios": 12,
+      "seed": 2081731,
+      "sha256": "40ebceb94c1e45e795a655e49735b601cebf7d02c8ce7ae56f94b3239f786481",
+      "steps": 4
+    },
+    "c3-cal-01": {
+      "kind": "mesh",
+      "max": 68.63368225097656,
+      "min": 46.09369659423828,
+      "n": 44,
+      "scenarios": 12,
+      "seed": 2082752,
+      "sha256": "eb6fb48cd9e84a88c5deb6b9424a596ee75f16fd8fc08108ef5762d241084189",
+      "steps": 4
+    },
+    "c3-cal-02": {
+      "kind": "banded",
+      "max": 69.79689025878906,
+      "min": 43.522735595703125,
+      "n": 38,
+      "scenarios": 12,
+      "seed": 2083773,
+      "sha256": "49e1984d5c19e42929fdb022af4dbb9661e08d4d89b8efdf5b25fc69c2254387",
+      "steps": 4
+    },
+    "c3-cal-03": {
+      "kind": "mesh",
+      "max": 69.28438568115234,
+      "min": 44.14943313598633,
+      "n": 53,
+      "scenarios": 12,
+      "seed": 2084794,
+      "sha256": "addd7762d8a0e62b4366e16a614301d610f6f3faff32a8a9c38ee10702429d36",
+      "steps": 4
+    },
+    "c3-cal-04": {
+      "kind": "hub",
+      "max": 68.29512786865234,
+      "min": 47.30891036987305,
+      "n": 62,
+      "scenarios": 12,
+      "seed": 2085815,
+      "sha256": "0da845d60b4f31d0f149eef51c327492b1ca6d2ac86317873724a1a1e6f1dda5",
+      "steps": 4
+    },
+    "c3-cal-05": {
+      "kind": "branch",
+      "max": 65.58219146728516,
+      "min": 44.63848876953125,
+      "n": 61,
+      "scenarios": 12,
+      "seed": 2086836,
+      "sha256": "691fb2b28a01ce598f9e9010832f6064ab4a950f91694f56a1f2a276b1cdbf2b",
+      "steps": 4
+    },
+    "c3-cal-06": {
+      "kind": "branch",
+      "max": 69.12425231933594,
+      "min": 44.05342102050781,
+      "n": 24,
+      "scenarios": 12,
+      "seed": 2087857,
+      "sha256": "167bda6a2fabb14bec642dffcb7468ba48181cd5c8f56e2860a7935347d01862",
+      "steps": 4
+    },
+    "c3-cal-07": {
+      "kind": "hub",
+      "max": 68.41484069824219,
+      "min": 47.568973541259766,
+      "n": 32,
+      "scenarios": 12,
+      "seed": 2088878,
+      "sha256": "02b727a3090733a0c54b34a89ebcf4bc6b65f11254116c7328935757656d82c6",
+      "steps": 4
+    },
+    "c3-cal-08": {
+      "kind": "cluster",
+      "max": 66.08956146240234,
+      "min": 43.785579681396484,
+      "n": 46,
+      "scenarios": 12,
+      "seed": 2089899,
+      "sha256": "27f644b297eb10916bd21c28f510e25b94b5cc04d59a3dc60dda16dd741edebb",
+      "steps": 4
+    },
+    "c3-cal-09": {
+      "kind": "banded",
+      "max": 67.81997680664062,
+      "min": 41.832237243652344,
+      "n": 65,
+      "scenarios": 12,
+      "seed": 2090920,
+      "sha256": "fd5e2a686582d782603935689d7e5d08e95151f73890b4067feb7dbfb0978a98",
+      "steps": 4
+    },
+    "c3-cal-10": {
+      "kind": "hub",
+      "max": 69.63201141357422,
+      "min": 43.57621765136719,
+      "n": 45,
+      "scenarios": 12,
+      "seed": 2091941,
+      "sha256": "ceffa4b81820168fe31d27481aecd289aa82868cb7c425719f3fc3223543bc28",
+      "steps": 4
+    },
+    "c3-cal-11": {
+      "kind": "hub",
+      "max": 69.43844604492188,
+      "min": 46.86791229248047,
+      "n": 38,
+      "scenarios": 12,
+      "seed": 2092962,
+      "sha256": "645cfb3e4f01c9ab137422ff2f51c3dc96863353870849edfd312dadf8139445",
+      "steps": 4
+    },
+    "c3-cal-12": {
+      "kind": "banded",
+      "max": 69.36463928222656,
+      "min": 43.14363098144531,
+      "n": 47,
+      "scenarios": 12,
+      "seed": 2093983,
+      "sha256": "e91f3cb9d8e71cf64945b5b6df7f9db9cca79bbfa175655f83fe019464bad05c",
+      "steps": 4
+    },
+    "c3-cal-13": {
+      "kind": "mesh",
+      "max": 69.42298889160156,
+      "min": 50.884525299072266,
+      "n": 43,
+      "scenarios": 12,
+      "seed": 2095004,
+      "sha256": "3537277ec28d6d3483194141b4541727f11ce70e08fc69250502fb6cc5414382",
+      "steps": 4
+    },
+    "c3-cal-14": {
+      "kind": "branch",
+      "max": 66.72854614257812,
+      "min": 45.33784484863281,
+      "n": 39,
+      "scenarios": 12,
+      "seed": 2096025,
+      "sha256": "10116baed3d93a3209f2eee30312b2a21700684b0cd26d29e5566b04dbd9fcab",
+      "steps": 4
+    },
+    "c3-cal-15": {
+      "kind": "cluster",
+      "max": 69.60651397705078,
+      "min": 43.810970306396484,
+      "n": 19,
+      "scenarios": 12,
+      "seed": 2097046,
+      "sha256": "c391047b1b3132e5b83f83af88ba6ea3ba8357c020ec3f91aab231fcec8ff8eb",
+      "steps": 4
+    },
+    "c3-cal-16": {
+      "kind": "mesh",
+      "max": 65.74412536621094,
+      "min": 42.226295471191406,
+      "n": 65,
+      "scenarios": 12,
+      "seed": 2098067,
+      "sha256": "bccf65938b30cfa24eb0971f17496fbc313e16845417f70cb6acdb26746232c7",
+      "steps": 4
+    },
+    "c3-cal-17": {
+      "kind": "chords",
+      "max": 69.04718780517578,
+      "min": 45.16720199584961,
+      "n": 29,
+      "scenarios": 12,
+      "seed": 2099088,
+      "sha256": "76a77ead33a0a9f6641a8e4e54a48fcfc5fd3720280f364432fbf92cd7cdaf85",
+      "steps": 4
+    },
+    "c3-cal-18": {
+      "kind": "branch",
+      "max": 68.0002212524414,
+      "min": 45.46318817138672,
+      "n": 47,
+      "scenarios": 12,
+      "seed": 2100109,
+      "sha256": "6a01363941b22c12598aa0bbd229ddef81e64fac8f9ce421177ff250e7f72ab0",
+      "steps": 4
+    },
+    "c3-cal-19": {
+      "kind": "hub",
+      "max": 64.88725280761719,
+      "min": 45.07244110107422,
+      "n": 65,
+      "scenarios": 12,
+      "seed": 2101130,
+      "sha256": "1a19e3accb4515fca7a4e9c9cbafb692b2a21e59c8691858a772d7623a46912a",
+      "steps": 4
+    },
+    "c3-cal-20": {
+      "kind": "cluster",
+      "max": 65.89534759521484,
+      "min": 43.36252212524414,
+      "n": 17,
+      "scenarios": 12,
+      "seed": 2102151,
+      "sha256": "bc0285363f83bb85cd3269386ecf81c5bc1bc687d23ad3a4409482ea72d8df91",
+      "steps": 4
+    },
+    "c3-cal-21": {
+      "kind": "banded",
+      "max": 61.533042907714844,
+      "min": 42.670654296875,
+      "n": 51,
+      "scenarios": 12,
+      "seed": 2103172,
+      "sha256": "eb89aa184dd618466ee495970c40e0023782c4392707b4a390a2b5f1ce384d4b",
+      "steps": 4
+    },
+    "c3-cal-22": {
+      "kind": "hub",
+      "max": 69.56746673583984,
+      "min": 43.51001739501953,
+      "n": 45,
+      "scenarios": 12,
+      "seed": 2104193,
+      "sha256": "fc7e80a1ebf1ab610ce31cd983802a5b0e110b98a043c5311a0bc87c639bb591",
+      "steps": 4
+    },
+    "c3-cal-23": {
+      "kind": "banded",
+      "max": 66.77295684814453,
+      "min": 42.70349884033203,
+      "n": 51,
+      "scenarios": 12,
+      "seed": 2105214,
+      "sha256": "8b252242cf4f95daf1cd0e8d1f9000d3f395ed7ce957114e61e166c70c53f0e8",
+      "steps": 4
+    }
+  },
+  "protocol_hash": "e49b87b1bca024f885873f8a15b7b0a78d6754a9b087b01802c58e769d951713",
+  "role": "calibration",
+  "scope": "Artificial passive toy hydraulic simulation and graph-signal inference only; declared synthetic noise; no actual infrastructure, control, or field certification"
+}

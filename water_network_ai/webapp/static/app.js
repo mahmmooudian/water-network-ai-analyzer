@@ -30,14 +30,15 @@ function mountIcons(root=document){qa("[data-icon]",root).forEach(e=>e.innerHTML
 const esc=v=>String(v??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
 const num=(v,d=2)=>Number.isFinite(v)?v.toFixed(d):"—";
 const avg=a=>a.reduce((x,y)=>x+y,0)/a.length;
-const state={catalog:null,research:null,current:null,cache:new Map(),view:"network",hour:0,selected:"J-08",layer:"pressure",play:null,zoom:1,tx:0,ty:0,request:null,compToken:0,inspector:"readings",metric:"",compareAsset:"J-08",compareMetric:""};
+const state={catalog:null,research:null,current:null,cache:new Map(),view:"network",hour:0,selected:"J-08",layer:"pressure",play:null,zoom:1,tx:0,ty:0,request:null,compToken:0,inspector:"readings",metric:"",compareAsset:"J-08",compareMetric:"",registerPage:0};
 const labelMap={network:"Monitoring",compare:"Scenario comparison",models:"Model benchmark",evidence:"Evidence & QA"};
 const typeLabel={junction:"Junction",reservoir:"Reservoir",tank:"Storage tank",pipe:"Pipe",pump:"Pump",valve:"Valve"};
 const familyLabel={pressure_mean:"Pressure mean",head_mean:"Head mean",harmonic_head:"Harmonic interpolation",ridge_residual:"Ridge residual",mlp:"MLP",gcn:"GCN",sage:"GraphSAGE",sage_harmonic:"GraphSAGE + harmonic",reference:"Reference",phase2_family:"Phase 2 family",selected:"Phase 3 selected"};
 const nameFor=k=>familyLabel[k]||k.replaceAll("_"," ");
 const names=s=>s.nodes.map(n=>n.id);
 const nodeIndex=(s,id)=>s.nodes.findIndex(n=>n.id===id);
-function stats(s){const ix=s.nodes.flatMap((n,i)=>n.kind==="junction"?[i]:[]);return {pressure:s.pressure_m.map(r=>avg(ix.map(i=>r[i]))),demand:s.demand_lps.map(r=>ix.reduce((t,i)=>t+r[i],0)),min:s.pressure_m.map(r=>Math.min(...ix.map(i=>r[i]))),max:s.pressure_m.map(r=>Math.max(...ix.map(i=>r[i])))}}
+const statisticsCache=new WeakMap();
+function stats(s){if(statisticsCache.has(s))return statisticsCache.get(s);const ix=s.nodes.flatMap((n,i)=>n.kind==="junction"?[i]:[]);const value={pressure:s.pressure_m.map(r=>avg(ix.map(i=>r[i]))),demand:s.demand_lps.map(r=>ix.reduce((t,i)=>t+r[i],0)),min:s.pressure_m.map(r=>ix.reduce((v,i)=>Math.min(v,r[i]),Infinity)),max:s.pressure_m.map(r=>ix.reduce((v,i)=>Math.max(v,r[i]),-Infinity))};statisticsCache.set(s,value);return value}
 function asset(s,id){let i=s.nodes.findIndex(n=>n.id===id);return i>=0?{item:s.nodes[i],index:i,isNode:true}:{item:s.links.find(l=>l.id===id),index:s.links.findIndex(l=>l.id===id),isNode:false}}
 function selectOptions(el,items,label=x=>x.title,value=x=>x.id){el.replaceChildren();for(const x of items){let o=document.createElement("option");o.value=value(x);o.textContent=label(x);el.append(o)}}
 async function get(path,signal){if(window.WATER_PREVIEW){if(signal?.aborted)throw new DOMException("Aborted","AbortError");if(Object.hasOwn(window.WATER_PREVIEW,path))return structuredClone(window.WATER_PREVIEW[path]);throw new Error("Unknown offline preview data");}const r=await fetch(path,{signal,cache:"no-store"});if(!r.ok)throw new Error("Unable to read local evidence ("+r.status+").");return r.json()}
@@ -49,7 +50,7 @@ async function changeScenario(id){
  pause();if(state.request)state.request.abort();state.request=new AbortController();
  const req=state.request;
  try{const s=await scenario(id,req.signal);if(req!==state.request)return;state.current=s;state.hour=Math.min(state.hour,s.times_h.length-1);if(!asset(s,state.selected).item)state.selected=s.nodes[0].id;
- $("scenario").value=id;$("export").href="/api/v1/export/"+encodeURIComponent(id)+".csv";if(window.WATER_PREVIEW){$("export").href=previewCsv(s);$("export").download=id+"-synthetic.csv";}
+ state.registerPage=0;$("scenario").value=id;$("export").href="/api/v1/export/"+encodeURIComponent(id)+".csv";if(window.WATER_PREVIEW){$("export").href=previewCsv(s);$("export").download=id+"-synthetic.csv";}
  $("timeline-slider").max=s.times_h.length-1;const assets=[...s.nodes,...s.links];selectOptions($("asset-picker"),assets,x=>x.id+" · "+typeLabel[x.kind]);$("asset-picker").value=state.selected;
  $("error").hidden=true;$("loading").hidden=true;
  if(state.view==="network"){$("view-network").hidden=false;renderNetwork()}
@@ -69,7 +70,7 @@ function flowColor(p,max){const [low,high]=darkTheme()?[[124,148,162],[112,186,2
 function transformMap(){const g=$("map-transform");if(g)g.setAttribute("transform",`translate(${state.tx} ${state.ty}) scale(${state.zoom})`);$("map-zoom-value").textContent=Math.round(state.zoom*100)+"%"}
 function zoomBy(factor){const before=state.zoom,next=Math.max(.8,Math.min(2.7,before*factor));const ratio=next/before;state.tx=450-(450-state.tx)*ratio;state.ty=255-(255-state.ty)*ratio;state.zoom=next;transformMap()}
 function renderGraph(){
- const s=state.current, h=state.hour, map=$("network-svg"), nodes=new Map(s.nodes.map(n=>[n.id,n]));const flowMax=Math.max(1,...s.flow_lps.flat().map(Math.abs));
+ const s=state.current, h=state.hour, map=$("network-svg"), nodes=new Map(s.nodes.map(n=>[n.id,n]));const flowMax=s.flow_lps.reduce((peak,row)=>row.reduce((p,v)=>Math.max(p,Math.abs(v)),peak),1);
  const selected=state.selected,showLabels=$("map-labels").checked,showValues=$("map-values").checked,showDirection=$("map-direction").checked;
  const jx=s.nodes.flatMap((n,i)=>n.kind==="junction"?[i]:[]);
  const layerMax=state.layer==="head"?Math.max(1,...s.head_m.flatMap(r=>jx.map(i=>Math.max(0,r[i])))):state.layer==="demand"?Math.max(.01,...s.demand_lps.flatMap(r=>jx.map(i=>Math.max(0,r[i])))):60;
@@ -175,7 +176,7 @@ function renderAnalytics(s,st,h){
 function renderNetwork(){
  const s=state.current;if(!s)return;const h=state.hour, st=stats(s);
  $("kpi-pressure").textContent=num(st.pressure[h],1);$("kpi-demand").textContent=num(st.demand[h],1);$("kpi-pressure-range").textContent="Junction range "+num(st.min[h],1)+" – "+num(st.max[h],1)+" m";$("kpi-demand-range").textContent="Replay mean "+num(avg(st.demand),1)+" L/s";
- $("kpi-assets").textContent=s.nodes.length+s.links.length;$("kpi-counts").textContent=s.nodes.length+" nodes · "+s.links.length+" links";
+ $("kpi-assets").textContent=s.nodes.length+s.links.length;$("map-asset-count").textContent=(s.nodes.length+s.links.length)+" assets · select a node or connection";$("kpi-counts").textContent=s.nodes.length+" nodes · "+s.links.length+" links";
  $("kpi-integrity").textContent=s.quality.complete&&s.quality.converged?"Complete":"Incomplete";$("kpi-quality").textContent=s.quality.snapshot_count+" time steps · "+s.quality.warnings+" solver warnings";
  $("hour-label").textContent=String(s.times_h[h]).padStart(2,"0")+":00";$("snapshot-label").textContent="Snapshot "+(h+1)+" / "+s.times_h.length;
  $("timeline-slider").value=h;$("prev").disabled=h===0;$("next").disabled=h===s.times_h.length-1;
@@ -184,11 +185,18 @@ function renderNetwork(){
 function renderRegister(){
  if(!state.current)return;
  const s=state.current,h=state.hour,filter=$("register-filter").value,search=$("register-search").value.trim().toLowerCase();
+ if(!$("asset-register").open&&filter==="all"&&!search){$("register-count").textContent=(s.nodes.length+s.links.length)+" assets";return}
  const entries=[...s.nodes.map((n,i)=>({item:n,pressure:num(s.pressure_m[h][i]),head:num(s.head_m[h][i]),demand:num(s.demand_lps[h][i]),flow:"—",status:"Node"})),...s.links.map((n,i)=>({item:n,pressure:"—",head:"—",demand:"—",flow:num(s.flow_lps[h][i]),status:statusName[s.link_status[h][i]]||"Unavailable"}))];
  const filtered=entries.filter(({item:n})=>(filter==="all"||n.kind===filter)&&(!search||(n.id+" "+n.name+" "+typeLabel[n.kind]).toLowerCase().includes(search)));
  $("register-count").textContent=filtered.length+" of "+entries.length+" assets";
  if(!$("asset-register").open)return;
- $("register-body").innerHTML=filtered.length?'<table class="data-table"><thead><tr><th>Asset ID</th><th>Type</th><th>Name</th><th class="numeric">Pressure (m)</th><th class="numeric">Head (m)</th><th class="numeric">Demand (L/s)</th><th class="numeric">Flow (L/s)</th><th>State</th></tr></thead><tbody>'+filtered.map(({item:n,pressure,head,demand,flow,status})=>`<tr class="${n.id===state.selected?"register-selected":""}"><td><button class="register-button" data-inspect="${esc(n.id)}" aria-label="Inspect ${esc(n.id)}">${esc(n.id)}</button></td><td>${esc(typeLabel[n.kind])}</td><td>${esc(n.name)}</td>${[pressure,head,demand,flow].map(x=>`<td class="numeric">${x}</td>`).join("")}<td>${esc(status)}</td></tr>`).join("")+'</tbody></table>':'<p class="evidence-note">No matching assets. Change your search or asset type.</p>';
+ const pageSize=100,pages=Math.max(1,Math.ceil(filtered.length/pageSize));
+ state.registerPage=Math.min(Math.max(state.registerPage||0,0),pages-1);
+ const page=filtered.slice(state.registerPage*pageSize,(state.registerPage+1)*pageSize);
+ $("register-pagination").hidden=pages<=1;
+ $("register-page-label").textContent=(state.registerPage*pageSize+1)+"–"+Math.min(filtered.length,(state.registerPage+1)*pageSize)+" of "+filtered.length;
+ $("register-prev").disabled=state.registerPage===0;$("register-next").disabled=state.registerPage>=pages-1;
+ $("register-body").innerHTML=filtered.length?'<table class="data-table"><thead><tr><th>Asset ID</th><th>Type</th><th>Name</th><th class="numeric">Pressure (m)</th><th class="numeric">Head (m)</th><th class="numeric">Demand (L/s)</th><th class="numeric">Flow (L/s)</th><th>State</th></tr></thead><tbody>'+page.map(({item:n,pressure,head,demand,flow,status})=>`<tr class="${n.id===state.selected?"register-selected":""}"><td><button class="register-button" data-inspect="${esc(n.id)}" aria-label="Inspect ${esc(n.id)}">${esc(n.id)}</button></td><td>${esc(typeLabel[n.kind])}</td><td>${esc(n.name)}</td>${[pressure,head,demand,flow].map(x=>`<td class="numeric">${x}</td>`).join("")}<td>${esc(status)}</td></tr>`).join("")+'</tbody></table>':'<p class="evidence-note">No matching assets. Change your search or asset type.</p>';
 }
 function table(headers,rows){return '<div class="table-wrap"><table class="data-table"><thead><tr>'+headers.map((h,i)=>`<th ${i?"class='numeric'":""}>${esc(h)}</th>`).join("")+'</tr></thead><tbody>'+rows.map(row=>"<tr>"+row.map((c,i)=>`<td ${i?"class='numeric'":""}>${esc(c)}</td>`).join("")+"</tr>").join("")+'</tbody></table></div>'}
 async function renderCompare(){
@@ -254,6 +262,12 @@ function renderEvidence(){
   $("evidence-body").insertAdjacentHTML("beforeend",`<article class="panel evidence-note"><h2>Independent transfer and noise qualification</h2><p class="example-note">Three separate artificial graph studies; 540 blind scenarios across 18 newly generated test graphs. Trial 3 requires explicitly declared synthetic noise metadata. No guarantee on an unknown domain.</p>${table(["Trial","Noise σ (m)","Harmonic MAE (m)","Selected MAE (m)","Overall adaptive coverage","In-support fraction","In-support coverage"],rows)}<p class="example-note">90% coverage target. Support is an empirical diagnostic, not proof of reliability. Withheld/out-of-support cases remain visible in overall results. Do not compare rows from different trials as if they used identical test samples.</p><span class="tag-warn">ESTIMATE_UNVERIFIED · synthetic research only</span></article>`);
  }
 
+ if(state.research.confirmatory?.length){
+  const pct=x=>num(100*x,1)+"%";
+  const rows=state.research.confirmatory.map(v=>[num(v.noise_m,2),v.wins+" / "+v.graphs,num(v.harmonic_mae,4),num(v.selected_mae,4),v.holm_p.toExponential(2),pct(v.adaptive_graph_coverage),pct(v.adaptive_scenario_coverage),num(v.adaptive_width_m,2)]);
+  $("evidence-body").insertAdjacentHTML("beforeend",`<article class="panel evidence-note"><h2>Fixed-policy graph-cluster confirmation</h2><p class="example-note">24 independent calibration graphs · 36 new blind synthetic graphs · fixed RC2 policy. Graph-level interval covers all scenarios, fractions and snapshots. Known injected noise only.</p>${table(["Noise σ (m)","Graph wins","Harmonic MAE","Selected MAE","Holm sign-test p","Graph coverage","Scenario coverage","Mean width (m)"],rows)}<p class="example-note">Directional graph wins are tested; they do not establish a significant mean effect. Graph-level coverage target 90%; exchangeable synthetic generator only. No field certification.</p></article>`);
+ }
+
 }
 // Theme changes must not touch the selected scenario, time or benchmark.
 const THEME_KEY="water-network-appearance-v1";
@@ -277,7 +291,7 @@ qa(".nav-button").forEach(b=>b.addEventListener("click",()=>setView(b.dataset.vi
 qa("[data-view-link]").forEach(b=>b.addEventListener("click",()=>setView(b.dataset.viewLink)));
 $("scenario").addEventListener("change",e=>changeScenario(e.target.value));
 $("asset-picker").addEventListener("change",e=>selectAsset(e.target.value));
-$("asset-register").addEventListener("toggle",renderRegister);$("register-search").addEventListener("input",renderRegister);$("register-filter").addEventListener("change",renderRegister);$("register-body").addEventListener("click",e=>{const b=e.target.closest("[data-inspect]");if(b){pause();selectAsset(b.dataset.inspect);q(".graph-panel").scrollIntoView({block:"start",behavior:"instant"});$("asset-picker").focus({preventScroll:true})}});
+$("asset-register").addEventListener("toggle",renderRegister);$("register-search").addEventListener("input",()=>{state.registerPage=0;renderRegister()});$("register-filter").addEventListener("change",()=>{state.registerPage=0;renderRegister()});$("register-prev").addEventListener("click",()=>{state.registerPage--;renderRegister()});$("register-next").addEventListener("click",()=>{state.registerPage++;renderRegister()});$("register-body").addEventListener("click",e=>{const b=e.target.closest("[data-inspect]");if(b){pause();selectAsset(b.dataset.inspect);q(".graph-panel").scrollIntoView({block:"start",behavior:"instant"});$("asset-picker").focus({preventScroll:true})}});
 qa("[data-inspector]").forEach(b=>b.addEventListener("click",()=>{state.inspector=b.dataset.inspector;renderAsset()}));$("asset-extra").addEventListener("click",e=>{const b=e.target.closest("[data-asset-link]");if(b)selectAsset(b.dataset.assetLink)});$("asset-metric").addEventListener("change",e=>{state.metric=e.target.value;renderAsset()});
 ["map-labels","map-values","map-direction"].forEach(id=>$(id).addEventListener("change",renderGraph));$("map-expand").addEventListener("click",()=>{const expanded=q(".graph-panel").classList.toggle("expanded");$("map-expand").setAttribute("aria-pressed",String(expanded));$("map-expand").setAttribute("aria-label",expanded?"Restore schematic":"Expand schematic")});
 ["network-chart","demand-chart"].forEach(id=>$(id).addEventListener("click",e=>{if(!state.current)return;const r=e.currentTarget.getBoundingClientRect(),W=e.currentTarget.viewBox.baseVal.width,local=(e.clientX-r.left)*W/r.width,L=W<500?40:52;const index=Math.round((local-L)/(W-L-15)*(state.current.times_h.length-1));pause();state.hour=Math.max(0,Math.min(state.current.times_h.length-1,index));renderNetwork()}));

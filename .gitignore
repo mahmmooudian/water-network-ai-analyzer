@@ -107,3 +107,6 @@ benchmarks/phase3/followup/*.parquet
 !results/hardening_robust/*.json
 !results/hardening_declared/*.json
 !docs/RC2_*.json
+!benchmarks/rc3_confirmatory/*/*.json
+!results/rc3_confirmatory/*.json
+!docs/RC3_*.json
