@@ -79,3 +79,9 @@ benchmarks/phase3/followup/*.parquet
 !benchmarks/gnn_weighted/*.json
 !results/gnn/*.json
 !results/gnn_weighted/*.json
+
+# Phase 4 numerical verification manifests
+!results/phase4/*.json
+!results/phase4_initial/*.json
+!results/phase4_fresh/*.json
+!results/phase4_fresh_overlap/*.json

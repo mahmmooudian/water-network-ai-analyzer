@@ -1,0 +1,42 @@
+{
+  "id": "passive-synthetic-numerical-fresh-v1",
+  "seed": 410202028,
+  "case_families": [
+    "single",
+    "series",
+    "fork",
+    "parallel",
+    "diamond",
+    "reverse"
+  ],
+  "cases_per_family": 8,
+  "snapshots": 6,
+  "step_seconds": 3600,
+  "engines": [
+    "epanet_2.2",
+    "wntr_newton",
+    "closed_form"
+  ],
+  "tolerances": {
+    "head_m": 0.025,
+    "pressure_m": 0.025,
+    "flow_m3s": 2e-06,
+    "demand_m3s": 2e-07,
+    "mass_m3s": 2e-06,
+    "energy_m": 0.025,
+    "head_pressure_m": 5e-05
+  },
+  "units": {
+    "head": "m",
+    "pressure": "m",
+    "flow": "m3/s",
+    "demand": "m3/s",
+    "time": "s"
+  },
+  "acceptance": "all structural checks and all numerical tolerances, for both simulators, analytical cross-check and integrity; missing evidence is never pass",
+  "failure_tests": "malformed outputs, incomplete time grid, wrong units, nonfinite, duplicated or missing IDs, convergence, corrupted numeric values, reference unavailable, provenance mismatch; fail closed",
+  "scope": "offline passive synthetic verification only; no real network, no control, no field certification",
+  "newton_tol": 1e-09,
+  "reason": "Prospective independent generated cases with identical remediated solver tolerance and acceptance thresholds",
+  "case_prefix": "fresh-"
+}

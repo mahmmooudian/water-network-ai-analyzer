@@ -6,6 +6,7 @@ from typing import Optional, Sequence
 import numpy as np
 import pandas as pd
 from .validation import InvalidEvidenceError
+from .numerical import strict_frame,simulator_converged
 try:
     import wntr
 except ImportError as exc:
@@ -36,17 +37,23 @@ class WNTRService:
         # result must never be reported as verified evidence.
         with TemporaryDirectory(prefix="water-research-") as workdir:
             results = simulator.run_sim(file_prefix=str(Path(workdir)/"offline"), convergence_error=True)
+        if not simulator_converged(results):
+            raise InvalidEvidenceError("Simulator returned nonconverged results.")
         pressure = results.node["pressure"].copy()
-        if pressure.empty or not np.isfinite(pressure.to_numpy(dtype=float)).all():
-            raise InvalidEvidenceError("Simulator pressure results are empty or non-finite.")
+        time = network.options.time
+        if time.report_timestep<=0 or time.report_start>time.duration:
+            raise InvalidEvidenceError("Invalid simulator report grid.")
+        expected = np.arange(time.report_start,time.duration+1,time.report_timestep,dtype=float)
+        strict_frame(pressure,expected,list(network.node_name_list),"SIMULATED_PRESSURE")
 
-        if node_names:
+        if node_names is not None:
             requested = list(node_names)
-            if len(set(requested)) != len(requested) or any(n not in pressure.columns for n in requested):
+            if not requested or len(set(requested)) != len(requested) or any(n not in pressure.columns for n in requested):
                 raise InvalidEvidenceError("Every requested pressure series must exist exactly once.")
             pressure = pressure.loc[:, requested]
 
         # WNTR index is simulation time in seconds; expose hours for readability.
         pressure.index = pressure.index.astype(float) / 3600.0
         pressure.index.name = "Hour"
+        pressure.attrs.update({"evidence_status":"UNVERIFIED_SIMULATION","pressure_unit":"m","time_unit":"h","engine":"EPANET 2.2 via WNTR"})
         return pressure

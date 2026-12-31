@@ -1,0 +1,338 @@
+[
+  {
+    "case": "fresh-single-00",
+    "family": "single",
+    "junctions": 1,
+    "pipes": 1,
+    "snapshots": 6
+  },
+  {
+    "case": "fresh-single-01",
+    "family": "single",
+    "junctions": 1,
+    "pipes": 1,
+    "snapshots": 6
+  },
+  {
+    "case": "fresh-single-02",
+    "family": "single",
+    "junctions": 1,
+    "pipes": 1,
+    "snapshots": 6
+  },
+  {
+    "case": "fresh-single-03",
+    "family": "single",
+    "junctions": 1,
+    "pipes": 1,
+    "snapshots": 6
+  },
+  {
+    "case": "fresh-single-04",
+    "family": "single",
+    "junctions": 1,
+    "pipes": 1,
+    "snapshots": 6
+  },
+  {
+    "case": "fresh-single-05",
+    "family": "single",
+    "junctions": 1,
+    "pipes": 1,
+    "snapshots": 6
+  },
+  {
+    "case": "fresh-single-06",
+    "family": "single",
+    "junctions": 1,
+    "pipes": 1,
+    "snapshots": 6
+  },
+  {
+    "case": "fresh-single-07",
+    "family": "single",
+    "junctions": 1,
+    "pipes": 1,
+    "snapshots": 6
+  },
+  {
+    "case": "fresh-series-00",
+    "family": "series",
+    "junctions": 2,
+    "pipes": 2,
+    "snapshots": 6
+  },
+  {
+    "case": "fresh-series-01",
+    "family": "series",
+    "junctions": 2,
+    "pipes": 2,
+    "snapshots": 6
+  },
+  {
+    "case": "fresh-series-02",
+    "family": "series",
+    "junctions": 2,
+    "pipes": 2,
+    "snapshots": 6
+  },
+  {
+    "case": "fresh-series-03",
+    "family": "series",
+    "junctions": 2,
+    "pipes": 2,
+    "snapshots": 6
+  },
+  {
+    "case": "fresh-series-04",
+    "family": "series",
+    "junctions": 2,
+    "pipes": 2,
+    "snapshots": 6
+  },
+  {
+    "case": "fresh-series-05",
+    "family": "series",
+    "junctions": 2,
+    "pipes": 2,
+    "snapshots": 6
+  },
+  {
+    "case": "fresh-series-06",
+    "family": "series",
+    "junctions": 2,
+    "pipes": 2,
+    "snapshots": 6
+  },
+  {
+    "case": "fresh-series-07",
+    "family": "series",
+    "junctions": 2,
+    "pipes": 2,
+    "snapshots": 6
+  },
+  {
+    "case": "fresh-fork-00",
+    "family": "fork",
+    "junctions": 3,
+    "pipes": 3,
+    "snapshots": 6
+  },
+  {
+    "case": "fresh-fork-01",
+    "family": "fork",
+    "junctions": 3,
+    "pipes": 3,
+    "snapshots": 6
+  },
+  {
+    "case": "fresh-fork-02",
+    "family": "fork",
+    "junctions": 3,
+    "pipes": 3,
+    "snapshots": 6
+  },
+  {
+    "case": "fresh-fork-03",
+    "family": "fork",
+    "junctions": 3,
+    "pipes": 3,
+    "snapshots": 6
+  },
+  {
+    "case": "fresh-fork-04",
+    "family": "fork",
+    "junctions": 3,
+    "pipes": 3,
+    "snapshots": 6
+  },
+  {
+    "case": "fresh-fork-05",
+    "family": "fork",
+    "junctions": 3,
+    "pipes": 3,
+    "snapshots": 6
+  },
+  {
+    "case": "fresh-fork-06",
+    "family": "fork",
+    "junctions": 3,
+    "pipes": 3,
+    "snapshots": 6
+  },
+  {
+    "case": "fresh-fork-07",
+    "family": "fork",
+    "junctions": 3,
+    "pipes": 3,
+    "snapshots": 6
+  },
+  {
+    "case": "fresh-parallel-00",
+    "family": "parallel",
+    "junctions": 1,
+    "pipes": 2,
+    "snapshots": 6
+  },
+  {
+    "case": "fresh-parallel-01",
+    "family": "parallel",
+    "junctions": 1,
+    "pipes": 2,
+    "snapshots": 6
+  },
+  {
+    "case": "fresh-parallel-02",
+    "family": "parallel",
+    "junctions": 1,
+    "pipes": 2,
+    "snapshots": 6
+  },
+  {
+    "case": "fresh-parallel-03",
+    "family": "parallel",
+    "junctions": 1,
+    "pipes": 2,
+    "snapshots": 6
+  },
+  {
+    "case": "fresh-parallel-04",
+    "family": "parallel",
+    "junctions": 1,
+    "pipes": 2,
+    "snapshots": 6
+  },
+  {
+    "case": "fresh-parallel-05",
+    "family": "parallel",
+    "junctions": 1,
+    "pipes": 2,
+    "snapshots": 6
+  },
+  {
+    "case": "fresh-parallel-06",
+    "family": "parallel",
+    "junctions": 1,
+    "pipes": 2,
+    "snapshots": 6
+  },
+  {
+    "case": "fresh-parallel-07",
+    "family": "parallel",
+    "junctions": 1,
+    "pipes": 2,
+    "snapshots": 6
+  },
+  {
+    "case": "fresh-diamond-00",
+    "family": "diamond",
+    "junctions": 3,
+    "pipes": 4,
+    "snapshots": 6
+  },
+  {
+    "case": "fresh-diamond-01",
+    "family": "diamond",
+    "junctions": 3,
+    "pipes": 4,
+    "snapshots": 6
+  },
+  {
+    "case": "fresh-diamond-02",
+    "family": "diamond",
+    "junctions": 3,
+    "pipes": 4,
+    "snapshots": 6
+  },
+  {
+    "case": "fresh-diamond-03",
+    "family": "diamond",
+    "junctions": 3,
+    "pipes": 4,
+    "snapshots": 6
+  },
+  {
+    "case": "fresh-diamond-04",
+    "family": "diamond",
+    "junctions": 3,
+    "pipes": 4,
+    "snapshots": 6
+  },
+  {
+    "case": "fresh-diamond-05",
+    "family": "diamond",
+    "junctions": 3,
+    "pipes": 4,
+    "snapshots": 6
+  },
+  {
+    "case": "fresh-diamond-06",
+    "family": "diamond",
+    "junctions": 3,
+    "pipes": 4,
+    "snapshots": 6
+  },
+  {
+    "case": "fresh-diamond-07",
+    "family": "diamond",
+    "junctions": 3,
+    "pipes": 4,
+    "snapshots": 6
+  },
+  {
+    "case": "fresh-reverse-00",
+    "family": "reverse",
+    "junctions": 2,
+    "pipes": 2,
+    "snapshots": 6
+  },
+  {
+    "case": "fresh-reverse-01",
+    "family": "reverse",
+    "junctions": 2,
+    "pipes": 2,
+    "snapshots": 6
+  },
+  {
+    "case": "fresh-reverse-02",
+    "family": "reverse",
+    "junctions": 2,
+    "pipes": 2,
+    "snapshots": 6
+  },
+  {
+    "case": "fresh-reverse-03",
+    "family": "reverse",
+    "junctions": 2,
+    "pipes": 2,
+    "snapshots": 6
+  },
+  {
+    "case": "fresh-reverse-04",
+    "family": "reverse",
+    "junctions": 2,
+    "pipes": 2,
+    "snapshots": 6
+  },
+  {
+    "case": "fresh-reverse-05",
+    "family": "reverse",
+    "junctions": 2,
+    "pipes": 2,
+    "snapshots": 6
+  },
+  {
+    "case": "fresh-reverse-06",
+    "family": "reverse",
+    "junctions": 2,
+    "pipes": 2,
+    "snapshots": 6
+  },
+  {
+    "case": "fresh-reverse-07",
+    "family": "reverse",
+    "junctions": 2,
+    "pipes": 2,
+    "snapshots": 6
+  }
+]

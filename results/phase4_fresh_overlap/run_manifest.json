@@ -1,0 +1,21 @@
+{
+  "accepted_engine_runs": 96,
+  "artifacts": {
+    "cross_solver.csv": "1388a1c5ab74170fa53accc6c356cbf977a3981ee0850ae7c9937cbc6d7398b0",
+    "failure_matrix.csv": "aa56e5956d6a30984cea5187e49db63888fb76d26b2ef828407ff3c788b1210e",
+    "sample_timeseries.csv": "1002a4443beca385ac7dee35196ad6e050726b6e4efafd26a889c5a37564b572",
+    "solver_cases.csv": "cb845843bb5509c94d12cb8e4ae7a73205b78f459f367b35f66dc40f73b00c0e"
+  },
+  "case_count": 48,
+  "cross_solver_pass": 48,
+  "cross_solver_total": 48,
+  "expected_engine_runs": 96,
+  "fault_injections": 276,
+  "faults_rejected": 276,
+  "faults_withheld": 276,
+  "newton_tol": 1e-09,
+  "protocol_hash": "ece2733d79d64a9ba5e5438d4725ab6afea63a4ec2c654899519347ac3e3f38f",
+  "python": "3.12.16",
+  "scope": "offline passive synthetic verification only; no real network, no control, no field certification",
+  "wntr_version": "1.5.0"
+}

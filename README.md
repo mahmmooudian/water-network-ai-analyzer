@@ -2,7 +2,7 @@
 
 ### Hydraulic Intelligence Research Workbench · Phase 3 Scientific Validation
 
-> **Status: development checkpoint (2.0.0a4).** The canonical runtime is modular; a separate public benchmark and leakage-aware evaluation path have been implemented. This is an offline research application, not a controller, verified hydraulic optimization system, or field-certified decision aid.
+> **Status: development checkpoint (2.0.0a5).** The canonical runtime is modular; a separate public benchmark and leakage-aware evaluation path have been implemented. This is an offline research application, not a controller, verified hydraulic optimization system, or field-certified decision aid.
 
 **Author:** Amir Mohammad Mahmoudian
 **Baseline:** v1 repository commit `8dab7d7e61344fde53101f5a8055da11b15b3741`
@@ -143,3 +143,26 @@ Frozen artifacts are checked by SHA-256. Consider the graph-based models experim
 the hybrid improves in-domain performance in the variable weighted profile but
 does not reliably transfer to unseen graphs. Do not present any results as
 field validation or as an operational decision/control capability. 
+
+## Phase 4: numerical acceptance and fail-closed evidence
+
+Phase 4 independently checks 96 distinct passive synthetic scenarios using a
+closed-form reference, EPANET 2.2 and WNTR's Newton engine. The original
+one-case failure is preserved; the remediated solver tolerance and corrected
+disjoint confirmation suite pass 192/192 solver evaluations, 96/96 cross-solver
+checks and 552/552 evidence-failure injections. The adjacent-seed preliminary
+confirmation was found to overlap and is retained only as a diagnostic.
+See [Phase 4 report](docs/PHASE4_VALIDATION.md).
+
+```bash
+python scripts/audit_phase4_independence.py
+python -m water_network_ai.benchmark.phase4 --protocol protocol/phase4_remediated.json
+python -m water_network_ai.benchmark.phase4 --protocol protocol/phase4_fresh.json --out results/phase4_fresh
+python -m unittest discover -s tests -v
+```
+
+The evidence contract binds a numerical audit to candidate/reference content,
+rejects stale or invalid data and separates independently checked synthetic
+simulation from unverified simulation and ML estimates. It does not certify
+arbitrary networks or real-world performance. These statuses are designed for
+the next offline monitoring interface.

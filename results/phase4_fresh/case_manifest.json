@@ -1,0 +1,386 @@
+[
+  {
+    "case": "fresh-single-00",
+    "case_fingerprint": "30c7551716397e6c576c89bf72c190afceae96f5585de08afb9c9c3816f3fd7e",
+    "family": "single",
+    "junctions": 1,
+    "pipes": 1,
+    "snapshots": 6
+  },
+  {
+    "case": "fresh-single-01",
+    "case_fingerprint": "1d05d4c06c009b414e5a3d943c0a41cf7d8c4226602435f08b8308ca5abc946f",
+    "family": "single",
+    "junctions": 1,
+    "pipes": 1,
+    "snapshots": 6
+  },
+  {
+    "case": "fresh-single-02",
+    "case_fingerprint": "ec98fc9a7ddb127145d391613458ac99ee155e50df23c27b97339cfd6341f219",
+    "family": "single",
+    "junctions": 1,
+    "pipes": 1,
+    "snapshots": 6
+  },
+  {
+    "case": "fresh-single-03",
+    "case_fingerprint": "2cbbaf26bca58b21accd614631f9871553fc649337edce087cacde4ad9d66c80",
+    "family": "single",
+    "junctions": 1,
+    "pipes": 1,
+    "snapshots": 6
+  },
+  {
+    "case": "fresh-single-04",
+    "case_fingerprint": "932fcd4be528e6a3032b955edaa1e0e5117fd08edce2ba97320ff6aed28bd0f1",
+    "family": "single",
+    "junctions": 1,
+    "pipes": 1,
+    "snapshots": 6
+  },
+  {
+    "case": "fresh-single-05",
+    "case_fingerprint": "12f2705b65cebec0e40103550e3a1d96800135313c06eb33b575c1c1ff98d6b4",
+    "family": "single",
+    "junctions": 1,
+    "pipes": 1,
+    "snapshots": 6
+  },
+  {
+    "case": "fresh-single-06",
+    "case_fingerprint": "91036c384c36e42b0028bb7d535cd5453dc69086f8c74ebfc7a115de800db816",
+    "family": "single",
+    "junctions": 1,
+    "pipes": 1,
+    "snapshots": 6
+  },
+  {
+    "case": "fresh-single-07",
+    "case_fingerprint": "d0adaa85609fc8e4520f608f9584d50f655ed8410a3d6cb74460fba2bd8a44af",
+    "family": "single",
+    "junctions": 1,
+    "pipes": 1,
+    "snapshots": 6
+  },
+  {
+    "case": "fresh-series-00",
+    "case_fingerprint": "13e5827bb7173ce182e2acfd6fd3cec74d146d03836fd34c32bccf294ad4b663",
+    "family": "series",
+    "junctions": 2,
+    "pipes": 2,
+    "snapshots": 6
+  },
+  {
+    "case": "fresh-series-01",
+    "case_fingerprint": "cb9be84ad4bba256adbbecb204f9d6a417b9ed0a3f3c39cb7738299af36a4e29",
+    "family": "series",
+    "junctions": 2,
+    "pipes": 2,
+    "snapshots": 6
+  },
+  {
+    "case": "fresh-series-02",
+    "case_fingerprint": "9f00ce90654e957c9f0d3e38f3199853cf5d841412ecbff4b65fd5b8fdb2c880",
+    "family": "series",
+    "junctions": 2,
+    "pipes": 2,
+    "snapshots": 6
+  },
+  {
+    "case": "fresh-series-03",
+    "case_fingerprint": "c04e62fe9ca6dacb2bf1d150386eb77259777f5bcccb56af04b86bf9681fd620",
+    "family": "series",
+    "junctions": 2,
+    "pipes": 2,
+    "snapshots": 6
+  },
+  {
+    "case": "fresh-series-04",
+    "case_fingerprint": "ce053a56e411f1fa8669d5af54771eef8c1201b9e28af2761136dbba72d5ae10",
+    "family": "series",
+    "junctions": 2,
+    "pipes": 2,
+    "snapshots": 6
+  },
+  {
+    "case": "fresh-series-05",
+    "case_fingerprint": "ce4f8bfefffd6fdbf57e50c3f70b91eaf8e5f951f88ca0796aa9049ccdfa84a9",
+    "family": "series",
+    "junctions": 2,
+    "pipes": 2,
+    "snapshots": 6
+  },
+  {
+    "case": "fresh-series-06",
+    "case_fingerprint": "74aac391534a79f335709d1540b56b288d15f57b80c744e52275056a8d74e8f5",
+    "family": "series",
+    "junctions": 2,
+    "pipes": 2,
+    "snapshots": 6
+  },
+  {
+    "case": "fresh-series-07",
+    "case_fingerprint": "1796a768b239d6577534e821b203d80e1486d102f9abadaf00ed24a2174afb63",
+    "family": "series",
+    "junctions": 2,
+    "pipes": 2,
+    "snapshots": 6
+  },
+  {
+    "case": "fresh-fork-00",
+    "case_fingerprint": "1294891a6d6344fb0257c2b7c8e37f0f206cad6639c82d5135bc68155d0265d0",
+    "family": "fork",
+    "junctions": 3,
+    "pipes": 3,
+    "snapshots": 6
+  },
+  {
+    "case": "fresh-fork-01",
+    "case_fingerprint": "f3329edb36147ee13e81af6b897cbfa5c3085ee55711edd4cefb6c3ef18e463a",
+    "family": "fork",
+    "junctions": 3,
+    "pipes": 3,
+    "snapshots": 6
+  },
+  {
+    "case": "fresh-fork-02",
+    "case_fingerprint": "47073f14c13cf6b85e15d8d9a6fbb3203b9beb966e1e3ec0b4661c922c018a0b",
+    "family": "fork",
+    "junctions": 3,
+    "pipes": 3,
+    "snapshots": 6
+  },
+  {
+    "case": "fresh-fork-03",
+    "case_fingerprint": "5c2700b17a25714fc48e85d11c17384ea13669f09d5bfcf4a85fd96b46e22a7f",
+    "family": "fork",
+    "junctions": 3,
+    "pipes": 3,
+    "snapshots": 6
+  },
+  {
+    "case": "fresh-fork-04",
+    "case_fingerprint": "ae3a2a13939dda4ade9355235ec18886402e565be8116c2e043cb75452910acc",
+    "family": "fork",
+    "junctions": 3,
+    "pipes": 3,
+    "snapshots": 6
+  },
+  {
+    "case": "fresh-fork-05",
+    "case_fingerprint": "ff5dd9b58feb3731bb67a124da4b0e385392875181fffdcb25c4fd2890482cb0",
+    "family": "fork",
+    "junctions": 3,
+    "pipes": 3,
+    "snapshots": 6
+  },
+  {
+    "case": "fresh-fork-06",
+    "case_fingerprint": "ece67836b7a8c4502134e700037605878629e51bac386f67240a5530ba987be1",
+    "family": "fork",
+    "junctions": 3,
+    "pipes": 3,
+    "snapshots": 6
+  },
+  {
+    "case": "fresh-fork-07",
+    "case_fingerprint": "f1e9ee689e1885dfd75c806698f62e4dffc9af40a13e63fe8832389745921557",
+    "family": "fork",
+    "junctions": 3,
+    "pipes": 3,
+    "snapshots": 6
+  },
+  {
+    "case": "fresh-parallel-00",
+    "case_fingerprint": "f165e89cd5e056677e0b1184a308747a15f0d2a942d01bd1473898af51fe47df",
+    "family": "parallel",
+    "junctions": 1,
+    "pipes": 2,
+    "snapshots": 6
+  },
+  {
+    "case": "fresh-parallel-01",
+    "case_fingerprint": "346738e7aad55def1f25e7d4f9d4c1500d6777015909f9b204274b4578fb7098",
+    "family": "parallel",
+    "junctions": 1,
+    "pipes": 2,
+    "snapshots": 6
+  },
+  {
+    "case": "fresh-parallel-02",
+    "case_fingerprint": "7d777bfc578bfb841a72a95d3e455789f4306004a1896a4e5dac06c0272a7457",
+    "family": "parallel",
+    "junctions": 1,
+    "pipes": 2,
+    "snapshots": 6
+  },
+  {
+    "case": "fresh-parallel-03",
+    "case_fingerprint": "d5a5f9e84590e9add29ecedde1dee35d4bbb1e9c1aef98d20f25ff8ba2006ca5",
+    "family": "parallel",
+    "junctions": 1,
+    "pipes": 2,
+    "snapshots": 6
+  },
+  {
+    "case": "fresh-parallel-04",
+    "case_fingerprint": "c52f58f91e17a1e5c3413d4bc9940777445f9b95e3d9163b15b53fbdef3c3d3b",
+    "family": "parallel",
+    "junctions": 1,
+    "pipes": 2,
+    "snapshots": 6
+  },
+  {
+    "case": "fresh-parallel-05",
+    "case_fingerprint": "f734488d5a276b269186745dc1034f31a8d1a749918a454ceb38aa4605772343",
+    "family": "parallel",
+    "junctions": 1,
+    "pipes": 2,
+    "snapshots": 6
+  },
+  {
+    "case": "fresh-parallel-06",
+    "case_fingerprint": "ddb5a8b4da1304571c3f352b2876339d949ca36d8275ff26abe09a4c97840550",
+    "family": "parallel",
+    "junctions": 1,
+    "pipes": 2,
+    "snapshots": 6
+  },
+  {
+    "case": "fresh-parallel-07",
+    "case_fingerprint": "e3750bcc160b17bf9f264df4ff245fb3359ffef60223eaf08f232f843eee8c17",
+    "family": "parallel",
+    "junctions": 1,
+    "pipes": 2,
+    "snapshots": 6
+  },
+  {
+    "case": "fresh-diamond-00",
+    "case_fingerprint": "cdb400e8ec0ab5846a54794bd27ac00947d44747a1a9b386bd19956aa6b24177",
+    "family": "diamond",
+    "junctions": 3,
+    "pipes": 4,
+    "snapshots": 6
+  },
+  {
+    "case": "fresh-diamond-01",
+    "case_fingerprint": "3db59dd5bb951012b5cdc134594f6a848bfb60ff4322d001682fc63640c800f2",
+    "family": "diamond",
+    "junctions": 3,
+    "pipes": 4,
+    "snapshots": 6
+  },
+  {
+    "case": "fresh-diamond-02",
+    "case_fingerprint": "799cec200d038aa3b875132fe80a243cc2f3facbe9d039990eae166e4f84bde9",
+    "family": "diamond",
+    "junctions": 3,
+    "pipes": 4,
+    "snapshots": 6
+  },
+  {
+    "case": "fresh-diamond-03",
+    "case_fingerprint": "9f0f998be0e26b1243627955ad3b1f028bfbcaad8e86d9993e635725584e87de",
+    "family": "diamond",
+    "junctions": 3,
+    "pipes": 4,
+    "snapshots": 6
+  },
+  {
+    "case": "fresh-diamond-04",
+    "case_fingerprint": "627e218d4e1329f0453948bf97c6f375f5c31d871f24eba342f4f9b3e3d60fee",
+    "family": "diamond",
+    "junctions": 3,
+    "pipes": 4,
+    "snapshots": 6
+  },
+  {
+    "case": "fresh-diamond-05",
+    "case_fingerprint": "fe85cec7641c4db6169cdd39630492fb1f97e96e1c065d30ad775442881112dc",
+    "family": "diamond",
+    "junctions": 3,
+    "pipes": 4,
+    "snapshots": 6
+  },
+  {
+    "case": "fresh-diamond-06",
+    "case_fingerprint": "bd4cee6c8169536a6f9ece9cd58caaddcb6e5214dd012f9c3b53a8bc21b4700e",
+    "family": "diamond",
+    "junctions": 3,
+    "pipes": 4,
+    "snapshots": 6
+  },
+  {
+    "case": "fresh-diamond-07",
+    "case_fingerprint": "9460264545b239df8c1ed698733d9eba1089757f9b1c9ac0a6cbe49af129ea55",
+    "family": "diamond",
+    "junctions": 3,
+    "pipes": 4,
+    "snapshots": 6
+  },
+  {
+    "case": "fresh-reverse-00",
+    "case_fingerprint": "4bdde455846dcb5003fa7d64d9dd8fc4c9ce92476dac90d7e81d653f147955b0",
+    "family": "reverse",
+    "junctions": 2,
+    "pipes": 2,
+    "snapshots": 6
+  },
+  {
+    "case": "fresh-reverse-01",
+    "case_fingerprint": "adbb6f34958bead3318ee9859997cf8d105246d475a37b24f38c33c344fedb91",
+    "family": "reverse",
+    "junctions": 2,
+    "pipes": 2,
+    "snapshots": 6
+  },
+  {
+    "case": "fresh-reverse-02",
+    "case_fingerprint": "fdfe1475995909fb102a10396fa8ae0e91fe91e6bed154ebd6bbd93ef56fd44e",
+    "family": "reverse",
+    "junctions": 2,
+    "pipes": 2,
+    "snapshots": 6
+  },
+  {
+    "case": "fresh-reverse-03",
+    "case_fingerprint": "45b607dce4e68a687610bbbe57c11cd8efd0ae6860b55f42983b0a8c605ca768",
+    "family": "reverse",
+    "junctions": 2,
+    "pipes": 2,
+    "snapshots": 6
+  },
+  {
+    "case": "fresh-reverse-04",
+    "case_fingerprint": "b4de240d38aac80a855dcec36f2acaa9c0d89267e6e02ce2dd910f79c98896bb",
+    "family": "reverse",
+    "junctions": 2,
+    "pipes": 2,
+    "snapshots": 6
+  },
+  {
+    "case": "fresh-reverse-05",
+    "case_fingerprint": "27c541e5bacb1097bf2d2b0cdb45bff4679368e92852b17b9eb46cf307968ee3",
+    "family": "reverse",
+    "junctions": 2,
+    "pipes": 2,
+    "snapshots": 6
+  },
+  {
+    "case": "fresh-reverse-06",
+    "case_fingerprint": "9215fe73b474c3b693e844407ac3484315ad5a4070290bb570964b9df7af3a55",
+    "family": "reverse",
+    "junctions": 2,
+    "pipes": 2,
+    "snapshots": 6
+  },
+  {
+    "case": "fresh-reverse-07",
+    "case_fingerprint": "7b94e155f5af43e320dfb86065a280ca24f748e5847c5dec62870f1bcbff0895",
+    "family": "reverse",
+    "junctions": 2,
+    "pipes": 2,
+    "snapshots": 6
+  }
+]
