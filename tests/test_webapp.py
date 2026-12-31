@@ -16,7 +16,15 @@ except ImportError:
 @unittest.skipUnless(AVAILABLE,"Install web extra and httpx for monitoring tests")
 class WebTests(unittest.TestCase):
     def setUp(self):
-        self.store=load_store();self.client=TestClient(create_app())
+        self.store=load_store();self.client=TestClient(create_app(),base_url="http://127.0.0.1")
+    def test_version_consistent(self):
+        from water_network_ai import __version__
+        self.assertEqual(self.client.get("/api/v1/catalog").json()["version"],__version__)
+        self.assertEqual(self.client.get("/openapi.json").json()["info"]["version"],__version__)
+    def test_nonlocal_host_rejected(self):
+        response=self.client.get("/api/v1/health",headers={"Host":"external.example"})
+        self.assertEqual(response.status_code,400)
+        self.assertEqual(self.client.get("/api/v1/health",headers={"Host":"localhost:8080"}).status_code,200)
     def test_catalog_complete(self):
         r=self.client.get("/api/v1/catalog");self.assertEqual(r.status_code,200)
         self.assertEqual(len(r.json()["scenarios"]),3)

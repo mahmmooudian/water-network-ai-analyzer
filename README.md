@@ -1,237 +1,135 @@
-# Water Network AI Analyzer V2
+<div align="center">
 
-### Hydraulic Intelligence Research Workbench · Phase 3 Scientific Validation
+# Water Network AI Analyzer · V2
 
-> **Status: development checkpoint (2.0.0a9).** The canonical runtime is modular; a separate public benchmark and leakage-aware evaluation path have been implemented. This is an offline research application, not a controller, verified hydraulic optimization system, or field-certified decision aid.
+### Hydraulic Intelligence Research Workbench
 
-**Author:** Amir Mohammad Mahmoudian
-**Baseline:** v1 repository commit `8dab7d7e61344fde53101f5a8055da11b15b3741`
+![Python](https://img.shields.io/badge/Python-3.11–3.13-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![Graph ML](https://img.shields.io/badge/Graph_ML-GCN_%2B_GraphSAGE-176B82?style=for-the-badge)
+![WNTR](https://img.shields.io/badge/WNTR_%2F_EPANET-0284C7?style=for-the-badge)
+![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white)
+![License](https://img.shields.io/badge/License-MIT-64748B?style=for-the-badge)
 
-## Motivation
+![Release candidate](https://img.shields.io/badge/Version-2.0.0rc1-176B82)
+![Scope](https://img.shields.io/badge/Scope-Synthetic_research-DAA35F)
+![Tests](https://img.shields.io/badge/Local_validation-See_evidence-64748B)
 
-The first version integrates multioutput XGBoost pressure surrogates, training-local preprocessing, a reproducible synthetic smoke test, a legacy surrogate search experiment, and independent WNTR/EPANET simulation. V2 improves the reliability and scientific evidence of the system incrementally rather than asserting unverified model superiority.
+**Industrial AI · Graph Learning · Uncertainty Quantification · Hydraulic Verification**
 
-The [Phase 0 review](docs/V2_ARCHITECTURE_REVIEW.md) compares established hydraulic platforms and recent scientific work and establishes acceptance gates. The original documentation is preserved as a [V1 baseline reference](docs/V1_README.md).
+[Overview](#executive-summary) · [Architecture](#high-level-architecture) ·
+[Evidence](#verified-validation-results) · [Monitoring](#monitoring-studio) ·
+[Quick start](#quick-start) · [Documentation](#engineering-documentation)
 
-## Canonical architecture
+</div>
 
-```text
-water_network_ai/
-  contracts.py       Explicit configuration, data and result contracts
-  validation.py      Strict shape, finite-value and missing-evidence validation
-  data.py            CSV ingestion and schema inference
-  preprocessing.py   Training-local IQR clipping
-  models.py          Canonical regression service, trusted artifact persistence
-  optimization.py    Legacy surrogate experiment (unverified)
-  hydraulics.py      Independent offline WNTR/EPANET adapter
-  plots.py           Analysis plots
-  desktop.py         Existing Tkinter adapter
-  cli.py             Application entry point and reproducible synthetic smoke test
+> **Research release candidate.** This software is a local, read-only synthetic research workbench, not a field-validated system, operational controller, or certified hydraulic decision aid.
+
+## Executive Summary
+
+Water Network AI Analyzer V2 separates pressure-estimation research, scenario-disjoint validation, numerical verification and an interactive monitoring workspace. The objective is reliable, reproducible evaluation rather than assuming a learned architecture is universally superior.
+
+| Research capability | Evidence and scope |
+|---|---|
+| Aggregate pressure reconstruction | Scenario-grouped evaluation on public simulation-derived aggregates |
+| One-hour-ahead forecasting | Causal six-hour windows, no cross-scenario windows |
+| Node reconstruction | Artificial graph benchmark with harmonic, MLP, GCN, GraphSAGE and hybrid comparators |
+| Uncertainty | Scenario-level conformal intervals and transfer support diagnostics; failures retained |
+| Numerical acceptance | Independent analytic reference, EPANET and WNTR Newton on passive artificial cases |
+| Monitoring | Complete toy network, three simulation profiles, 25 hourly snapshots, read-only CSV/API |
+| Interface | Light/Night/System, accessible controls, chart/map theme palettes, responsive screens |
+
+## High-Level Architecture
+
+```mermaid
+flowchart LR
+    A["Public simulated aggregates / Artificial graphs"] --> B["Data contracts & grouped splits"]
+    B --> C["ML baselines and residual / graph models"]
+    C --> D["Frozen selection, uncertainty & evaluation"]
+    E["Analytic passive cases"] --> F["EPANET / WNTR verification"]
+    D --> G["Recorded evidence"]
+    F --> G
+    H["Bundled synthetic replay"] --> I["Typed read-only API"]
+    G --> I
+    I --> J["Monitoring Studio / offline preview"]
 ```
 
-The old duplicate modular source is preserved in `legacy/v1_modular/` for reference only. The original V1 commit and main branch are untouched during the Phase 3 checkpoint. `main.py` is a thin compatibility entry point.
+The canonical package is a modular monolith. The forecasting and graph studies are separated from numerical verification and the demonstration replay; their evidence statuses are never interchangeable.
 
-## Install and run
+| Component | Responsibility |
+|---|---|
+| `water_network_ai/` (contracts, validation, data, preprocessing, models) | Typed inputs, finite-data checks, train-local transforms, regression |
+| `water_network_ai/benchmark/` | Source manifests, grouping, evaluation, residual ensembles, conformal intervals and graph learning |
+| `water_network_ai/numerical.py`, `benchmark/phase4.py` | Fail-closed evidence and independent passive-case verification |
+| `water_network_ai/webapp/` | Local typed FastAPI service, native HTML/CSS/JS, bundled synthetic evidence |
+| `protocol/`, `results/`, `tests/` | Frozen protocols, auditable results, regression checks |
 
-Create an isolated virtual environment with Python 3.11–3.13.
+## Verified Validation Results
 
-```bash
-python -m pip install ".[desktop,hydraulics]"
-python main.py --smoke-test
-python -m water_network_ai --smoke-test
-python -m unittest discover -s tests -v
-```
+All values below are measured on simulation or artificial cases, not observed field data.
 
-Tk support is an OS-level optional prerequisite for the legacy desktop interface. To run that interface:
+| Experiment | Reference | Selected result | Interpretation |
+|---|---:|---:|---|
+| Aggregate reconstruction, 300 reserved scenarios | 1.1921 m MAE | 0.4001 m | Known simulated networks, 93.3% scenario coverage |
+| Aggregate hour-ahead, same reserve | 1.0568 m MAE | 0.7675 m | 88.7% scenario coverage; target 90% |
+| Weighted GNN, known graph-domain test | 0.3835 m harmonic MAE | 0.1947 m hybrid MAE | 49.23% less error in the tested domain |
+| Weighted GNN, unseen topologies | 0.3694 m harmonic MAE | 0.4604 m hybrid MAE | 24.62% worse; no cross-topology superiority |
+| Passive numerical suite | independent analytic reference | 192/192 accepted solver runs | 96 distinct cases, separate from the demo |
+| Fault-injection suite | expected withholding | 552/552 withheld | Missing or invalid required evidence blocks certification |
 
-```bash
-python -m water_network_ai --log-file water_network_analyzer.log
-```
+The aggregate study covers 5,000 simulated scenarios across five benchmark networks. The graph study adds 1,200 scenarios on 12 artificial graphs. The external aggregate studies include severe distribution and calibration failures; the evidence does **not** establish generalization to unseen or real-world networks. Read the original reports before reusing the numbers.
 
-For exact replication of the **measured Linux CPython 3.12 CPU environment** (including the CPU-specific XGBoost wheel):
+## Monitoring Studio
 
-```bash
-python -m pip install -r requirements-cpu-tested.txt
-python -m pip install --no-deps .
-```
+![Night-mode actual dashboard](docs/screenshots/network_dark.jpg)
 
-The wheel package was built and tested locally; platform-specific Windows validation remains future work. The tested lock is platform-specific and not asserted as a verified Windows install.
+The bundled network contains 51 fictional assets (22 nodes and 29 links), three profiles and 25 snapshots. Inspect all equipment, step through simulated hours, show pressure/head/demand/flow layers and reading labels, review asset connections and descriptive statistics, compare aligned scenario traces, search the asset register and export CSV files. Benchmark charts distinguish recorded model estimates from numerical verification. No live equipment connection or commands exist.
 
-## Numerical evidence contracts
+![Scenario comparison](docs/screenshots/comparison_dark.jpg)
 
-- Duplicate and empty input headers, overlapping feature/target names, missing labels and malformed matrices are checked explicitly.
-- A non-finite or incorrectly shaped required predictor result raises an exception: it cannot silently switch off critical-pressure evidence.
-- Exports validate names and dimensions and carry `SURROGATE_ONLY_UNVERIFIED`. A finite surrogate score is not a hydraulic feasibility certificate.
-- Model deserialization is restricted to explicitly trusted local joblib artifacts.
-- Independent simulator work files are isolated; empty or non-finite results and unresolved requested series are rejected. The small simulated network used in tests is entirely synthetic.
+## Quick Start
 
-## Validation
+**No installation:** download the repository or release source archive and open `preview/Water_Network_AI_Monitoring_Preview.html` in a local browser. It includes the complete synthetic replay and does not request HTTP(S) resources.
 
-`tests/test_core.py` preserves the original tests. `tests/test_foundation.py` adds regression tests for observed V1 failures, model persistence, package imports, shape and finite validation, and an isolated synthetic network simulator exercise. See [Phase 1 validation](docs/PHASE1_VALIDATION.md) for measured results and limitations.
-
-## Scientific boundaries
-
-- The existing baseline still uses randomized holdout and shuffled cross-validation. A separate frozen scenario- and network-group benchmark is implemented in Phase 2. The legacy workflow itself still uses randomized validation until its later migration.
-- No operational network performance, physical feasibility of proposed settings, external generalization, or autonomous control is established.
-- Public examples use synthetic or licensed public data only. Keep authorized private network inputs and run outputs local. No SCADA or device write integration is included.
-- The next phase examines advanced scientific models and uncertainty only after this benchmark checkpoint is reviewed.
-
-## License
-
-See `LICENSE`. Historic source and documentation are retained for attribution. No field datasets or network operational details are published.
-
-## Phase 2 research benchmark (2.0.0a2)
-
-See [dataset card and evaluation protocol](docs/PHASE2_DATASET_CARD.md) and [measured Phase 2 validation](docs/PHASE2_VALIDATION.md).
-
-This isolated research path does **not** replace the legacy prediction workflow. It uses published, fully simulated DiTEC-WDN pressure snapshots, not real operating data. It evaluates aggregate junction-pressure reconstruction and one-step aggregate forecasting, with scenario-disjoint and network-held-out protocols. It excludes any automated control actions.
-
-Reproduce on the tested Linux CPU environment:
-
-```bash
-python -m pip install -r requirements-cpu-tested.txt
-python -m pip install --no-deps .
-python -m water_network_ai.benchmark fetch
-python -m water_network_ai.benchmark prepare
-python -m water_network_ai.benchmark evaluate
-python scripts/plot_phase2.py
-python -m unittest discover -s tests -v
-```
-
-The source download is approximately 222 MB. Raw archives are intentionally not included, and blind-reserve rows are not evaluated. Alternatively, install the separately delivered aggregate benchmark data in `benchmarks/phase2/` (manifests and the two `*_benchmark.parquet` files). The protocol and derived-file checksums are verified before fitting. All Phase 2 model metrics and group-level evidence are preserved in `results/phase2/`.
-
-## Phase 3: transfer robustness and uncertainty
-
-The Phase 3 checkpoint evaluates a residual-learning candidate suite for two aggregate targets. Models are chosen using scenario-disjoint selection data; independent calibration scenarios create scenario-level split-conformal intervals. For unseen-network transfer, nested held-source validation chooses the candidate or conservatively retains the simple reference. See [Phase 3 research report](docs/PHASE3_VALIDATION.md).
-
-```bash
-# Phase 2 prepared files must be available; pristine reserve files stay separate.
-python -m water_network_ai.benchmark.phase3 prepare-external --raw data/benchmark_raw/ky10_1GB_24H.parquet
-python -m water_network_ai.benchmark.phase3 freeze
-python -m water_network_ai.benchmark.phase3 evaluate
-```
-
-The external shard is specified in `protocol/phase3_sources.json`; fetch via the existing verified fetch entry point with that source manifest. CPU use is intentional; cap BLAS/OpenMP threads at 2 for reproducibility. Model selection and calibration are frozen before reserve/external evaluation; a changed frozen result fails closed. Forecasting requires previously measured whole-network aggregate observations (not only sparse sensors).
-
-The future monitoring UI should visualize simulated asset classes, time-series playback, uncertainty and data quality coherently. No live connection or actuation is implemented. Node-level graph learning requires a separately validated graph/measurement protocol; aggregate results cannot establish node-level validity.
-
-**External transfer caveat.** The original external ky10 simulated shard contains implausibly extreme finite aggregate pressure values and completely failed clean scenario coverage. A separately frozen D-town follow-up retained the original policy and revealed severe state-interval miscalibration even for inputs within the train-only empirical envelope. The support diagnostic flags gross shifts; it does not establish reliability or replace target-domain validation. See the Phase 3 report and `results/phase3/support_diagnostics.csv`.
-
-## Phase 3B: independent artificial-graph benchmark
-
-A separate node-level research benchmark compares pressure/head mean, harmonic
-head interpolation, Ridge, MLP, GCN, mean GraphSAGE and a GraphSAGE-harmonic hybrid
-on two independently generated artificial graph profiles. Each includes 3
-training graph families, 1 selection/calibration-only family and 2 completely
-unseen test topology families. All inputs and graph structures are synthetic.
-See [Phase 3B GNN report](docs/PHASE3B_GNN_VALIDATION.md).
-
-The archived toy graph data and model weights are included with the checkpoint.
-To evaluate without retraining, run:
-
-```bash
-python -m water_network_ai.benchmark.gnn_evaluate evaluate
-python -m water_network_ai.benchmark.gnn_evaluate evaluate --base benchmarks/gnn_weighted --out results/gnn_weighted --protocol protocol/gnn_weighted.json --model-protocol protocol/gnn_weighted_model.json
-python -m unittest discover -s tests -v
-```
-
-To replicate from scratch, generate the artificial EPANET scenarios using
-`python -m water_network_ai.benchmark.gnn_data` and the weighted counterpart
-`python -m water_network_ai.benchmark.gnn_data --protocol protocol/gnn_weighted.json --out benchmarks/gnn_weighted`.
-Then invoke `gnn_evaluate freeze` with a new output folder before evaluation.
-Frozen artifacts are checked by SHA-256. Consider the graph-based models experimental:
-the hybrid improves in-domain performance in the variable weighted profile but
-does not reliably transfer to unseen graphs. Do not present any results as
-field validation or as an operational decision/control capability. 
-
-## Phase 4: numerical acceptance and fail-closed evidence
-
-Phase 4 independently checks 96 distinct passive synthetic scenarios using a
-closed-form reference, EPANET 2.2 and WNTR's Newton engine. The original
-one-case failure is preserved; the remediated solver tolerance and corrected
-disjoint confirmation suite pass 192/192 solver evaluations, 96/96 cross-solver
-checks and 552/552 evidence-failure injections. The adjacent-seed preliminary
-confirmation was found to overlap and is retained only as a diagnostic.
-See [Phase 4 report](docs/PHASE4_VALIDATION.md).
-
-```bash
-python scripts/audit_phase4_independence.py
-python -m water_network_ai.benchmark.phase4 --protocol protocol/phase4_remediated.json
-python -m water_network_ai.benchmark.phase4 --protocol protocol/phase4_fresh.json --out results/phase4_fresh
-python -m unittest discover -s tests -v
-```
-
-The evidence contract binds a numerical audit to candidate/reference content,
-rejects stale or invalid data and separates independently checked synthetic
-simulation from unverified simulation and ML estimates. It does not certify
-arbitrary networks or real-world performance. These statuses are designed for
-the next offline monitoring interface.
-
-## Phase 5: Monitoring Studio
-
-![Monitoring Studio — tested desktop](docs/screenshots/monitoring_desktop.png)
-
-A read-only local web dashboard on the canonical research package. It shows the
-entire artificial 22-node, 29-link network, pump/tank/valve and pipe asset
-selection, time replay, pressure/flow layers, matched scenario comparison,
-measured graph/aggregate model benchmarks and frozen uncertainty example
-replays. See [Phase 5 report](docs/PHASE5_MONITORING.md).
-
-### Quick start
-
-**No installation:** open [the standalone interactive preview](preview/Water_Network_AI_Monitoring_Preview.html)
-from the extracted repository in a local browser. It embeds the same validated
-bundle at build time and does not make HTTP(S) requests.
-
-**Local API and application:**
+**Local application:** use an isolated Python 3.11–3.13 environment.
 
 ```bash
 python -m pip install ".[web]"
 python -m water_network_ai.webapp --open
 ```
 
-Open http://127.0.0.1:8080/ (loopback only). On Windows use
-`start_dashboard.bat` after installation. An optional `--port` argument
-selects another local port. OpenAPI schema: `/openapi.json`.
-This app intentionally accepts only the bundled artificial scenario data, with no
-live telemetry, real-world network imports or equipment control. The monitored
-demo is unverified simulation; the independent numerical evidence pertains to
-the separate passive synthetic suite.
-
-### Validation
+Open `http://127.0.0.1:8080/`. The server binds only to loopback and permits local Host headers. Windows users can run `start_dashboard.bat` after installation. Optional standalone CLI test:
 
 ```bash
-python -m pip install ".[web,test,hydraulics,benchmark,desktop]"
-python -m unittest discover -s tests -v
+python -m water_network_ai --smoke-test
 ```
 
-115 tests passed in the CPU environment, including 13 local API tests. The
-full browser interaction suite was tested at desktop and mobile viewport sizes,
-including failed-request recovery, benchmark model interval replay and export.
-The installed wheel and standalone HTML were smoke-tested. Browser test log
-and original screenshots are preserved under docs. Windows runtime and larger
-network scaling have not yet been independently validated.
+For the exact tested Linux x86_64 / CPython 3.12 CPU environment:
 
-### Interface refinement (V2.0.0a7)
+```bash
+python -m pip install -r requirements-cpu-tested.txt
+python -m pip install --no-deps .
+python -m pip check
+python scripts/run_release_tests.py --profile public
+```
 
-The monitoring workspace now uses a restrained engineering-console design with
-a compact readout strip, searchable/filterable asset register, clearer selection
-state and responsive navigation. Scientific evidence and simulation datasets
-are unchanged. See [interface refinement and test results](docs/UI_REDESIGN.md).
+The public profile permits only three named tests to skip when separate aggregate data is absent. For full tests, extract the Phase 2 benchmark and Phase 3 confirmation data archives into the repository root; run `python scripts/run_release_tests.py --profile full`. This profile rejects every skip. See the reproduction guide below. The Windows and alternate Python CI matrix is configured but must be verified by actual GitHub workflow runs.
 
-### Detailed Workbench (V2.0.0a8)
+## Engineering Documentation
 
-Five map metric layers, reading/flow-direction overlays, expandable schematic,
-asset connections and descriptive statistics, per-asset export, network pressure
-envelope/demand/distribution charts and aligned asset-level scenario comparison
-are now available. [Design and validation notes](docs/UI_WORKBENCH_DETAILS.md).
+| Document | Contents |
+|---|---|
+| [Phase 0 architecture review](docs/V2_ARCHITECTURE_REVIEW.md) | Comparison of research platforms and technical design decisions |
+| [Phase 1 validation](docs/PHASE1_VALIDATION.md) | Canonical package and regression guards |
+| [Phase 2 data card](docs/PHASE2_DATASET_CARD.md) / [validation](docs/PHASE2_VALIDATION.md) | DiTEC attribution, grouped benchmark, baselines and leakage tests |
+| [Phase 3 robust learning](docs/PHASE3_VALIDATION.md) | Residual ensembles, conformal intervals and failed transfer |
+| [Graph learning study](docs/PHASE3B_GNN_VALIDATION.md) | Frozen graph experiments and held topology results |
+| [Numerical verification](docs/PHASE4_VALIDATION.md) | Passive reference suites, corrected convergence and faults |
+| [Monitoring](docs/PHASE5_MONITORING.md) / [Workbench](docs/UI_WORKBENCH_DETAILS.md) / [Night theme](docs/UI_NIGHT_MODE.md) | UI, API and browser validation |
+| [Release qualification](docs/PHASE6_RELEASE_QUALIFICATION.md) | Reproduction, observed checks and remaining release gates |
+| [Previous checkpoints](docs/V2_CHECKPOINT_HISTORY.md) / [V1 README](docs/V1_README.md) | Earlier commands and original baseline |
 
-### Night-mode Workbench (V2.0.0a9)
+## Research Boundaries and License
 
-Choose **System**, **Light** or **Night** in the top bar. The selection persists
-where browser storage is available, and System follows the device preference.
-A dedicated SVG palette preserves chart/legend consistency; the comparison
-trace also uses dash encoding. The selected asset, scenario and replay time
-remain unchanged during a theme switch. [Theme implementation and validation](docs/UI_NIGHT_MODE.md).
+The code is MIT-licensed. Public DiTEC-derived aggregates are attributed to the original authors under CC BY 4.0; see [third-party data](THIRD_PARTY_DATA.md). The included graph and replay data are artificial. No raw individual source pressures, field topology, operational inputs, or private trained assets are redistributed. Independently validate any new dataset and do not use this demonstration for operational decisions.
 
-![Night monitoring view](docs/screenshots/network_dark.jpg)
+**Author:** Amir Mohammad Mahmoudian · [GitHub profile](https://github.com/mahmmooudian)

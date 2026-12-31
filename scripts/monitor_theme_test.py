@@ -6,7 +6,7 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright, expect
 
 def verify_contrast(page, selector, background, ratio=4.5, prop="color"):
-    result=page.evaluate("""([selector,background,prop])=>{
+    result=page.evaluate(r"""([selector,background,prop])=>{
       const fg=getComputedStyle(document.querySelector(selector))[prop];
       const bg=getComputedStyle(document.querySelector(background)).backgroundColor;
       function lum(color){const rgb=color.match(/[\d.]+/g).slice(0,3).map(Number).map(v=>v/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);return rgb[0]*.2126+rgb[1]*.7152+rgb[2]*.0722}

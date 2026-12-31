@@ -21,7 +21,7 @@ def main():
         with urlopen(a.url+"/api/v1/scenarios/day-profile",timeout=2) as r:body=r.read()
         measurements.append((time.perf_counter()-t)*1000)
     with sync_playwright() as p:
-        browser=p.chromium.launch(headless=True,executable_path=os.environ.get("CHROMIUM_BIN") or None,args=["--no-sandbox","--disable-dev-shm-usage","--disable-gpu","--no-zygote","--single-process"])
+        browser=p.chromium.launch(headless=True,executable_path=os.environ.get("CHROMIUM_BIN") or None,args=["--no-sandbox","--disable-dev-shm-usage","--disable-gpu"])
         page=browser.new_page(viewport={"width":1440,"height":1000},device_scale_factor=1,accept_downloads=True)
         errors=[];page.on("pageerror",lambda err:errors.append(str(err)))
         console=[];page.on("console",lambda msg:console.append(msg.text) if msg.type=="error" else None)

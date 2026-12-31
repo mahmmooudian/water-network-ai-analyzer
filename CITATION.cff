@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use this software, cite this release candidate and the underlying DiTEC-WDN dataset when relevant."
+title: "Water Network AI Analyzer V2"
+type: software
+authors:
+  - family-names: Mahmoudian
+    given-names: Amir Mohammad
+version: "2.0.0rc1"
+license: MIT
+repository-code: "https://github.com/mahmmooudian/water-network-ai-analyzer"
+abstract: "Offline synthetic hydraulic intelligence research workbench: grouped aggregate benchmarks, artificial graph reconstruction, uncertainty evaluation, numerical verification and monitoring."
