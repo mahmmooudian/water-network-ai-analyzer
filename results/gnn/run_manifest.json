@@ -1,0 +1,13 @@
+{
+  "best_neural": "sage_harmonic",
+  "frozen_sha256": "66e8353fcfe6485bff373870552f6912aa79bd2072e17879af2ee6c960a5d468",
+  "heldout_graphs": [
+    "random_mesh",
+    "two_loops"
+  ],
+  "metric_cells": 160,
+  "models": 8,
+  "neural_runs": 12,
+  "scope": "entirely artificial small graphs and offline simulations; no real network mapping, intervention, control or operational recommendations",
+  "selection": "harmonic_head"
+}

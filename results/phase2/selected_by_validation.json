@@ -1,0 +1,82 @@
+[
+  {
+    "fit_seconds": 0.002041705000010552,
+    "fold": "leave_network_out:CTOWN_1GB_24H",
+    "selected_by_validation": "ridge",
+    "test_mae": 0.22051847742821232,
+    "test_r2": 0.9997225418592101,
+    "test_rmse": 0.269266308486476,
+    "track": "forecast",
+    "validation_mae": 1.240412022290927
+  },
+  {
+    "fit_seconds": 0.1683740830003444,
+    "fold": "leave_network_out:ky14_1GB_24H",
+    "selected_by_validation": "histgb",
+    "test_mae": 0.8789532574114756,
+    "test_r2": 0.9935294881822954,
+    "test_rmse": 1.651149856297692,
+    "track": "forecast",
+    "validation_mae": 1.0496525000659083
+  },
+  {
+    "fit_seconds": 0.0017166019997603144,
+    "fold": "leave_network_out:ky5_1GB_24H",
+    "selected_by_validation": "ridge",
+    "test_mae": 1.612281466651328,
+    "test_r2": 0.9828191948128191,
+    "test_rmse": 3.1494913278277363,
+    "track": "forecast",
+    "validation_mae": 0.3083589033406165
+  },
+  {
+    "fit_seconds": 0.005483583000568615,
+    "fold": "scenario_grouped",
+    "selected_by_validation": "ridge",
+    "test_mae": 0.7652735684424612,
+    "test_r2": 0.992705109065574,
+    "test_rmse": 1.8755737682083702,
+    "track": "forecast",
+    "validation_mae": 0.8672696542559194
+  },
+  {
+    "fit_seconds": 0.16652361500018742,
+    "fold": "leave_network_out:CTOWN_1GB_24H",
+    "selected_by_validation": "histgb",
+    "test_mae": 3.4802497551628844,
+    "test_r2": 0.9478609718839366,
+    "test_rmse": 3.6908001753689335,
+    "track": "state",
+    "validation_mae": 0.610746035472058
+  },
+  {
+    "fit_seconds": 0.1734692720001476,
+    "fold": "leave_network_out:ky14_1GB_24H",
+    "selected_by_validation": "histgb",
+    "test_mae": 0.7823784081571324,
+    "test_r2": 0.9973586909160538,
+    "test_rmse": 1.0670269174563458,
+    "track": "state",
+    "validation_mae": 0.4601445881184253
+  },
+  {
+    "fit_seconds": 0.0016959009999482078,
+    "fold": "leave_network_out:ky5_1GB_24H",
+    "selected_by_validation": "ridge",
+    "test_mae": 0.8486822586155877,
+    "test_r2": 0.998154410595931,
+    "test_rmse": 1.0360967782314552,
+    "track": "state",
+    "validation_mae": 0.4957744757699012
+  },
+  {
+    "fit_seconds": 0.23229200500009028,
+    "fold": "scenario_grouped",
+    "selected_by_validation": "histgb",
+    "test_mae": 0.5432076668969815,
+    "test_r2": 0.9989020425105463,
+    "test_rmse": 0.7425363165114496,
+    "track": "state",
+    "validation_mae": 0.5334384203016964
+  }
+]

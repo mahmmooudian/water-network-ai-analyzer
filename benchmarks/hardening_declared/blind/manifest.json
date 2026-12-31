@@ -1,0 +1,67 @@
+{
+  "files": {
+    "dblind01": {
+      "kind": "banded",
+      "max": 69.50067901611328,
+      "min": 45.32063293457031,
+      "n": 19,
+      "scenarios": 30,
+      "seed": 1547919,
+      "sha256": "e5cbc35d1542260538b3793e0c8a2844ebe413e971054e036ed21869867d2ef6",
+      "steps": 4
+    },
+    "dblind02": {
+      "kind": "hub",
+      "max": 68.48040008544922,
+      "min": 43.0894775390625,
+      "n": 27,
+      "scenarios": 30,
+      "seed": 1548940,
+      "sha256": "18629238dc34abe87a57480188d3a91f65b3b97ea3000aa6c709c47aa707d9fe",
+      "steps": 4
+    },
+    "dblind03": {
+      "kind": "banded",
+      "max": 68.08287811279297,
+      "min": 43.25077819824219,
+      "n": 35,
+      "scenarios": 30,
+      "seed": 1549961,
+      "sha256": "6db70b056f5b6b45d05b87fa350c9157a70d44741d5a077ab970f2f7a0f4caf9",
+      "steps": 4
+    },
+    "dblind04": {
+      "kind": "hub",
+      "max": 68.99340057373047,
+      "min": 43.9376106262207,
+      "n": 49,
+      "scenarios": 30,
+      "seed": 1550982,
+      "sha256": "ef64c58c387b3f2484009ddac5c8c0c0b3273fb330782679294a3c59247763cd",
+      "steps": 4
+    },
+    "dblind05": {
+      "kind": "banded",
+      "max": 69.57667541503906,
+      "min": 43.6021842956543,
+      "n": 57,
+      "scenarios": 30,
+      "seed": 1552003,
+      "sha256": "b8d0912c76fdb958e364d6979a212bf4525cc553e2a1278b1db2c78ac7ead1ac",
+      "steps": 4
+    },
+    "dblind06": {
+      "kind": "hub",
+      "max": 69.23233795166016,
+      "min": 43.00651168823242,
+      "n": 65,
+      "scenarios": 30,
+      "seed": 1553024,
+      "sha256": "09b7ddfef13d8711aa811f9574e4903a4f74e30481448613e9ed25535eb30449",
+      "steps": 4
+    }
+  },
+  "protocol_hash": "2afe6c190151157a67055258b18f3e9799f930f4699daf75e9cdddf1db5a9035",
+  "role": "blind",
+  "scope": "New entirely artificial passive toy simulations and separate abstract graph scaling study; read-only estimates; no actual infrastructure, field decisions, or control"
+}

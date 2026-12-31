@@ -1,0 +1,15 @@
+{
+  "blind_graph_count": 36,
+  "blind_manifest_sha256": "81ce8cfc38b8e5e3cff69aed7c4faf705706bf112b726579d00c21d7ad11dc0d",
+  "blind_scenario_count": 432,
+  "files": {
+    "blind_scenarios.csv": "f55ba25f54894a1ec9933357bc0ff382f9c6e8eaef59787127a36aebb319be77",
+    "calibration_graphs.csv": "dd90a11f67dcabd9fbcc3865556ca93a07c656d30ccebd8e59d2c4a4043e3e6c",
+    "calibration_scenarios.csv": "7cf4bd8504d32cfafdd6203c5d8dc64a39cb27814235dc6b30834bb37c7ec703",
+    "interval_statistics.csv": "8384a26b0513dc9d12718bb9bddb2e52989d572e65330017fe745ee46a1d6598",
+    "paired_graph_statistics.csv": "a123d0a1c8f0d7eaf8c06361dd0f5954e32853fd6c7e0c764eaf20ba0947cabd"
+  },
+  "freeze_sha256": "31f6bdc201e1aa8acb8fa741b7cce240c44c62602221c9de2427e34b07d37492",
+  "paired_cells": 2592,
+  "scope": "Artificial passive toy hydraulic simulation and graph-signal inference only; declared synthetic noise; no actual infrastructure, control, or field certification"
+}

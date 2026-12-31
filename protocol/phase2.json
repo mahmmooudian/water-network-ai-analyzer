@@ -1,0 +1,26 @@
+{
+  "protocol_id": "ditec-aggregate-pressure-v1",
+  "version": 1,
+  "dataset_revision": "9a30ccd6309c03f524c0a4b5f5e6eb10b8b577c9",
+  "seed": 20261231,
+  "sensor_fraction": 0.2,
+  "expected_scenarios_per_network": 1000,
+  "expected_steps_per_scenario": 24,
+  "split_fractions": {"train": 0.60, "validation": 0.15, "test": 0.15, "reserve": 0.10},
+  "networks": ["CTOWN_1GB_24H", "ky14_1GB_24H", "ky5_1GB_24H"],
+  "tracks": {
+    "state": {"description": "Contemporaneous aggregate of hidden junction pressure, from fixed observed sensor summaries", "features": ["sensor_mean", "sensor_std", "sensor_q10", "sensor_median", "sensor_q90"], "target": "hidden_mean", "reference": "sensor_mean"},
+    "forecast": {"description": "One-step-ahead aggregate pressure forecast from observed historical aggregate values; no future data", "features": ["lag_1", "lag_2", "lag_4", "lag_6", "past_mean6", "past_std6"], "target": "next_mean", "reference": "lag_1", "lookback": 6, "horizon_steps": 1}
+  },
+  "protocols": ["scenario_grouped", "leave_network_out"],
+  "models": {
+    "mean": {"type": "training_target_mean"},
+    "reference": {"type": "sensor_mean_or_persistence"},
+    "ridge": {"alpha": 10.0},
+    "histgb": {"max_iter": 120, "learning_rate": 0.08, "max_leaf_nodes": 31, "l2_regularization": 1.0},
+    "xgb": {"n_estimators": 120, "max_depth": 4, "learning_rate": 0.08, "subsample": 0.85, "colsample_bytree": 0.85, "reg_lambda": 1.0, "seeds": [42, 43, 44], "n_jobs": 2}
+  },
+  "selection_metric": "validation_mae",
+  "bootstrap": {"repetitions": 300, "unit": "within-network scenario groups", "seed": 20270101},
+  "scope": "public simulated aggregate pressure research only; no control actions, individual-node predictions or actual-network data"
+}

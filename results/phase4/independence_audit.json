@@ -1,0 +1,9 @@
+{
+  "adjacent_config_trial_intersection": 41,
+  "adjacent_seed_trial_intersection": 42,
+  "fresh_config_intersection": 0,
+  "fresh_seed_intersection": 0,
+  "fresh_unique_configurations": 48,
+  "note": "Adjacent-seed trial excluded from independent confirmation. Audit was performed before corrected fresh solver evaluation.",
+  "original_unique_configurations": 48
+}

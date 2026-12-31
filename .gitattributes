@@ -1,0 +1,9 @@
+# Keep source line endings deterministic across Windows and Linux.
+* text=auto eol=lf
+
+# Research evidence and bundled demos are checksum-bound byte-for-byte.
+# Never let Git rewrite their contents during checkout or staging.
+benchmarks/** -text
+results/** -text
+water_network_ai/webapp/data/** -text
+preview/** -text

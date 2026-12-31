@@ -1,0 +1,8 @@
+[
+  {
+    "network": "ky10_1GB_24H",
+    "url": "https://huggingface.co/datasets/rugds/ditec-wdn/resolve/9a30ccd6309c03f524c0a4b5f5e6eb10b8b577c9/ky10_1GB_24H/node_pressure-0-dynamic_output.parquet",
+    "size_bytes": 174058616,
+    "sha256": "aaaefceff7e42737491844f386a7ac2ce1f2d4c526794f82f61529918ffecc4f"
+  }
+]

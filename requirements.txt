@@ -1,7 +1,2 @@
-numpy
-pandas
-matplotlib
-scikit-learn
-xgboost
-joblib
-wntr
+# Compatibility entry point for installers. Prefer python -m pip install ".[web]".
+.[web,test,hydraulics,benchmark,desktop]

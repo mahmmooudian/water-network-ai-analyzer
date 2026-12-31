@@ -1,0 +1,31 @@
+{
+  "calibration_manifest_hash": "19194e96112663d311a75e816b0fb708e3090dc16e27fcf0956fecd94fc5c117",
+  "calibration_rows_hash": "7cf4bd8504d32cfafdd6203c5d8dc64a39cb27814235dc6b30834bb37c7ec703",
+  "fixed_policy": {
+    "0": "harmonic",
+    "0.25": "head-mean",
+    "0.75": "head-mean"
+  },
+  "protocol_hash": "e49b87b1bca024f885873f8a15b7b0a78d6754a9b087b01802c58e769d951713",
+  "quantiles": {
+    "0": {
+      "adaptive": 5.977494078142325,
+      "calibration_graphs": 24,
+      "fixed": 0.9339909386447189,
+      "rank": 23
+    },
+    "0.25": {
+      "adaptive": 9.787377990088853,
+      "calibration_graphs": 24,
+      "fixed": 1.7398891542063808,
+      "rank": 23
+    },
+    "0.75": {
+      "adaptive": 7.415316893932815,
+      "calibration_graphs": 24,
+      "fixed": 1.9675632007668042,
+      "rank": 23
+    }
+  },
+  "scope": "Artificial passive toy hydraulic simulation and graph-signal inference only; declared synthetic noise; no actual infrastructure, control, or field certification"
+}

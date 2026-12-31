@@ -48,3 +48,65 @@ runs/
 # OS generated files
 .DS_Store
 Thumbs.db
+
+# Python caches and build artifacts
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+
+# Benchmark manifests are reproducibility artifacts, not runtime private data.
+!protocol/*.json
+!benchmarks/phase2/*.json
+# Raw source parquet files are fetched separately by verified public URL.
+/data/benchmark_raw/
+
+# Aggregated data is delivered separately; reserved labels are not committed.
+benchmarks/phase2/*.parquet
+!results/phase2/*.json
+
+# Phase 3 confirmation data remains separate from source distribution.
+!benchmarks/phase3/*.json
+benchmarks/phase3/*.parquet
+!results/phase3/*.json
+!benchmarks/phase3/followup/*.json
+benchmarks/phase3/followup/*.parquet
+
+# Artificial Phase 3B benchmark manifests and synthetic learned parameters
+!benchmarks/gnn/*.json
+!benchmarks/gnn_weighted/*.json
+!results/gnn/*.json
+!results/gnn_weighted/*.json
+
+# Phase 4 numerical verification manifests
+!results/phase4/*.json
+!results/phase4_initial/*.json
+!results/phase4_fresh/*.json
+!results/phase4_fresh_overlap/*.json
+
+# Bundled artificial monitoring scenarios and validated browser result
+!water_network_ai/webapp/data/*.json
+!docs/PHASE5_BROWSER_TEST.json
+!docs/UI_REDESIGN_BROWSER_TEST.json
+!docs/UI_WORKBENCH_BROWSER_TEST.json
+
+!docs/UI_NIGHT_THEME_TEST.json
+!docs/UI_NIGHT_BROWSER_REGRESSION.json
+!docs/PHASE6_EVIDENCE_AUDIT.json
+!docs/PHASE6_PUBLIC_EVIDENCE_AUDIT.json
+!docs/PHASE6_BROWSER_TEST.json
+!docs/PHASE6_THEME_TEST.json
+/browser-results/
+/dist/
+!benchmarks/hardening/*/*.json
+!benchmarks/hardening_robust/*/*.json
+!benchmarks/hardening_declared/*/*.json
+!results/hardening/*.json
+!results/hardening_robust/*.json
+!results/hardening_declared/*.json
+!docs/RC2_*.json
+!benchmarks/rc3_confirmatory/*/*.json
+!results/rc3_confirmatory/*.json
+!docs/RC3_*.json

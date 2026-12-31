@@ -1,0 +1,3 @@
+Clean-directory wheel install (--no-deps in the tested reference environment):
+bundled scenario data, frozen research examples, index and JavaScript assets verified.
+Standalone HTML browser test: all main views, model interval replay and CSV download passed; no HTTP(S) requests.

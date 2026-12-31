@@ -1,0 +1,20 @@
+[
+  {
+    "network": "CTOWN_1GB_24H",
+    "url": "https://huggingface.co/datasets/rugds/ditec-wdn/resolve/9a30ccd6309c03f524c0a4b5f5e6eb10b8b577c9/CTOWN_1GB_24H/node_pressure-0-dynamic_output.parquet",
+    "size_bytes": 72210310,
+    "sha256": "a0cdd566a9ad605b0ea7121896a47e6187b0c603ce577e1933289aa713f28518"
+  },
+  {
+    "network": "ky14_1GB_24H",
+    "url": "https://huggingface.co/datasets/rugds/ditec-wdn/resolve/9a30ccd6309c03f524c0a4b5f5e6eb10b8b577c9/ky14_1GB_24H/node_pressure-0-dynamic_output.parquet",
+    "size_bytes": 70999983,
+    "sha256": "cc3cbc673bb687b67cc43b689decbd7356caae247af0880e686b50df67345fe5"
+  },
+  {
+    "network": "ky5_1GB_24H",
+    "url": "https://huggingface.co/datasets/rugds/ditec-wdn/resolve/9a30ccd6309c03f524c0a4b5f5e6eb10b8b577c9/ky5_1GB_24H/node_pressure-0-dynamic_output.parquet",
+    "size_bytes": 78729103,
+    "sha256": "7f06fd98be97beef89a6668e38c48c586d46c318dccde58cce951b0848b8f2c8"
+  }
+]

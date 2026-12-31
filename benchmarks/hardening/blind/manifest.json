@@ -1,0 +1,67 @@
+{
+  "files": {
+    "blind01": {
+      "kind": "cluster",
+      "max": 68.70247650146484,
+      "min": 44.2875862121582,
+      "n": 16,
+      "scenarios": 30,
+      "seed": 1062913,
+      "sha256": "f8ef3d73ed2f46823f0d7e5ea598dbe844075240992c129cca6be8f52535f920",
+      "steps": 4
+    },
+    "blind02": {
+      "kind": "cluster",
+      "max": 68.52669525146484,
+      "min": 42.953208923339844,
+      "n": 24,
+      "scenarios": 30,
+      "seed": 1063934,
+      "sha256": "fd72ce295da17228ebcaec31b98567fe205986763d5e10cad135331ea88051fe",
+      "steps": 4
+    },
+    "blind03": {
+      "kind": "branch",
+      "max": 66.99188995361328,
+      "min": 43.10606384277344,
+      "n": 32,
+      "scenarios": 30,
+      "seed": 1064955,
+      "sha256": "400ee95ede3eaf38141749d0733089c50d5850c38d08e2bab019730364fa8f14",
+      "steps": 4
+    },
+    "blind04": {
+      "kind": "branch",
+      "max": 68.59695434570312,
+      "min": 43.008846282958984,
+      "n": 48,
+      "scenarios": 30,
+      "seed": 1065976,
+      "sha256": "f380259da9a6346499d1503257c743bbc38e58373da8d1d3c55a12e6ba911394",
+      "steps": 4
+    },
+    "blind05": {
+      "kind": "cluster",
+      "max": 69.20076751708984,
+      "min": 40.488277435302734,
+      "n": 56,
+      "scenarios": 30,
+      "seed": 1066997,
+      "sha256": "a6c774aa816745e67187ddba9fc02018eeaec4ae03579b6013013e85df62b9dc",
+      "steps": 4
+    },
+    "blind06": {
+      "kind": "branch",
+      "max": 69.11380004882812,
+      "min": 42.714805603027344,
+      "n": 64,
+      "scenarios": 30,
+      "seed": 1068018,
+      "sha256": "f202b136624b579ac985fffb8c13ff9b6ffdc0617e59a4bff06c54c2f20e0b58",
+      "steps": 4
+    }
+  },
+  "protocol_hash": "3574b350ce622cd39e72e2d9db68edaede778a0c774b39860fc64b0ce401b3e0",
+  "role": "blind",
+  "scope": "New entirely artificial passive toy simulations and separate abstract graph scaling study; read-only estimates; no actual infrastructure, field decisions, or control"
+}

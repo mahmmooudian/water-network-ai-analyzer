@@ -1,0 +1,6 @@
+2026-12-31 21:26:09,954 | INFO | water_network_ai.models | Model trained | rows=120 | features=3 | targets=2 | RMSE=0.6917 | R2=0.9753
+2026-12-31 21:26:10,212 | INFO | water_network_ai.models | Model trained | rows=119 | features=3 | targets=2 | RMSE=1.1605 | R2=0.9383
+SMOKE TEST PASSED
+Critical model RMSE: 0.6917
+Critical model R2:   0.9753
+PSO score:           0.6290

@@ -1,0 +1,39 @@
+{
+  "files": {
+    "forecast_external.parquet": {
+      "bytes": 693174,
+      "rows": 18000,
+      "sha256": "644a60a4fc7d63e8259e14d1910a80e1c2d50ae647cec899293e6c94835cb93c"
+    },
+    "state_external.parquet": {
+      "bytes": 914050,
+      "rows": 24000,
+      "sha256": "0448766cd4b99613a42b2b3cd7bad40fbf7e83df2be7ff034dc0070638d14400"
+    }
+  },
+  "note": "Unseen public simulated network; aggregate features only",
+  "qa": {
+    "affected_groups": 0,
+    "cross_scenario_exact_repeat_rows": 0,
+    "duplicate_identifiers": 0,
+    "hidden_junctions": 736,
+    "infinite_values": 0,
+    "junctions": 920,
+    "missing_values": 0,
+    "network": "ky10_1GB_24H",
+    "observed_junctions": 184,
+    "pressure_values_checked": 22080000,
+    "scenarios": 1000,
+    "sensor_hidden_intersection": 0,
+    "sensor_mask_hash": "8675d2b837f4668aeea7eb790f0a56d5bcb8057ced81619953e2418d9dfde43e",
+    "source_rows": 24000,
+    "steps_per_scenario": 24,
+    "within_scenario_exact_repeat_rows": 0
+  },
+  "source": {
+    "network": "ky10_1GB_24H",
+    "sha256": "aaaefceff7e42737491844f386a7ac2ce1f2d4c526794f82f61529918ffecc4f",
+    "size_bytes": 174058616,
+    "url": "https://huggingface.co/datasets/rugds/ditec-wdn/resolve/9a30ccd6309c03f524c0a4b5f5e6eb10b8b577c9/ky10_1GB_24H/node_pressure-0-dynamic_output.parquet"
+  }
+}

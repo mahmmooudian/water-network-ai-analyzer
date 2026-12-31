@@ -1,0 +1,18 @@
+{
+  "benchmark_folds": 8,
+  "data_manifest_sha256": "cdd57973d7e1f89d083390f275894056e0d9d854dfe3d0ee99487da69587d391",
+  "environment": {
+    "machine": "x86_64",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "pyarrow": "25.0.1",
+    "python": "3.12.16",
+    "scikit-learn": "1.8.0",
+    "xgboost": "3.5.0"
+  },
+  "metrics_scope": "synthetic DiTEC aggregate pressure; descriptive, not field performance",
+  "protocol_hash": "f987d231555e8587d9a847bb1780f45e1c78d377afde7dd44ad8d2a5db6cacee",
+  "reserve_evaluations": 0,
+  "runs": 56,
+  "selection": "mean validation MAE across model family seeds"
+}

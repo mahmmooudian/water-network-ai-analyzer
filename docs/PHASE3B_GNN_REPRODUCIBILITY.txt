@@ -1,0 +1,6 @@
+results/gnn/test_metrics.csv: OK
+results/gnn/seed_metrics.csv: OK
+results/gnn/scenario_metrics.csv.gz: OK
+results/gnn_weighted/test_metrics.csv: OK
+results/gnn_weighted/seed_metrics.csv: OK
+results/gnn_weighted/scenario_metrics.csv.gz: OK

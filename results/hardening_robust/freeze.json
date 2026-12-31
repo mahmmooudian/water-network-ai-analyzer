@@ -1,0 +1,164 @@
+{
+  "bounds": {
+    "dispersed|0.25": [
+      [
+        14.2,
+        -0.034360889965557785,
+        1.1678738274410394
+      ],
+      [
+        47.8,
+        0.9376709278582919,
+        1.6473703745820663
+      ]
+    ],
+    "dispersed|0.5": [
+      [
+        14.2,
+        -0.048744658337782985,
+        1.0432185368496667
+      ],
+      [
+        47.8,
+        1.1158258399036585,
+        1.4408077194930333
+      ]
+    ],
+    "quiet|0.25": [
+      [
+        14.2,
+        -0.0036509451310350305,
+        1.1678738274410394
+      ],
+      [
+        47.8,
+        0.0425408814832847,
+        1.6473703745820663
+      ]
+    ],
+    "quiet|0.5": [
+      [
+        14.2,
+        -0.004232925858463572,
+        1.0485413045345227
+      ],
+      [
+        47.8,
+        0.04853525432736714,
+        1.4403238315216829
+      ]
+    ]
+  },
+  "calibration": {
+    "dispersed|0.25": {
+      "adaptive": 5.021629764145281,
+      "calibration_graphs": 4,
+      "fixed": 1.0859160296620018
+    },
+    "dispersed|0.5": {
+      "adaptive": 2.281519702600269,
+      "calibration_graphs": 4,
+      "fixed": 0.705189033495941
+    },
+    "quiet|0.25": {
+      "adaptive": 2.1070976597798565,
+      "calibration_graphs": 4,
+      "fixed": 0.19878276127212757
+    },
+    "quiet|0.5": {
+      "adaptive": 2.105425656280384,
+      "calibration_graphs": 4,
+      "fixed": 0.17836358518296436
+    }
+  },
+  "data_hashes": {
+    "calibration": "3a6f850233296e36f290f204cb85638acf9cf2def9246ec18f7c7394de67350f",
+    "selection": "36d7329f6a79564cf034eacf9a13a173fa0f85ee27ef9ae4605349731e4fdd51",
+    "train": "931d92a0ded3cb69e6582b6f5d4601821d4616f8946866786675573e1a652cb7"
+  },
+  "protocol_hash": "296bf15c1c8839f9d949b737408d21630b229fa5bd49fa23fd67adff59b8ae6e",
+  "scope": "New entirely artificial passive toy simulations and separate abstract graph scaling study; read-only estimates; no actual infrastructure, field decisions, or control",
+  "selected": {
+    "dispersed": "soft-1-0.15-0.1",
+    "quiet": "harmonic"
+  },
+  "selection_scores": {
+    "dispersed": {
+      "harmonic": {
+        "macro_ratio": 1.0,
+        "worst_ratio": 1.0
+      },
+      "head-mean": {
+        "macro_ratio": 0.8949716795604618,
+        "worst_ratio": 3.462259654647995
+      },
+      "head-median": {
+        "macro_ratio": 0.6062148708978726,
+        "worst_ratio": 0.7248264078150888
+      },
+      "soft-1-0.03-0.1": {
+        "macro_ratio": 0.6825303440283509,
+        "worst_ratio": 1.2535777483413613
+      },
+      "soft-1-0.03-1.0": {
+        "macro_ratio": 0.8125128043175555,
+        "worst_ratio": 1.299901461501286
+      },
+      "soft-1-0.15-0.1": {
+        "macro_ratio": 0.6007753304961633,
+        "worst_ratio": 0.705335122869174
+      },
+      "soft-2-0.03-0.1": {
+        "macro_ratio": 0.8904501392664412,
+        "worst_ratio": 1.8763659925853544
+      },
+      "soft-2-0.03-1.0": {
+        "macro_ratio": 1.1721327294914108,
+        "worst_ratio": 1.1862554969198296
+      },
+      "soft-2-0.15-0.1": {
+        "macro_ratio": 0.699651821843627,
+        "worst_ratio": 1.1686394441333168
+      }
+    },
+    "quiet": {
+      "harmonic": {
+        "macro_ratio": 1.0,
+        "worst_ratio": 1.0
+      },
+      "head-mean": {
+        "macro_ratio": 1.9273697396502127,
+        "worst_ratio": 3.7187024996077698
+      },
+      "head-median": {
+        "macro_ratio": 1.7438799405086551,
+        "worst_ratio": 3.4574667777996377
+      },
+      "soft-1-0.03-0.1": {
+        "macro_ratio": 1.5192669255926115,
+        "worst_ratio": 2.646371094622156
+      },
+      "soft-1-0.03-1.0": {
+        "macro_ratio": 1.1616438234847386,
+        "worst_ratio": 1.4952483967388257
+      },
+      "soft-1-0.15-0.1": {
+        "macro_ratio": 1.6243776507134922,
+        "worst_ratio": 3.0960965969401038
+      },
+      "soft-2-0.03-0.1": {
+        "macro_ratio": 1.079339957000227,
+        "worst_ratio": 1.1392267604799169
+      },
+      "soft-2-0.03-1.0": {
+        "macro_ratio": 0.9289247379990273,
+        "worst_ratio": 1.0790008562386808
+      },
+      "soft-2-0.15-0.1": {
+        "macro_ratio": 1.3605397533476822,
+        "worst_ratio": 2.165418070920034
+      }
+    }
+  },
+  "threshold": 0.04562109083347084
+}

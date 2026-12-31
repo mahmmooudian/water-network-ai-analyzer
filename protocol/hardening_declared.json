@@ -1,0 +1,176 @@
+{
+  "id": "rc2-declared-noise-fresh-confirmation-v3",
+  "seed": 1247919,
+  "scenarios_per_graph": 30,
+  "snapshots": 4,
+  "sensor_fractions": [
+    0.25,
+    0.5
+  ],
+  "alpha": 0.1,
+  "noise_m": [
+    0.0,
+    0.25,
+    0.75
+  ],
+  "graphs": {
+    "train": [
+      [
+        "dtrain01",
+        "chords",
+        14
+      ],
+      [
+        "dtrain02",
+        "mesh",
+        22
+      ],
+      [
+        "dtrain03",
+        "chords",
+        30
+      ],
+      [
+        "dtrain04",
+        "mesh",
+        38
+      ]
+    ],
+    "selection": [
+      [
+        "dselect01",
+        "chords",
+        18
+      ],
+      [
+        "dselect02",
+        "mesh",
+        26
+      ],
+      [
+        "dselect03",
+        "chords",
+        34
+      ],
+      [
+        "dselect04",
+        "mesh",
+        42
+      ]
+    ],
+    "calibration": [
+      [
+        "dcal01",
+        "chords",
+        16
+      ],
+      [
+        "dcal02",
+        "mesh",
+        24
+      ],
+      [
+        "dcal03",
+        "chords",
+        32
+      ],
+      [
+        "dcal04",
+        "mesh",
+        46
+      ]
+    ],
+    "blind": [
+      [
+        "dblind01",
+        "banded",
+        19
+      ],
+      [
+        "dblind02",
+        "hub",
+        27
+      ],
+      [
+        "dblind03",
+        "banded",
+        35
+      ],
+      [
+        "dblind04",
+        "hub",
+        49
+      ],
+      [
+        "dblind05",
+        "banded",
+        57
+      ],
+      [
+        "dblind06",
+        "hub",
+        65
+      ]
+    ]
+  },
+  "spectral_candidates": [
+    [
+      1,
+      0.03
+    ],
+    [
+      2,
+      0.03
+    ],
+    [
+      1,
+      0.15
+    ],
+    [
+      2,
+      0.15
+    ]
+  ],
+  "residual_shrinkage": [
+    0.25,
+    0.5,
+    1.0
+  ],
+  "selection_rule": "Declared injection standard deviation is supplied as experimental metadata, not inferred from pressure values. Choose worst per-graph relative MAE then mean ratio to harmonic separately for each declared sigma; retain harmonic if no stronger candidate. Only declared tested levels supported. No test target available until freeze.",
+  "interval_rule": "Fixed and adaptive scenario-max split conformal calibrated separately for each declared sigma and sensor fraction; worst calibration graph quantile. Diagnostic support envelope with abstention. No transfer guarantee.",
+  "scope": "New entirely artificial passive toy simulations and separate abstract graph scaling study; read-only estimates; no actual infrastructure, field decisions, or control",
+  "soft_candidates": [
+    [
+      1,
+      0.03,
+      0.1
+    ],
+    [
+      1,
+      0.03,
+      1.0
+    ],
+    [
+      2,
+      0.03,
+      0.1
+    ],
+    [
+      2,
+      0.03,
+      1.0
+    ],
+    [
+      1,
+      0.15,
+      0.1
+    ],
+    [
+      2,
+      0.15,
+      0.1
+    ]
+  ],
+  "clean_spread_quantile": 0.99,
+  "classification": "declared"
+}

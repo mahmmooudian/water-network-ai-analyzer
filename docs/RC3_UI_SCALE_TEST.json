@@ -1,0 +1,50 @@
+{
+  "status": "passed",
+  "scope": "Actual Workbench renderer stress fixtures, fabricated UI values, no hydraulic/field truth",
+  "desktop": "1440x1000",
+  "samples": [
+    {
+      "nodes": 100,
+      "links": 143,
+      "assets": 243,
+      "snapshots": 25,
+      "startup_ms": 89.12959600002068,
+      "replay_median_ms": 33.34999999997672,
+      "replay_p95_ms": 34.59999999997672,
+      "repetitions": 12,
+      "csv_rows": 6075,
+      "register_page_size": 100,
+      "browser_errors": 0,
+      "http_requests": 0
+    },
+    {
+      "nodes": 500,
+      "links": 735,
+      "assets": 1235,
+      "snapshots": 25,
+      "startup_ms": 156.32896099987192,
+      "replay_median_ms": 40.29999999998836,
+      "replay_p95_ms": 69,
+      "repetitions": 12,
+      "csv_rows": 30875,
+      "register_page_size": 100,
+      "browser_errors": 0,
+      "http_requests": 0
+    },
+    {
+      "nodes": 1000,
+      "links": 1479,
+      "assets": 2479,
+      "snapshots": 25,
+      "startup_ms": 294.7279279999293,
+      "replay_median_ms": 67.14999999996508,
+      "replay_p95_ms": 113.5,
+      "repetitions": 12,
+      "csv_rows": 61975,
+      "register_page_size": 100,
+      "browser_errors": 0,
+      "http_requests": 0
+    }
+  ],
+  "measurements": "Wall-clock navigation to map then replay input through two animation frames with paginated register open; CPU Chromium; no production throughput guarantee."
+}

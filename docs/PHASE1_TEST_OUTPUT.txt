@@ -1,0 +1,40 @@
+test_convergence_and_operating_bounds (test_core.TestPSO.test_convergence_and_operating_bounds) ... ok
+test_deterministic_optimization (test_core.TestPSO.test_deterministic_optimization) ... ok
+test_invalid_bounds (test_core.TestPSO.test_invalid_bounds) ... ok
+test_requires_prv_variables (test_core.TestPSO.test_requires_prv_variables) ... ok
+test_constant_feature (test_core.TestPreprocessing.test_constant_feature) ... ok
+test_iqr_clips_outliers (test_core.TestPreprocessing.test_iqr_clips_outliers) ... ok
+test_transform_does_not_change_fitted_bounds (test_core.TestPreprocessing.test_transform_does_not_change_fitted_bounds) ... ok
+test_transform_requires_fit (test_core.TestPreprocessing.test_transform_requires_fit) ... ok
+test_detect_network_columns (test_core.TestSchemaDetection.test_detect_network_columns) ... ok
+test_legacy_demand_priority (test_core.TestSchemaDetection.test_legacy_demand_priority) ... ok
+test_missing_required_columns (test_core.TestSchemaDetection.test_missing_required_columns) ... ok
+test_pso_requires_prv_columns (test_core.TestSchemaDetection.test_pso_requires_prv_columns) ... ok
+test_configuration_rejects_invalid_numeric_values (test_foundation.ContractTests.test_configuration_rejects_invalid_numeric_values) ... ok
+test_export_explicitly_unverified (test_foundation.ContractTests.test_export_explicitly_unverified) ... ok
+test_export_rejects_missing_and_misaligned_results (test_foundation.ContractTests.test_export_rejects_missing_and_misaligned_results) ... ok
+test_finite_inputs (test_foundation.ContractTests.test_finite_inputs) ... ok
+test_prediction_rejects_nonfinite_empty_wrong_shape (test_foundation.ContractTests.test_prediction_rejects_nonfinite_empty_wrong_shape) ... ok
+test_prediction_shapes (test_foundation.ContractTests.test_prediction_shapes) ... ok
+test_csv_rejects_duplicate_headers (test_foundation.DataTests.test_csv_rejects_duplicate_headers) ... ok
+test_csv_roundtrip (test_foundation.DataTests.test_csv_roundtrip) ... ok
+test_iqr_invalid_fit_and_transform (test_foundation.DataTests.test_iqr_invalid_fit_and_transform) ... ok
+test_schema_rejects_ambiguous_columns (test_foundation.DataTests.test_schema_rejects_ambiguous_columns) ... ok
+test_canonical_core_imports (test_foundation.IntegrationTests.test_canonical_core_imports) ... ok
+test_core_does_not_import_gui (test_foundation.IntegrationTests.test_core_does_not_import_gui) ... ok
+test_desktop_module_import_without_creating_window (test_foundation.IntegrationTests.test_desktop_module_import_without_creating_window) ... ok
+test_plot_factory_smoke (test_foundation.IntegrationTests.test_plot_factory_smoke) ... ok
+test_reference_adapter_on_small_synthetic_network (test_foundation.IntegrationTests.test_reference_adapter_on_small_synthetic_network) ... ok
+test_feature_count_preserved_when_column_missing_in_fold (test_foundation.ModelTests.test_feature_count_preserved_when_column_missing_in_fold) ... ok
+test_label_leakage_and_duplicate_names (test_foundation.ModelTests.test_label_leakage_and_duplicate_names) ... ok
+test_train_predict_persist_roundtrip (test_foundation.ModelTests.test_train_predict_persist_roundtrip) ... ok
+test_trusted_model_gate (test_foundation.ModelTests.test_trusted_model_gate) ... ok
+test_invalid_critical_callback_fails_closed (test_foundation.OptimizerEvidenceTests.test_invalid_critical_callback_fails_closed) ... ok
+test_invalid_demand_and_reference_inputs (test_foundation.OptimizerEvidenceTests.test_invalid_demand_and_reference_inputs) ... ok
+test_invalid_downstream_does_not_return_candidate (test_foundation.OptimizerEvidenceTests.test_invalid_downstream_does_not_return_candidate) ... ok
+test_valid_toy_result_remains_finite (test_foundation.OptimizerEvidenceTests.test_valid_toy_result_remains_finite) ... ok
+
+----------------------------------------------------------------------
+Ran 35 tests in 2.239s
+
+OK

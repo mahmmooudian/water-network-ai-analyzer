@@ -1,0 +1,67 @@
+{
+  "files": {
+    "grid": {
+      "edges": 24,
+      "junctions": 16,
+      "max_pressure": 61.35331726074219,
+      "min_pressure": 33.495601654052734,
+      "scenarios": 100,
+      "seed": 31012027,
+      "sha256": "e0aa055b9d39639669cd8284dc956ef6d2019de5078e0e4aa6e811fa05ace5a1",
+      "snapshots": 600
+    },
+    "ladder": {
+      "edges": 22,
+      "junctions": 16,
+      "max_pressure": 61.01937484741211,
+      "min_pressure": 34.455902099609375,
+      "scenarios": 100,
+      "seed": 31015429,
+      "sha256": "949b6b50bd2ea1fba95d4aa17f5a8ea4e10a28cd914f9c0d24051fc4ba2a87e3",
+      "snapshots": 600
+    },
+    "random_mesh": {
+      "edges": 23,
+      "junctions": 16,
+      "max_pressure": 61.68054962158203,
+      "min_pressure": 34.4998664855957,
+      "scenarios": 100,
+      "seed": 31018831,
+      "sha256": "bf25ec59715d56148d7536acf7df4b00593105d83c59e2fe307393d333e88d63",
+      "snapshots": 600
+    },
+    "ring_chords": {
+      "edges": 20,
+      "junctions": 16,
+      "max_pressure": 60.7861213684082,
+      "min_pressure": 34.95574188232422,
+      "scenarios": 100,
+      "seed": 31013728,
+      "sha256": "c557ccbd137a52b8f578bb67d0259e60240a3c06e7923c410c7e5237e7e123d7",
+      "snapshots": 600
+    },
+    "triangles": {
+      "edges": 24,
+      "junctions": 16,
+      "max_pressure": 61.562496185302734,
+      "min_pressure": 34.199554443359375,
+      "scenarios": 100,
+      "seed": 31017130,
+      "sha256": "604ab86905297193c21656f283be88bcc0ead4dd25c0fcfd6a7fa57cf2571777",
+      "snapshots": 600
+    },
+    "two_loops": {
+      "edges": 20,
+      "junctions": 16,
+      "max_pressure": 60.981407165527344,
+      "min_pressure": 33.790199279785156,
+      "scenarios": 100,
+      "seed": 31020532,
+      "sha256": "5c930e1eebe6ed46f32249d42df3f5615e1e65a8fdada1cea621177f1d9aba90",
+      "snapshots": 600
+    }
+  },
+  "protocol_hash": "82b12d196aa35a496bcab1316ec1b69ce08298e2572284bad44be275bd5227be",
+  "scope": "entirely artificial small graphs and offline simulations; no real network mapping, intervention, control or operational recommendations",
+  "simulator": "EPANET through WNTR 1.5.0"
+}

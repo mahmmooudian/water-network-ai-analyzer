@@ -1,0 +1,30 @@
+{
+  "phase4": {
+    "max_abs_delta_by_metric": {
+      "head_m": 7.110001335516175e-15,
+      "pressure_m": 7.110001335516175e-15,
+      "flow_m3s": 2.705100000298171e-16,
+      "demand_m3s": 4.33680868994e-19,
+      "mass_m3s": 2.16840434497e-19,
+      "energy_m": 3.79999986555371e-15,
+      "head_pressure_m": 3.944304526105059e-31
+    },
+    "status_and_reference_hashes_identical": true,
+    "candidate_hashes_changed": 24,
+    "numeric_replay_abs_limit": 1e-12
+  },
+  "phase4_fresh": {
+    "max_abs_delta_by_metric": {
+      "head_m": 7.110000488483228e-15,
+      "pressure_m": 1.4210000058958224e-14,
+      "flow_m3s": 1.953000028366198e-16,
+      "demand_m3s": 6.50521303491e-19,
+      "mass_m3s": 7.589415207400001e-19,
+      "energy_m": 1.1470000093488121e-14,
+      "head_pressure_m": 3.944304526105059e-31
+    },
+    "status_and_reference_hashes_identical": true,
+    "candidate_hashes_changed": 24,
+    "numeric_replay_abs_limit": 1e-12
+  }
+}

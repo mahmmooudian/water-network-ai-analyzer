@@ -1,0 +1,21 @@
+{
+  "id": "gnn-weighted-model-v2",
+  "parent": "synthetic-gnn-weighted-v2",
+  "source_validation_groups": {
+    "selection": 10,
+    "calibration": 10
+  },
+  "selection_graph_groups": {
+    "selection": 50,
+    "calibration": 50
+  },
+  "seed": 102022027,
+  "loss": "mean squared residual error on hidden junctions only; observed nodes copied exactly at inference",
+  "model_selection": "equal-weight mean MAE across four selection graphs, both sensor fractions; no test scoring until freeze",
+  "conformal": "per graph and sensor fraction, scenario-max over all hidden nodes and time; unseen topology uses max radius across calibration domains, no OOD guarantee",
+  "training": "80 fixed epochs, batch 32 graph snapshots, Adam, learning rate .003, L2 .0001, CPU, seed ensemble of 42/43/44; no early stopping or test tuning",
+  "model_output": "head residual around observed-head mean (sage_harmonic uses harmonic interpolation anchor), pressure after subtracting elevation",
+  "stress": "measurement noise on observed pressures only (sigma 0.25m), no target change; empirical test only",
+  "scope": "small artificial read-only pressure reconstruction; no real network location, intervention or control",
+  "reason": "Independent, higher-variation artificial dataset after clean mild-profile experiment; new unseen topology classes, same training/selection rules, weighted adjacency from static abstract edges; no previous test reuse"
+}

@@ -1,0 +1,166 @@
+{
+  "status": "passed",
+  "contrast_checks": [
+    {
+      "fg": "rgb(92, 112, 121)",
+      "bg": "rgb(255, 255, 255)",
+      "ratio": 5.186689129240734,
+      "selector": ".kpi-top",
+      "theme": "light"
+    },
+    {
+      "fg": "rgb(92, 112, 121)",
+      "bg": "rgb(244, 245, 243)",
+      "ratio": 4.742559206362274,
+      "selector": ".page-head p",
+      "theme": "light"
+    },
+    {
+      "fg": "rgb(118, 83, 36)",
+      "bg": "rgb(249, 245, 237)",
+      "ratio": 6.367041023675035,
+      "selector": ".banner b",
+      "theme": "light"
+    },
+    {
+      "fg": "rgb(39, 55, 63)",
+      "bg": "rgb(255, 255, 255)",
+      "ratio": 12.320194225610937,
+      "selector": "#theme-select",
+      "theme": "light"
+    },
+    {
+      "fg": "rgb(255, 255, 255)",
+      "bg": "rgb(32, 91, 112)",
+      "ratio": 7.5219753709031645,
+      "selector": ".primary-btn",
+      "theme": "light"
+    },
+    {
+      "fg": "rgb(39, 55, 63)",
+      "bg": "rgb(248, 250, 249)",
+      "ratio": 11.753139804211358,
+      "selector": ".map-label",
+      "theme": "light"
+    },
+    {
+      "fg": "rgb(39, 55, 63)",
+      "bg": "rgb(248, 250, 249)",
+      "ratio": 11.753139804211358,
+      "selector": ".map-value",
+      "theme": "light"
+    },
+    {
+      "fg": "rgb(82, 105, 116)",
+      "bg": "rgb(255, 255, 255)",
+      "ratio": 5.782593295695947,
+      "selector": "#asset-chart text",
+      "theme": "light"
+    },
+    {
+      "fg": "rgb(32, 91, 112)",
+      "bg": "rgb(255, 255, 255)",
+      "ratio": 7.5219753709031645,
+      "selector": "#asset-chart path[stroke='var(--series-a)']",
+      "theme": "light"
+    },
+    {
+      "fg": "rgb(178, 193, 202)",
+      "bg": "rgb(32, 46, 56)",
+      "ratio": 7.535744364163129,
+      "selector": ".kpi-top",
+      "theme": "dark"
+    },
+    {
+      "fg": "rgb(178, 193, 202)",
+      "bg": "rgb(21, 31, 40)",
+      "ratio": 9.037463179523078,
+      "selector": ".page-head p",
+      "theme": "dark"
+    },
+    {
+      "fg": "rgb(242, 199, 135)",
+      "bg": "rgb(52, 45, 37)",
+      "ratio": 8.58783702039772,
+      "selector": ".banner b",
+      "theme": "dark"
+    },
+    {
+      "fg": "rgb(228, 237, 242)",
+      "bg": "rgb(32, 46, 56)",
+      "ratio": 11.72359404390855,
+      "selector": "#theme-select",
+      "theme": "dark"
+    },
+    {
+      "fg": "rgb(21, 36, 43)",
+      "bg": "rgb(142, 209, 223)",
+      "ratio": 9.351601607742714,
+      "selector": ".primary-btn",
+      "theme": "dark"
+    },
+    {
+      "fg": "rgb(228, 237, 242)",
+      "bg": "rgb(25, 38, 48)",
+      "ratio": 12.998715946012844,
+      "selector": ".map-label",
+      "theme": "dark"
+    },
+    {
+      "fg": "rgb(228, 237, 242)",
+      "bg": "rgb(25, 38, 48)",
+      "ratio": 12.998715946012844,
+      "selector": ".map-value",
+      "theme": "dark"
+    },
+    {
+      "fg": "rgb(183, 199, 208)",
+      "bg": "rgb(32, 46, 56)",
+      "ratio": 8.012651158459994,
+      "selector": "#asset-chart text",
+      "theme": "dark"
+    },
+    {
+      "fg": "rgb(142, 209, 223)",
+      "bg": "rgb(32, 46, 56)",
+      "ratio": 8.173151551863146,
+      "selector": "#asset-chart path[stroke='var(--series-a)']",
+      "theme": "dark"
+    },
+    {
+      "fg": "rgb(228, 237, 242)",
+      "bg": "rgb(38, 55, 66)",
+      "ratio": 10.362532359033278,
+      "selector": ".data-table th",
+      "theme": "dark"
+    },
+    {
+      "fg": "rgb(178, 193, 202)",
+      "bg": "rgb(32, 46, 56)",
+      "ratio": 7.535744364163129,
+      "selector": "#about-dialog p",
+      "theme": "dark"
+    }
+  ],
+  "min_contrast_ratio": 4.742559206362274,
+  "checked_modes": [
+    "system",
+    "light",
+    "dark"
+  ],
+  "desktop": "1440x1000",
+  "mobile": "390x844",
+  "browser_errors": 0,
+  "offline_http_requests": 0,
+  "checks": [
+    "system detection and live OS change",
+    "user override",
+    "reload persistence",
+    "selection and replay preserved",
+    "computed SVG and text contrast",
+    "dark map and tables",
+    "dark comparison, model and evidence pages",
+    "mobile theme switch",
+    "offline file mode and CSV"
+  ]
+}

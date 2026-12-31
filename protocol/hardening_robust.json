@@ -1,0 +1,175 @@
+{
+  "id": "rc2-fresh-noise-aware-artificial-transfer-v2",
+  "seed": 992617,
+  "scenarios_per_graph": 30,
+  "snapshots": 4,
+  "sensor_fractions": [
+    0.25,
+    0.5
+  ],
+  "alpha": 0.1,
+  "noise_m": [
+    0.0,
+    0.25,
+    0.75
+  ],
+  "graphs": {
+    "train": [
+      [
+        "rtrain01",
+        "chords",
+        15
+      ],
+      [
+        "rtrain02",
+        "mesh",
+        23
+      ],
+      [
+        "rtrain03",
+        "chords",
+        31
+      ],
+      [
+        "rtrain04",
+        "mesh",
+        39
+      ]
+    ],
+    "selection": [
+      [
+        "rselect01",
+        "chords",
+        19
+      ],
+      [
+        "rselect02",
+        "mesh",
+        27
+      ],
+      [
+        "rselect03",
+        "chords",
+        35
+      ],
+      [
+        "rselect04",
+        "mesh",
+        43
+      ]
+    ],
+    "calibration": [
+      [
+        "rcal01",
+        "chords",
+        17
+      ],
+      [
+        "rcal02",
+        "mesh",
+        25
+      ],
+      [
+        "rcal03",
+        "chords",
+        33
+      ],
+      [
+        "rcal04",
+        "mesh",
+        45
+      ]
+    ],
+    "blind": [
+      [
+        "rblind01",
+        "cluster",
+        17
+      ],
+      [
+        "rblind02",
+        "cluster",
+        25
+      ],
+      [
+        "rblind03",
+        "branch",
+        33
+      ],
+      [
+        "rblind04",
+        "branch",
+        47
+      ],
+      [
+        "rblind05",
+        "cluster",
+        55
+      ],
+      [
+        "rblind06",
+        "branch",
+        63
+      ]
+    ]
+  },
+  "spectral_candidates": [
+    [
+      1,
+      0.03
+    ],
+    [
+      2,
+      0.03
+    ],
+    [
+      1,
+      0.15
+    ],
+    [
+      2,
+      0.15
+    ]
+  ],
+  "residual_shrinkage": [
+    0.25,
+    0.5,
+    1.0
+  ],
+  "selection_rule": "Classify observed head spread using the 99th percentile from clean training scenarios only. For each inferred class, choose the minimum worst graph/noise MAE ratio to harmonic then macro ratio. Harmonic is always eligible. Freeze before generating blind graphs.",
+  "interval_rule": "Calibration includes clean and both prespecified measurement-noise levels, classified by observed spread (never by oracle noise). Worst per-graph conformal quantile by class/fraction, scenario maximum score; support diagnostics use class-specific calibration range. No coverage guarantee for topology shift.",
+  "scope": "New entirely artificial passive toy simulations and separate abstract graph scaling study; read-only estimates; no actual infrastructure, field decisions, or control",
+  "soft_candidates": [
+    [
+      1,
+      0.03,
+      0.1
+    ],
+    [
+      1,
+      0.03,
+      1.0
+    ],
+    [
+      2,
+      0.03,
+      0.1
+    ],
+    [
+      2,
+      0.03,
+      1.0
+    ],
+    [
+      1,
+      0.15,
+      0.1
+    ],
+    [
+      2,
+      0.15,
+      0.1
+    ]
+  ],
+  "clean_spread_quantile": 0.99
+}

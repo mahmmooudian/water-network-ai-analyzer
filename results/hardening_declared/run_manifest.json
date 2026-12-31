@@ -1,0 +1,23 @@
+{
+  "blind_manifest_sha256": "189bebb3247449c0d97a9f296602053931d8be1c3814087ea227f52a274173fa",
+  "exploratory_diagnostics": {
+    "paired_graph_diagnostics.csv": "da02c05bc17e1a206256fd51f23875e2601febe533ad97586e0abacef96360f6",
+    "sparse_scaling.csv": "7875a486d593d070af3ad26cd536862e8972aba8baf6935f9f0f5d9d47309e3a"
+  },
+  "files": {
+    "blind_scenario_metrics.csv": "eeb5238847e392c8833575aa5f98fdce16c99388f1100263bc999ddf0a8d9aca",
+    "blind_summary.csv": "76b387384a7869d756b049476c1dfadac442d160f9cfce4d6b3c1d94aa1b9b30",
+    "calibration.csv": "180e0fcc8541a2036c3485d6d7c922d55cc3cf3a5e125c030f5f49819c6a8ba6",
+    "macro_summary.csv": "c83ace595d6212efaa4d92465457b94e24f26d29500104d40a3339a5580f3225",
+    "selection.csv": "295889f75367bfc283d40e7213d7f2212f9c17093ad434362d94b02808c9ebe7"
+  },
+  "freeze_sha256": "6905e88703fdf1fdd402a1ee8cb801f8685dbcd5a107195169dacb3a9055fb8e",
+  "paired_cells": 1080,
+  "scenarios": 180,
+  "scope": "New entirely artificial passive toy simulations and separate abstract graph scaling study; read-only estimates; no actual infrastructure, field decisions, or control",
+  "selected": {
+    "sigma-0": "harmonic",
+    "sigma-0.25": "head-mean",
+    "sigma-0.75": "head-mean"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "external_manifest_sha256": "874f8a345901995347325b0c49ba00fcae5bf15d1cdcb7a88159287705aa45a9",
+  "fit_family_runs": 84,
+  "frozen_selection_sha256": "de7c9bf18d865cc79808162fa5e80dc6053f69cbd08447884bcb9baf89a8b8ad",
+  "individual_estimator_fits": 98,
+  "metric_rows": 180,
+  "numpy": "2.3.5",
+  "pandas": "2.2.3",
+  "protocol_hash": "8cde1b57866477af671233157f2dfc5b5170c2430bbc379cfafdbc8950645d33",
+  "python": "3.12.16",
+  "reserve_used_only_as_confirmation": true,
+  "scope": "public simulated aggregate-only read-only research; no control or field-performance claims",
+  "seed_ensemble": [
+    42,
+    43,
+    44
+  ],
+  "sklearn": "1.8.0"
+}

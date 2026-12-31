@@ -1,0 +1,21 @@
+{
+  "status": "passed",
+  "profile": "public",
+  "hashes_verified": 65,
+  "optional_missing": [
+    "benchmarks/phase2/forecast_benchmark.parquet",
+    "benchmarks/phase2/forecast_reserve.parquet",
+    "benchmarks/phase2/state_benchmark.parquet",
+    "benchmarks/phase2/state_reserve.parquet",
+    "benchmarks/phase3/forecast_external.parquet",
+    "benchmarks/phase3/state_external.parquet",
+    "benchmarks/phase3/followup/forecast_external.parquet",
+    "benchmarks/phase3/followup/state_external.parquet"
+  ],
+  "aggregate_records_reconciled": 12,
+  "graph_records_reconciled": 28,
+  "passive_case_count": 96,
+  "solver_runs_accepted": 192,
+  "faults_withheld": 552,
+  "scientific_scope": "Recorded synthetic evidence; integrity/reconciliation only, not new experiments."
+}

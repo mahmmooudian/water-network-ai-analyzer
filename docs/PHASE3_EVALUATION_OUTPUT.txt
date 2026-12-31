@@ -1,0 +1,24 @@
+FROZEN state known: residual_mlp@1
+FROZEN state lono:CTOWN_1GB_24H: reference@0
+FROZEN state lono:ky14_1GB_24H: reference@0
+FROZEN state lono:ky5_1GB_24H: reference@0
+FROZEN state external: reference@0
+FROZEN forecast known: residual_mlp@1
+FROZEN forecast lono:CTOWN_1GB_24H: residual_ridge@1
+FROZEN forecast lono:ky14_1GB_24H: reference@0
+FROZEN forecast lono:ky5_1GB_24H: reference@0
+FROZEN forecast external: reference@0
+MEASURED state known previous_test 10800 rows
+MEASURED state known fresh_reserve 7200 rows
+MEASURED state lono:CTOWN_1GB_24H previous_test 3600 rows
+MEASURED state lono:ky14_1GB_24H previous_test 3600 rows
+MEASURED state lono:ky5_1GB_24H previous_test 3600 rows
+MEASURED state external fresh_external 24000 rows
+MEASURED forecast known previous_test 8100 rows
+MEASURED forecast known fresh_reserve 5400 rows
+MEASURED forecast lono:CTOWN_1GB_24H previous_test 2700 rows
+MEASURED forecast lono:ky14_1GB_24H previous_test 2700 rows
+MEASURED forecast lono:ky5_1GB_24H previous_test 2700 rows
+MEASURED forecast external fresh_external 18000 rows
+{'protocol_hash': '8cde1b57866477af671233157f2dfc5b5170c2430bbc379cfafdbc8950645d33', 'frozen_selection_sha256': 'de7c9bf18d865cc79808162fa5e80dc6053f69cbd08447884bcb9baf89a8b8ad', 'external_manifest_sha256': '874f8a345901995347325b0c49ba00fcae5bf15d1cdcb7a88159287705aa45a9', 'metric_rows': 180, 'fit_family_runs': 84, 'individual_estimator_fits': 98, 'seed_ensemble': [42, 43, 44], 'python': '3.12.16', 'numpy': '2.3.5', 'pandas': '2.2.3', 'sklearn': '1.8.0', 'scope': 'public simulated aggregate-only read-only research; no control or field-performance claims', 'reserve_used_only_as_confirmation': True}
+MLP iteration-cap warnings: 14
