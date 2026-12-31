@@ -25,7 +25,7 @@
   ],
   "browser_errors": 0,
   "request_count": 50,
-  "median_http_ms": 1.0394639999731226,
-  "p95_http_ms": 1.4523690000487477,
+  "median_http_ms": 0.9091609999813954,
+  "p95_http_ms": 2.9599890000326923,
   "scenario_response_bytes": 33453
 }

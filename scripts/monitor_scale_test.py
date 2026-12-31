@@ -41,7 +41,7 @@ def main():
             page=browser.new_page(viewport={"width":1440,"height":1000},accept_downloads=True);errors=[];requests=[]
             page.on("pageerror",lambda e:errors.append(str(e)));page.on("request",lambda r:requests.append(r.url) if r.url.startswith(("http:","https:")) else None)
             start=time.perf_counter();page.goto((Path(temp)/f"scale-{n}.html").as_uri());expect(page.locator("#network-svg .map-node")).to_have_count(n,timeout=60000);startup=(time.perf_counter()-start)*1000
-            expect(page.locator("#network-svg .map-edge")).to_have_count(links);expect(page.locator("#kpi-assets")).to_have_text(str(total));expect(page.locator("#map-asset-count")).to_contain_text(str(total));expect(page.locator("#kpi-integrity")).to_have_text("Incomplete")
+            expect(page.locator("#network-svg .map-edge")).to_have_count(links);expect(page.locator("#kpi-assets")).to_have_text(str(total));expect(page.locator("#map-asset-count")).to_contain_text(str(total));expect(page.locator("#kpi-integrity")).to_have_text("Incomplete");expect(page.locator("#inspector-source")).to_contain_text("Fabricated display workload")
             # Test the full renderer, not a stripped mock. Suppress labels for a dense plan via normal user control.
             page.locator("#map-labels").uncheck();page.locator("#asset-register summary").click()
             expect(page.locator("#register-body tbody tr")).to_have_count(100)

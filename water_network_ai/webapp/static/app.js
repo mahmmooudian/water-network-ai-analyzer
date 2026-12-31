@@ -131,6 +131,7 @@ function assetCSV(s,a,series){
 const statusName={0:"Closed",1:"Open",2:"Active"};
 function renderAsset(){
  const s=state.current,h=state.hour,a=asset(s,state.selected),{item:n,index:i,isNode}=a;if(!n)return;
+ $("inspector-source").textContent="Data source: "+s.simulator;
  const opts=metricOptions(a);
  if(!opts.some(m=>m.id===state.metric))state.metric=opts[0].id;
  const m=opts.find(x=>x.id===state.metric),data=metricSeries(s,a,m.id),value=data[h],icon=isNode?(n.kind==="junction"?"node":n.kind):n.kind;
