@@ -1,0 +1,26 @@
+{
+  "status": "passed",
+  "desktop": "1440x1000",
+  "mobile": "390x844",
+  "checks": [
+    "full node/link map",
+    "all asset types",
+    "mouse and keyboard selection",
+    "metric layer",
+    "zoom",
+    "timeline slider and replay",
+    "scenario update",
+    "CSV download",
+    "comparison",
+    "model filters",
+    "frozen example and uncertainty interval",
+    "evidence",
+    "error recovery",
+    "mobile layout"
+  ],
+  "browser_errors": 0,
+  "request_count": 50,
+  "median_http_ms": 1.193483999941236,
+  "p95_http_ms": 1.8674859998100146,
+  "scenario_response_bytes": 33453
+}

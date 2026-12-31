@@ -85,3 +85,7 @@ benchmarks/phase3/followup/*.parquet
 !results/phase4_initial/*.json
 !results/phase4_fresh/*.json
 !results/phase4_fresh_overlap/*.json
+
+# Bundled artificial monitoring scenarios and validated browser result
+!water_network_ai/webapp/data/*.json
+!docs/PHASE5_BROWSER_TEST.json

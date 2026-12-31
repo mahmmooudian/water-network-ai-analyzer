@@ -2,7 +2,7 @@
 
 ### Hydraulic Intelligence Research Workbench · Phase 3 Scientific Validation
 
-> **Status: development checkpoint (2.0.0a5).** The canonical runtime is modular; a separate public benchmark and leakage-aware evaluation path have been implemented. This is an offline research application, not a controller, verified hydraulic optimization system, or field-certified decision aid.
+> **Status: development checkpoint (2.0.0a6).** The canonical runtime is modular; a separate public benchmark and leakage-aware evaluation path have been implemented. This is an offline research application, not a controller, verified hydraulic optimization system, or field-certified decision aid.
 
 **Author:** Amir Mohammad Mahmoudian
 **Baseline:** v1 repository commit `8dab7d7e61344fde53101f5a8055da11b15b3741`
@@ -166,3 +166,48 @@ rejects stale or invalid data and separates independently checked synthetic
 simulation from unverified simulation and ML estimates. It does not certify
 arbitrary networks or real-world performance. These statuses are designed for
 the next offline monitoring interface.
+
+## Phase 5: Monitoring Studio
+
+![Monitoring Studio — tested desktop](docs/screenshots/monitoring_desktop.png)
+
+A read-only local web dashboard on the canonical research package. It shows the
+entire artificial 22-node, 29-link network, pump/tank/valve and pipe asset
+selection, time replay, pressure/flow layers, matched scenario comparison,
+measured graph/aggregate model benchmarks and frozen uncertainty example
+replays. See [Phase 5 report](docs/PHASE5_MONITORING.md).
+
+### Quick start
+
+**No installation:** open [the standalone interactive preview](preview/Water_Network_AI_Monitoring_Preview.html)
+from the extracted repository in a local browser. It embeds the same validated
+bundle at build time and does not make HTTP(S) requests.
+
+**Local API and application:**
+
+```bash
+python -m pip install ".[web]"
+python -m water_network_ai.webapp --open
+```
+
+Open http://127.0.0.1:8080/ (loopback only). On Windows use
+`start_dashboard.bat` after installation. An optional `--port` argument
+selects another local port. OpenAPI schema: `/openapi.json`.
+This app intentionally accepts only the bundled artificial scenario data, with no
+live telemetry, real-world network imports or equipment control. The monitored
+demo is unverified simulation; the independent numerical evidence pertains to
+the separate passive synthetic suite.
+
+### Validation
+
+```bash
+python -m pip install ".[web,test,hydraulics,benchmark,desktop]"
+python -m unittest discover -s tests -v
+```
+
+115 tests passed in the CPU environment, including 13 local API tests. The
+full browser interaction suite was tested at desktop and mobile viewport sizes,
+including failed-request recovery, benchmark model interval replay and export.
+The installed wheel and standalone HTML were smoke-tested. Browser test log
+and original screenshots are preserved under docs. Windows runtime and larger
+network scaling have not yet been independently validated.
