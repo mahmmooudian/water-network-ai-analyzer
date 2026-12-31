@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "water-network-ai-analyzer"
-version = "2.0.0a3"
+version = "2.0.0a4"
 description = "Offline water network research and analysis workbench"
 requires-python = ">=3.11,<3.14"
 dependencies = [

@@ -73,3 +73,9 @@ benchmarks/phase3/*.parquet
 !results/phase3/*.json
 !benchmarks/phase3/followup/*.json
 benchmarks/phase3/followup/*.parquet
+
+# Artificial Phase 3B benchmark manifests and synthetic learned parameters
+!benchmarks/gnn/*.json
+!benchmarks/gnn_weighted/*.json
+!results/gnn/*.json
+!results/gnn_weighted/*.json

@@ -1,0 +1,13 @@
+{
+  "best_neural": "sage_harmonic",
+  "frozen_sha256": "c24ff100b2971f6a381cff549f45332f3a301d5b8e14976fadc42c4af65a9ccc",
+  "heldout_graphs": [
+    "wheel_mesh",
+    "branch_mesh"
+  ],
+  "metric_cells": 160,
+  "models": 8,
+  "neural_runs": 12,
+  "scope": "new entirely artificial graphs and varied offline simulations; no operational recommendations",
+  "selection": "sage_harmonic"
+}

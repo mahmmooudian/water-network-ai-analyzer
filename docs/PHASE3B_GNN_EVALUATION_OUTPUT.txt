@@ -1,0 +1,84 @@
+Mild profile:
+grid: (100, 6, 16), range [33.496, 61.353]
+ring_chords: (100, 6, 16), range [34.956, 60.786]
+ladder: (100, 6, 16), range [34.456, 61.019]
+triangles: (100, 6, 16), range [34.200, 61.562]
+random_mesh: (100, 6, 16), range [34.500, 61.681]
+two_loops: (100, 6, 16), range [33.790, 60.981]
+TRAINED mlp 42 737 5.7e-05
+TRAINED mlp 43 737 5.7e-05
+TRAINED mlp 44 737 5.7e-05
+TRAINED gcn 42 737 5.7e-05
+TRAINED gcn 43 737 5.7e-05
+TRAINED gcn 44 737 5.7e-05
+TRAINED sage 42 1409 5.7e-05
+TRAINED sage 43 1409 5.7e-05
+TRAINED sage 44 1409 5.7e-05
+TRAINED sage_harmonic 42 1473 2.6e-05
+TRAINED sage_harmonic 43 1473 2.6e-05
+TRAINED sage_harmonic 44 1473 2.6e-05
+FROZEN harmonic_head sage_harmonic {'pressure_mean': 2.1129922518465256, 'head_mean': 0.04533099876509772, 'harmonic_head': 0.02293177962303162, 'ridge_residual': 0.04553837645320653, 'mlp': 0.04679150263468425, 'gcn': 0.04679991364479065, 'sage': 0.046749517520268756, 'sage_harmonic': 0.023301225370830958}
+EVALUATED test 0.0 720
+EVALUATED test 0.25 720
+EVALUATED unseen 0.0 2400
+EVALUATED unseen 0.25 2400
+partition  family        
+test       gcn               0.045798
+           harmonic_head     0.022886
+           head_mean         0.044432
+           mlp               0.045790
+           pressure_mean     2.175846
+           ridge_residual    0.043947
+           sage              0.045750
+           sage_harmonic     0.023198
+unseen     gcn               0.039970
+           harmonic_head     0.027497
+           head_mean         0.038264
+           mlp               0.039959
+           pressure_mean     2.116367
+           ridge_residual    0.039793
+           sage              0.039907
+           sage_harmonic     0.027865
+Name: mae, dtype: float64
+Weighted follow-up:
+grid: (100, 6, 16), range [39.277, 65.432]
+ring_chords: (100, 6, 16), range [38.184, 68.700]
+ladder: (100, 6, 16), range [33.372, 67.058]
+triangles: (100, 6, 16), range [35.082, 66.753]
+wheel_mesh: (100, 6, 16), range [41.211, 68.672]
+branch_mesh: (100, 6, 16), range [30.631, 66.118]
+TRAINED mlp 42 737 0.012861
+TRAINED mlp 43 737 0.012413
+TRAINED mlp 44 737 0.012514
+TRAINED gcn 42 737 0.007262
+TRAINED gcn 43 737 0.007094
+TRAINED gcn 44 737 0.007646
+TRAINED sage 42 1409 0.004897
+TRAINED sage 43 1409 0.00438
+TRAINED sage 44 1409 0.00416
+TRAINED sage_harmonic 42 1473 0.002739
+TRAINED sage_harmonic 43 1473 0.002655
+TRAINED sage_harmonic 44 1473 0.002691
+FROZEN sage_harmonic sage_harmonic {'pressure_mean': 1.9466199206643635, 'head_mean': 0.7958864866362678, 'harmonic_head': 0.36279401156637403, 'ridge_residual': 0.7480241193299224, 'mlp': 0.692432136270735, 'gcn': 0.4098739021354251, 'sage': 0.32636675973733265, 'sage_harmonic': 0.20052119387520684}
+EVALUATED test 0.0 720
+EVALUATED test 0.25 720
+EVALUATED unseen 0.0 2400
+EVALUATED unseen 0.25 2400
+partition  family        
+test       gcn               0.404468
+           harmonic_head     0.383458
+           head_mean         0.822199
+           mlp               0.641752
+           pressure_mean     2.114433
+           ridge_residual    0.801713
+           sage              0.272311
+           sage_harmonic     0.194671
+unseen     gcn               0.541886
+           harmonic_head     0.369418
+           head_mean         0.422019
+           mlp               0.852122
+           pressure_mean     2.473178
+           ridge_residual    0.482862
+           sage              0.666704
+           sage_harmonic     0.460353
+Name: mae, dtype: float64

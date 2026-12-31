@@ -2,7 +2,7 @@
 
 ### Hydraulic Intelligence Research Workbench · Phase 3 Scientific Validation
 
-> **Status: development checkpoint (2.0.0a3).** The canonical runtime is modular; a separate public benchmark and leakage-aware evaluation path have been implemented. This is an offline research application, not a controller, verified hydraulic optimization system, or field-certified decision aid.
+> **Status: development checkpoint (2.0.0a4).** The canonical runtime is modular; a separate public benchmark and leakage-aware evaluation path have been implemented. This is an offline research application, not a controller, verified hydraulic optimization system, or field-certified decision aid.
 
 **Author:** Amir Mohammad Mahmoudian
 **Baseline:** v1 repository commit `8dab7d7e61344fde53101f5a8055da11b15b3741`
@@ -116,3 +116,30 @@ The external shard is specified in `protocol/phase3_sources.json`; fetch via the
 The future monitoring UI should visualize simulated asset classes, time-series playback, uncertainty and data quality coherently. No live connection or actuation is implemented. Node-level graph learning requires a separately validated graph/measurement protocol; aggregate results cannot establish node-level validity.
 
 **External transfer caveat.** The original external ky10 simulated shard contains implausibly extreme finite aggregate pressure values and completely failed clean scenario coverage. A separately frozen D-town follow-up retained the original policy and revealed severe state-interval miscalibration even for inputs within the train-only empirical envelope. The support diagnostic flags gross shifts; it does not establish reliability or replace target-domain validation. See the Phase 3 report and `results/phase3/support_diagnostics.csv`.
+
+## Phase 3B: independent artificial-graph benchmark
+
+A separate node-level research benchmark compares pressure/head mean, harmonic
+head interpolation, Ridge, MLP, GCN, mean GraphSAGE and a GraphSAGE-harmonic hybrid
+on two independently generated artificial graph profiles. Each includes 3
+training graph families, 1 selection/calibration-only family and 2 completely
+unseen test topology families. All inputs and graph structures are synthetic.
+See [Phase 3B GNN report](docs/PHASE3B_GNN_VALIDATION.md).
+
+The archived toy graph data and model weights are included with the checkpoint.
+To evaluate without retraining, run:
+
+```bash
+python -m water_network_ai.benchmark.gnn_evaluate evaluate
+python -m water_network_ai.benchmark.gnn_evaluate evaluate --base benchmarks/gnn_weighted --out results/gnn_weighted --protocol protocol/gnn_weighted.json --model-protocol protocol/gnn_weighted_model.json
+python -m unittest discover -s tests -v
+```
+
+To replicate from scratch, generate the artificial EPANET scenarios using
+`python -m water_network_ai.benchmark.gnn_data` and the weighted counterpart
+`python -m water_network_ai.benchmark.gnn_data --protocol protocol/gnn_weighted.json --out benchmarks/gnn_weighted`.
+Then invoke `gnn_evaluate freeze` with a new output folder before evaluation.
+Frozen artifacts are checked by SHA-256. Consider the graph-based models experimental:
+the hybrid improves in-domain performance in the variable weighted profile but
+does not reliably transfer to unseen graphs. Do not present any results as
+field validation or as an operational decision/control capability. 

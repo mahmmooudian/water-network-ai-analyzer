@@ -1,0 +1,119 @@
+{
+  "artifacts": {
+    "gcn_42.npz": "99e0d67f90d03f953895af9c7bba497f7475dcecbc4168a268c77b6f687ae3a0",
+    "gcn_43.npz": "524e35b7b6d9b7ba21562e28d4cda8523ec3e99febd2b235dd8eae721288b2d8",
+    "gcn_44.npz": "35e7eecebe9cf37bc47314551eee61d3c3bb9b148915cb97d8c082506c644b25",
+    "mlp_42.npz": "81b2d527a8b373312d38bf101327128a040fe801a57524f27fea9fee79ea9024",
+    "mlp_43.npz": "53be8cef238829972ac35e0ce4fa8ca51e54019d4557d8800fe217a9af408fbd",
+    "mlp_44.npz": "8dc8b2bd0e1a79f0c9d9fbcc9a2472f7eab4371a81e1b07a5bb0d18ec626ac9c",
+    "ridge.npz": "c93877cf2babb99174e8e3712ea2de0f7052ebe8aa8a0ca2c3ce20cb861cfa66",
+    "sage_42.npz": "5c12805173bac53c9437b751cb79738220bae91df66c0356ef7c6f8d40443dd1",
+    "sage_43.npz": "47578ab292438edd3d1b7354226d0423f82cbb350587856c4b136f68048876d7",
+    "sage_44.npz": "97aa55e98dd1be86773ee01608457f96604885dc8d9e98759a2cb2f771fbd23b",
+    "sage_harmonic_42.npz": "ce41ec421fbf81bff44babd9e624fc86231f16bbf8a8c0aa143a2a86f7e2c691",
+    "sage_harmonic_43.npz": "03d70bf9502ffc2b8bd1ee7f5a7a6e3d55778f8d698b964c0a3b8cced9bf9006",
+    "sage_harmonic_44.npz": "12a9f0c823683369b1901575792ef3935abdf198b99c95b7cf705c7eb5cfb03f"
+  },
+  "best_neural": "sage_harmonic",
+  "calibration_radii": {
+    "gcn": {
+      "grid|0.25": 1.9438285827636719,
+      "grid|0.5": 2.194915771484375,
+      "ladder|0.25": 9.316890716552734,
+      "ladder|0.5": 6.059783935546875,
+      "ring_chords|0.25": 2.988658905029297,
+      "ring_chords|0.5": 2.396312713623047,
+      "triangles|0.25": 5.326686859130859,
+      "triangles|0.5": 2.886493682861328
+    },
+    "harmonic_head": {
+      "grid|0.25": 2.1670379638671875,
+      "grid|0.5": 1.92608642578125,
+      "ladder|0.25": 8.749248504638672,
+      "ladder|0.5": 4.89007568359375,
+      "ring_chords|0.25": 3.3857040405273438,
+      "ring_chords|0.5": 2.5506935119628906,
+      "triangles|0.25": 5.760650634765625,
+      "triangles|0.5": 3.1134071350097656
+    },
+    "head_mean": {
+      "grid|0.25": 2.4363937377929688,
+      "grid|0.5": 2.6368370056152344,
+      "ladder|0.25": 8.962226867675781,
+      "ladder|0.5": 7.804454803466797,
+      "ring_chords|0.25": 3.438800811767578,
+      "ring_chords|0.5": 3.3108062744140625,
+      "triangles|0.25": 6.012775421142578,
+      "triangles|0.5": 5.501823425292969
+    },
+    "mlp": {
+      "grid|0.25": 1.2965774536132812,
+      "grid|0.5": 1.2990074157714844,
+      "ladder|0.25": 7.1578521728515625,
+      "ladder|0.5": 6.70538330078125,
+      "ring_chords|0.25": 1.4730567932128906,
+      "ring_chords|0.5": 1.3848457336425781,
+      "triangles|0.25": 8.111263275146484,
+      "triangles|0.5": 7.703754425048828
+    },
+    "pressure_mean": {
+      "grid|0.25": 4.95440673828125,
+      "grid|0.5": 3.629924774169922,
+      "ladder|0.25": 9.750652313232422,
+      "ladder|0.5": 9.192527770996094,
+      "ring_chords|0.25": 9.133441925048828,
+      "ring_chords|0.5": 8.810333251953125,
+      "triangles|0.25": 7.021244049072266,
+      "triangles|0.5": 6.206787109375
+    },
+    "ridge_residual": {
+      "grid|0.25": 2.4071926915805903,
+      "grid|0.5": 2.5791307617371757,
+      "ladder|0.25": 8.937958891897594,
+      "ladder|0.5": 8.522803659455555,
+      "ring_chords|0.25": 3.085349930894985,
+      "ring_chords|0.5": 3.142587938935044,
+      "triangles|0.25": 6.1523742219984925,
+      "triangles|0.5": 5.738977706189331
+    },
+    "sage": {
+      "grid|0.25": 1.9076156616210938,
+      "grid|0.5": 1.8452186584472656,
+      "ladder|0.25": 6.069122314453125,
+      "ladder|0.5": 3.8631858825683594,
+      "ring_chords|0.25": 2.0336875915527344,
+      "ring_chords|0.5": 1.4406509399414062,
+      "triangles|0.25": 4.907440185546875,
+      "triangles|0.5": 2.7250900268554688
+    },
+    "sage_harmonic": {
+      "grid|0.25": 1.2528610229492188,
+      "grid|0.5": 1.1823921203613281,
+      "ladder|0.25": 6.060935974121094,
+      "ladder|0.5": 2.5550880432128906,
+      "ring_chords|0.25": 1.8880271911621094,
+      "ring_chords|0.5": 1.9867477416992188,
+      "triangles|0.25": 3.9401206970214844,
+      "triangles|0.5": 1.9049415588378906
+    }
+  },
+  "data_manifest_hash": "fd9bb93f95c4f801a88ce68c0e0bd08b66cb1cd82bb201a7761d12d5af53f2ec",
+  "group_counts": {
+    "calibration": 80,
+    "selection": 80,
+    "train": 180
+  },
+  "model_protocol_hash": "c1f8526239d7459f491f8264d24905653107cc2b69840c27b3b1fae22cfa0280",
+  "protocol_hash": "4811e814636ed77a433c7449e8ce56ca081c924f200f0f53a07cc10150718909",
+  "selected": "sage_harmonic",
+  "selection_mae": {
+    "gcn": 0.4098739021354251,
+    "harmonic_head": 0.36279401156637403,
+    "head_mean": 0.7958864866362678,
+    "mlp": 0.692432136270735,
+    "pressure_mean": 1.9466199206643635,
+    "ridge_residual": 0.7480241193299224,
+    "sage": 0.32636675973733265,
+    "sage_harmonic": 0.20052119387520684
+  }
+}

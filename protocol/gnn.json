@@ -1,0 +1,20 @@
+{
+  "id": "synthetic-gnn-pressure-v1",
+  "seed": 31012027,
+  "graphs": {"source": ["grid","ring_chords","ladder"], "selection_graph": ["triangles"], "unseen": ["random_mesh","two_loops"]},
+  "junctions": 16,
+  "scenarios_per_graph": 100,
+  "hourly_snapshots": 6,
+  "source_group_split": {"train": 60, "validation": 20, "test": 20},
+  "sensor_fractions": [0.25,0.50],
+  "mask_policy": "one independent random mask per scenario per fraction; same masks for all candidates; training and selection use both fractions",
+  "families": ["pressure_mean","head_mean","harmonic_head","ridge_residual","mlp","gcn","sage","sage_harmonic"],
+  "neural_seeds":[42,43,44],
+  "epochs":80,
+  "batch_size":32,
+  "learning_rate":0.003,
+  "calibration_alpha":0.10,
+  "hidden":[32,16],
+  "selection":"minimum mean hidden-node MAE per validation domain (3 source validation + triangles validation-only graph); seed ensemble predictions averaged; freeze before source test or unseen topology evaluation",
+  "scope":"entirely artificial small graphs and offline simulations; no real network mapping, intervention, control or operational recommendations"
+}
