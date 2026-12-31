@@ -48,3 +48,11 @@ runs/
 # OS generated files
 .DS_Store
 Thumbs.db
+
+# Python caches and build artifacts
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
