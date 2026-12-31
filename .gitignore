@@ -89,3 +89,4 @@ benchmarks/phase3/followup/*.parquet
 # Bundled artificial monitoring scenarios and validated browser result
 !water_network_ai/webapp/data/*.json
 !docs/PHASE5_BROWSER_TEST.json
+!docs/UI_REDESIGN_BROWSER_TEST.json

@@ -177,7 +177,7 @@ def load_store(directory:Path=PACKAGE/"data")->Store:
     if any(v.nodes!=first.nodes or v.links!=first.links or v.times_h!=first.times_h for v in scenarios.values()):
         raise ValueError("Scenario topology or replay grid differs")
     research=Research.model_validate_json(parsed["research.json"])
-    catalog=Catalog(version="2.0.0a6",scope="Artificial network · local offline monitoring",scenarios=[
+    catalog=Catalog(version="2.0.0a7",scope="Artificial network · local offline monitoring",scenarios=[
         CatalogItem(id=v.id,title=v.title,description=v.description,snapshots=len(v.times_h),nodes=len(v.nodes),links=len(v.links),evidence_status=v.evidence_status) for v in scenarios.values()])
     return Store(scenarios,research,catalog)
 
@@ -194,7 +194,7 @@ def csv_export(scenario:Scenario)->str:
 
 def create_app(data_dir:Path=PACKAGE/"data")->FastAPI:
     store=load_store(data_dir)
-    app=FastAPI(title="Water Network AI Analyzer: local read-only API",version="2.0.0a6",docs_url=None,redoc_url=None)
+    app=FastAPI(title="Water Network AI Analyzer: local read-only API",version="2.0.0a7",docs_url=None,redoc_url=None)
     @app.middleware("http")
     async def headers(request,call_next):
         response=await call_next(request)

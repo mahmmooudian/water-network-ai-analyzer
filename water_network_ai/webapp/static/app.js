@@ -59,33 +59,33 @@ function setView(v){if(!Object.hasOwn(labelMap,v))return;pause();state.view=v;qa
 function pause(){if(state.play)clearInterval(state.play);state.play=null;$("play").innerHTML=ico("play");$("play").setAttribute("aria-label","Play replay")}
 function togglePlay(){if(state.play){pause();return}if(state.hour>=state.current.times_h.length-1)state.hour=0;renderNetwork();$("play").innerHTML=ico("pause");$("play").setAttribute("aria-label","Pause replay");state.play=setInterval(()=>{if(state.hour>=state.current.times_h.length-1){pause();return}state.hour++;renderNetwork()},Number($("speed").value))}
 function step(v){pause();state.hour=Math.max(0,Math.min(state.current.times_h.length-1,state.hour+v));renderNetwork()}
-function selectAsset(id,focus=false){if(!asset(state.current,id).item)return;state.selected=id;$("asset-picker").value=id;renderGraph();renderAsset();if(focus){const e=qa("[data-asset]",$("network-svg")).find(x=>x.dataset.asset===id);e?.focus()}}
+function selectAsset(id,focus=false){if(!asset(state.current,id).item)return;state.selected=id;$("asset-picker").value=id;renderGraph();renderAsset();renderRegister();if(focus){const e=qa("[data-asset]",$("network-svg")).find(x=>x.dataset.asset===id);e?.focus()}}
 function lerp(a,b,t){return "rgb("+a.map((v,i)=>Math.round(v+(b[i]-v)*t)).join(",")+")"}
-function pressureColor(p){let t=Math.min(1,Math.max(0,p/60));return t<.5?lerp([249,196,120],[123,200,197],t*2):lerp([123,200,197],[18,123,166],(t-.5)*2)}
-function flowColor(p,max){return lerp([174,197,210],[15,103,159],Math.min(1,Math.abs(p)/(max||1)))}
+function pressureColor(p){let t=Math.min(1,Math.max(0,p/60));return t<.5?lerp([241,212,155],[131,183,186],t*2):lerp([131,183,186],[35,92,130],(t-.5)*2)}
+function flowColor(p,max){return lerp([185,203,211],[35,92,130],Math.min(1,Math.abs(p)/(max||1)))}
 function transformMap(){const g=$("map-transform");if(g)g.setAttribute("transform",`translate(${state.tx} ${state.ty}) scale(${state.zoom})`)}
 function zoomBy(factor){const before=state.zoom,next=Math.max(.8,Math.min(2.7,before*factor));const ratio=next/before;state.tx=450-(450-state.tx)*ratio;state.ty=255-(255-state.ty)*ratio;state.zoom=next;transformMap()}
 function renderGraph(){
  const s=state.current, h=state.hour, map=$("network-svg"), nodes=new Map(s.nodes.map(n=>[n.id,n]));const flowMax=Math.max(1,...s.flow_lps.flat().map(Math.abs));
  const selected=state.selected;
- let html='<defs><pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#dee9ec" stroke-width=".6"/></pattern></defs><rect width="900" height="510" fill="url(#grid)"/><g id="map-transform">';
+ let html='<defs><pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#e0e5e3" stroke-width=".75"/></pattern></defs><rect width="900" height="510" fill="url(#grid)"/><g id="map-transform">';
  s.links.forEach((l,i)=>{let a=nodes.get(l.source),b=nodes.get(l.target),v=s.flow_lps[h][i],isSelected=l.id===selected;
-  let col=state.layer==="flow"?flowColor(v,flowMax):l.kind==="pump"?"#337eae":l.kind==="valve"?"#9471b0":"#8daebc";
-  if(isSelected)col="#087c82";
+  let col=state.layer==="flow"?flowColor(v,flowMax):l.kind==="pump"?"#426780":l.kind==="valve"?"#876944":"#78929e";
+  if(isSelected)col="#b06b29";
   const width=isSelected?5:state.layer==="flow"?2+3*Math.abs(v)/flowMax:l.kind==="pipe"?2.5:3.4;
   const midX=(a.x+b.x)/2,midY=(a.y+b.y)/2;
   html+=`<g class="map-edge" tabindex="0" role="button" data-asset="${esc(l.id)}" aria-label="${esc(l.id+" "+typeLabel[l.kind]+", flow "+num(v,2)+" litres per second")}" aria-pressed="${isSelected}"><title>${esc(l.id+" · "+num(v,2)+" L/s")}</title><path class="hit" d="M${a.x} ${a.y}L${b.x} ${b.y}"/><path class="edge-visible" d="M${a.x} ${a.y}L${b.x} ${b.y}" stroke-linecap="round" fill="none" stroke="${col}" stroke-width="${width}"/>`;
-  if(l.kind==="pump")html+=`<circle cx="${midX}" cy="${midY}" r="12" fill="#e3eff9" stroke="${col}" stroke-width="2"/><path d="M${midX-4} ${midY-6}L${midX+6} ${midY}L${midX-4} ${midY+6}Z" fill="${col}"/><text x="${midX}" y="${midY-17}" text-anchor="middle" class="map-label">${l.id}</text>`;
-  if(l.kind==="valve")html+=`<rect x="${midX-10}" y="${midY-10}" width="20" height="20" rx="4" fill="#f0e9fa" stroke="${col}" stroke-width="1.5"/><path d="M${midX-6} ${midY-5}L${midX+6} ${midY+5}V${midY-5}L${midX-6} ${midY+5}Z" fill="${col}"/><text x="${midX+16}" y="${midY+3}" class="map-label">${l.id}</text>`;
+  if(l.kind==="pump")html+=`<circle cx="${midX}" cy="${midY}" r="12" fill="#e3edf2" stroke="${col}" stroke-width="2"/><path d="M${midX-4} ${midY-6}L${midX+6} ${midY}L${midX-4} ${midY+6}Z" fill="${col}"/><text x="${midX}" y="${midY-17}" text-anchor="middle" class="map-label">${l.id}</text>`;
+  if(l.kind==="valve")html+=`<rect x="${midX-10}" y="${midY-10}" width="20" height="20" rx="4" fill="#f0e7d8" stroke="${col}" stroke-width="1.5"/><path d="M${midX-6} ${midY-5}L${midX+6} ${midY+5}V${midY-5}L${midX-6} ${midY+5}Z" fill="${col}"/><text x="${midX+16}" y="${midY+3}" class="map-label">${l.id}</text>`;
   if(isSelected&&l.kind==="pipe")html+=`<text x="${midX+10}" y="${midY-7}" class="map-label selected-label">${l.id}</text>`;
   html+="</g>";
  });
- s.nodes.forEach((n,i)=>{const isSelected=n.id===selected,p=s.pressure_m[h][i];let color=n.kind==="junction"?(state.layer==="pressure"?pressureColor(p):"#70a7bb"):n.kind==="reservoir"?"#b3dce8":"#d3e7f0";
+ s.nodes.forEach((n,i)=>{const isSelected=n.id===selected,p=s.pressure_m[h][i];let color=n.kind==="junction"?(state.layer==="pressure"?pressureColor(p):"#789eab"):n.kind==="reservoir"?"#b9d7e1":"#d9e7ec";
  const label=n.kind==="junction"?num(p,1)+" m":typeLabel[n.kind];
  html+=`<g class="map-node" tabindex="0" role="button" data-asset="${esc(n.id)}" aria-label="${esc(n.id+" "+label)}" aria-pressed="${isSelected}"><title>${esc(n.id+" · "+label)}</title>`;
  html+=`<circle cx="${n.x}" cy="${n.y}" r="18" fill="transparent"/>`;
- if(isSelected)html+=`<circle cx="${n.x}" cy="${n.y}" r="18" fill="#d6f2ef" stroke="#0a858b" stroke-width="1.5"/>`;
- if(n.kind==="junction")html+=`<circle class="node-shape" cx="${n.x}" cy="${n.y}" r="9.5" fill="${color}" stroke="${isSelected?"#087c82":"#fff"}" stroke-width="2.4"/>`;
+ if(isSelected)html+=`<circle cx="${n.x}" cy="${n.y}" r="18" fill="#f6e9d7" stroke="#b06b29" stroke-width="1.5"/>`;
+ if(n.kind==="junction")html+=`<circle class="node-shape" cx="${n.x}" cy="${n.y}" r="9.5" fill="${color}" stroke="${isSelected?"#955820":"#fff"}" stroke-width="2.4"/>`;
  else if(n.kind==="reservoir")html+=`<rect class="node-shape" x="${n.x-13}" y="${n.y-13}" width="26" height="26" rx="4" fill="${color}" stroke="#427d91" stroke-width="2"/><path d="M${n.x-9} ${n.y+1}q4 -4 8 0t9 0" stroke="#427d91" fill="none" stroke-width="2"/>`;
  else html+=`<path class="node-shape" d="M${n.x} ${n.y-14}L${n.x+14} ${n.y}L${n.x} ${n.y+14}L${n.x-14} ${n.y}Z" fill="${color}" stroke="#477e97" stroke-width="2"/>`;
  html+=`<text x="${n.x}" y="${n.y+23}" text-anchor="middle" class="map-label ${isSelected?"selected-label":""}">${n.id}</text></g>`;
@@ -98,8 +98,8 @@ function lineChart(svg,series,{width=360,height=165,unit="m",marker=null,tickCou
  const max=Math.max(...series.flatMap(s=>s.data)),min=Math.min(...series.flatMap(s=>s.data));const span=Math.max(max-min,Math.abs(max)*.04,.1);
  const lo=min-span*.10,hi=max+span*.12;const inset={l:width<500?40:52,r:15,t:12,b:29};const w=width-inset.l-inset.r,H=height-inset.t-inset.b;
  const x=i=>inset.l+i*w/Math.max(1,series[0].data.length-1),y=v=>inset.t+(hi-v)/(hi-lo)*H;
- let html='';for(let i=0;i<=tickCount;i++){let v=lo+(hi-lo)*i/tickCount,Y=y(v);html+=`<path d="M${inset.l} ${Y}H${width-inset.r}" stroke="#e5edef" stroke-dasharray="3 4"/><text x="${inset.l-7}" y="${Y+3}" font-size="9" text-anchor="end" fill="#718a95">${num(v,unit==="L/s"?1:1)}</text>`}
- for(let i=0;i<5;i++){let k=Math.round(i*(series[0].data.length-1)/4);html+=`<text x="${x(k)}" y="${height-9}" font-size="9" text-anchor="middle" fill="#718a95">${k}h</text>`}
+ let html='';for(let i=0;i<=tickCount;i++){let v=lo+(hi-lo)*i/tickCount,Y=y(v);html+=`<path d="M${inset.l} ${Y}H${width-inset.r}" stroke="#dfe5e6" stroke-dasharray="3 4"/><text x="${inset.l-7}" y="${Y+3}" font-size="9" text-anchor="end" fill="#617580">${num(v,unit==="L/s"?1:1)}</text>`}
+ for(let i=0;i<5;i++){let k=Math.round(i*(series[0].data.length-1)/4);html+=`<text x="${x(k)}" y="${height-9}" font-size="9" text-anchor="middle" fill="#617580">${k}h</text>`}
  if(marker!==null)html+=`<path d="M${x(marker)} ${inset.t}V${height-inset.b}" stroke="#779fa8" stroke-width="1.2" stroke-dasharray="4 3"/>`;
  for(const s of series){let path=s.data.map((v,i)=>(i===0?"M":"L")+x(i)+" "+y(v)).join(" ");html+=`<path d="${path}" stroke="${s.color}" stroke-width="2.1" stroke-dasharray="${s.dash||"none"}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;if(marker!==null)html+=`<circle cx="${x(marker)}" cy="${y(s.data[marker])}" r="4" fill="${s.color}" stroke="white" stroke-width="1.5"/>`}
  svg.setAttribute("viewBox",`0 0 ${width} ${height}`);svg.innerHTML=html;
@@ -114,7 +114,7 @@ function renderAsset(){
  }else{headLabel="Signed simulated flow";value=s.flow_lps[h][i];unit="L/s";icon=n.kind;data=s.flow_lps.map(v=>v[i]);rows=[["Asset class",typeLabel[n.kind]],["From",n.source],["To",n.target],["Simulated state",status[s.link_status[h][i]]||"Unavailable"]]}
  $("asset-card").innerHTML=`<div class="asset-id"><div class="asset-avatar">${ico(icon)}</div><div><h3>${esc(n.id)}</h3><p>${esc(n.name)} · hour ${h}</p></div></div><div class="asset-detail"><div class="asset-main"><span>${headLabel}</span><strong id="asset-value">${num(value)}</strong><small>${unit}</small></div>${rows.map(([k,v])=>`<div class="asset-stat"><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join("")}</div>`;
  $("asset-chart-title").textContent=headLabel+" history";$("asset-chart-unit").textContent=unit;
- lineChart($("asset-chart"),[{data,color:"#087c82"}],{width:320,height:156,unit,marker:h});
+ lineChart($("asset-chart"),[{data,color:"#205b70"}],{width:320,height:156,unit,marker:h});
 }
 function renderNetwork(){
  const s=state.current;if(!s)return;const h=state.hour, st=stats(s);
@@ -123,7 +123,16 @@ function renderNetwork(){
  $("kpi-integrity").textContent=s.quality.complete&&s.quality.converged?"Complete":"Incomplete";$("kpi-quality").textContent=s.quality.snapshot_count+" time steps · "+s.quality.warnings+" solver warnings";
  $("hour-label").textContent=String(s.times_h[h]).padStart(2,"0")+":00";$("snapshot-label").textContent="Snapshot "+(h+1)+" / "+s.times_h.length;
  $("timeline-slider").value=h;$("prev").disabled=h===0;$("next").disabled=h===s.times_h.length-1;
- renderGraph();renderAsset();lineChart($("network-chart"),[{data:st.pressure,color:"#087c82"}],{width:window.innerWidth<=680?355:920,height:window.innerWidth<=680?160:174,marker:h});
+ renderGraph();renderAsset();renderRegister();lineChart($("network-chart"),[{data:st.pressure,color:"#205b70"}],{width:window.innerWidth<=680?355:920,height:window.innerWidth<=680?160:174,marker:h});
+}
+function renderRegister(){
+ if(!state.current)return;
+ const s=state.current,h=state.hour,filter=$("register-filter").value,search=$("register-search").value.trim().toLowerCase();
+ const entries=[...s.nodes.map((n,i)=>({item:n,reading:(n.kind==="reservoir"?num(s.head_m[h][i],2)+" m head":num(s.pressure_m[h][i],2)+" m pressure")})),...s.links.map((n,i)=>({item:n,reading:num(s.flow_lps[h][i],2)+" L/s flow"}))];
+ const filtered=entries.filter(({item:n})=>(filter==="all"||n.kind===filter)&&(!search||(n.id+" "+n.name+" "+typeLabel[n.kind]).toLowerCase().includes(search)));
+ $("register-count").textContent=filtered.length+" of "+entries.length+" assets";
+ if(!$("asset-register").open)return;
+ $("register-body").innerHTML=filtered.length?'<table class="data-table"><thead><tr><th>Asset ID</th><th>Type</th><th>Name</th><th class="numeric">Current reading</th></tr></thead><tbody>'+filtered.map(({item:n,reading})=>`<tr class="${n.id===state.selected?"register-selected":""}"><td><button class="register-button" data-inspect="${esc(n.id)}" aria-label="Inspect ${esc(n.id)}">${esc(n.id)}</button></td><td>${esc(typeLabel[n.kind])}</td><td>${esc(n.name)}</td><td class="numeric">${esc(reading)}</td></tr>`).join("")+'</tbody></table>':'<p class="evidence-note">No matching assets. Change your search or asset type.</p>';
 }
 function table(headers,rows){return '<div class="table-wrap"><table class="data-table"><thead><tr>'+headers.map((h,i)=>`<th ${i?"class='numeric'":""}>${esc(h)}</th>`).join("")+'</tr></thead><tbody>'+rows.map(row=>"<tr>"+row.map((c,i)=>`<td ${i?"class='numeric'":""}>${esc(c)}</td>`).join("")+"</tr>").join("")+'</tbody></table></div>'}
 async function renderCompare(){
@@ -132,7 +141,7 @@ async function renderCompare(){
  try{const [a,b]=await Promise.all([scenario($("compare-a").value),scenario($("compare-b").value)]);if(token!==state.compToken)return;
  const A=stats(a),B=stats(b),delta=(x,y)=>num(y-x,2), rows=[["Mean junction pressure",num(avg(A.pressure)),num(avg(B.pressure)),delta(avg(A.pressure),avg(B.pressure))],["Min junction pressure",num(Math.min(...A.min)),num(Math.min(...B.min)),delta(Math.min(...A.min),Math.min(...B.min))],["Mean junction demand",num(avg(A.demand)),num(avg(B.demand)),delta(avg(A.demand),avg(B.demand))]];
  $("compare-body").innerHTML=`<div class="section-grid"><article class="panel"><div class="panel-head"><div><h2>Mean junction pressure</h2><p>Pressure head (m)</p></div><span class="soft-badge">25 HOURS</span></div><svg id="cmp-pressure" class="chart" role="img" aria-label="Comparison of mean pressure across scenarios"></svg></article><article class="panel"><div class="panel-head"><div><h2>Total junction demand</h2><p>Litres per second</p></div><span class="soft-badge">25 HOURS</span></div><svg id="cmp-demand" class="chart" role="img" aria-label="Comparison of junction demand across scenarios"></svg></article></div><article class="panel"><div class="panel-head"><div><h2>Scenario summary</h2><p>Time-averaged or extremal values; simulation only.</p></div><span class="compare-key"><span><i class="key-a"></i>${esc(a.title)}</span><span><i class="key-b"></i>${esc(b.title)}</span></span></div>${table(["Metric",a.title,b.title,"Difference (B−A)"],rows)}</article>`;
- lineChart($("cmp-pressure"),[{data:A.pressure,color:"#087c82"},{data:B.pressure,color:"#587fba"}],{width:520,height:240});lineChart($("cmp-demand"),[{data:A.demand,color:"#087c82"},{data:B.demand,color:"#587fba"}],{width:520,height:240,unit:"L/s"});
+ lineChart($("cmp-pressure"),[{data:A.pressure,color:"#205b70"},{data:B.pressure,color:"#b06b29"}],{width:520,height:240});lineChart($("cmp-demand"),[{data:A.demand,color:"#205b70"},{data:B.demand,color:"#b06b29"}],{width:520,height:240,unit:"L/s"});
  }catch(e){if(token===state.compToken)$("compare-body").innerHTML='<div class="panel evidence-note" role="alert">'+esc(e.message)+'</div>'}
 }
 function configureModels(){
@@ -144,7 +153,7 @@ function renderModels(){
  const track=$("model-track").value,p=$("model-profile").value,d=$("model-domain").value;
  let records=track==="graph"?state.research.graph.filter(v=>v.profile===p&&v.partition===d).map(v=>({name:nameFor(v.family),mae:v.mae,coverage:v.coverage,width:v.width})):state.research.aggregate.filter(v=>v.track===p&&v.partition===d).map(v=>({name:nameFor(v.variant)+" · "+v.candidate,mae:v.mae,coverage:v.scenario_coverage,width:v.mean_width}));
  records.sort((a,b)=>a.mae-b.mae);const max=Math.max(...records.map(v=>v.mae),.00001);
- const bars=records.map(v=>`<div class="bar-row"><span>${esc(v.name)}</span><svg class="bar-track" viewBox="0 0 100 10" preserveAspectRatio="none" role="img" aria-label="${esc(v.name+" "+num(v.mae,4)+" metre MAE")}"><rect width="${100*v.mae/max}" height="10" fill="#299b9a" rx="2"/></svg><span class="bar-value">${num(v.mae,4)}</span></div>`).join("");
+ const bars=records.map(v=>`<div class="bar-row"><span>${esc(v.name)}</span><svg class="bar-track" viewBox="0 0 100 10" preserveAspectRatio="none" role="img" aria-label="${esc(v.name+" "+num(v.mae,4)+" metre MAE")}"><rect width="${100*v.mae/max}" height="10" fill="#4c7789" rx="2"/></svg><span class="bar-value">${num(v.mae,4)}</span></div>`).join("");
  $("model-body").innerHTML=`<article class="panel"><div class="panel-head"><div><h2>Measured mean absolute error</h2><p>Metres · lower is better · descriptive benchmark results</p></div><span class="soft-badge">RECORDED EVIDENCE</span></div><div class="bar-panel">${bars}</div></article><article class="panel trend-panel"><div class="panel-head"><div><h2>Uncertainty and performance</h2><p>Scenario-wide coverage and interval width. No deployment claim.</p></div></div>${table(["Model family","MAE (m)","Scenario coverage","Interval width (m)"],records.map(v=>[v.name,num(v.mae,4),num(v.coverage*100,1)+"%",num(v.width,2)]))}</article>`;
  if(track==="graph")renderModelExample(p,d);
 }
@@ -155,7 +164,7 @@ function renderModelExample(profile,partition){
  selectOptions($("example-node"),options);
  function update(){const i=Number($("example-node").value),actual=e.truth_m.map(r=>r[i]),estimate=e.estimate_m.map(r=>r[i]),lo=e.lower_m.map(r=>r[i]),hi=e.upper_m.map(r=>r[i]);
  const mae=avg(actual.map((v,k)=>Math.abs(v-estimate[k])));$("example-metrics").textContent="Example MAE "+num(mae,3)+" m · radius "+num(e.radius_m,3)+" m";
- lineChart($("example-chart"),[{data:lo,color:"#a0aab0",dash:"4 4"},{data:hi,color:"#a0aab0",dash:"4 4"},{data:actual,color:"#087c82"},{data:estimate,color:"#587fba"}],{width:window.innerWidth<=680?355:920,height:210});}
+ lineChart($("example-chart"),[{data:lo,color:"#a0aab0",dash:"4 4"},{data:hi,color:"#a0aab0",dash:"4 4"},{data:actual,color:"#205b70"},{data:estimate,color:"#b06b29"}],{width:window.innerWidth<=680?355:920,height:210});}
  $("example-node").addEventListener("change",update);update();
 }
 function renderEvidence(){
@@ -168,6 +177,7 @@ qa(".nav-button").forEach(b=>b.addEventListener("click",()=>setView(b.dataset.vi
 qa("[data-view-link]").forEach(b=>b.addEventListener("click",()=>setView(b.dataset.viewLink)));
 $("scenario").addEventListener("change",e=>changeScenario(e.target.value));
 $("asset-picker").addEventListener("change",e=>selectAsset(e.target.value));
+$("asset-register").addEventListener("toggle",renderRegister);$("register-search").addEventListener("input",renderRegister);$("register-filter").addEventListener("change",renderRegister);$("register-body").addEventListener("click",e=>{const b=e.target.closest("[data-inspect]");if(b){pause();selectAsset(b.dataset.inspect);q(".graph-panel").scrollIntoView({block:"start",behavior:"instant"});$("asset-picker").focus({preventScroll:true})}});
 qa("[data-layer]").forEach(b=>b.addEventListener("click",()=>{state.layer=b.dataset.layer;renderGraph()}));
 $("play").addEventListener("click",togglePlay);$("prev").addEventListener("click",()=>step(-1));$("next").addEventListener("click",()=>step(1));
 $("timeline-slider").addEventListener("input",e=>{pause();state.hour=Number(e.target.value);renderNetwork()});

@@ -2,7 +2,7 @@
 
 ### Hydraulic Intelligence Research Workbench · Phase 3 Scientific Validation
 
-> **Status: development checkpoint (2.0.0a6).** The canonical runtime is modular; a separate public benchmark and leakage-aware evaluation path have been implemented. This is an offline research application, not a controller, verified hydraulic optimization system, or field-certified decision aid.
+> **Status: development checkpoint (2.0.0a7).** The canonical runtime is modular; a separate public benchmark and leakage-aware evaluation path have been implemented. This is an offline research application, not a controller, verified hydraulic optimization system, or field-certified decision aid.
 
 **Author:** Amir Mohammad Mahmoudian
 **Baseline:** v1 repository commit `8dab7d7e61344fde53101f5a8055da11b15b3741`
@@ -211,3 +211,10 @@ including failed-request recovery, benchmark model interval replay and export.
 The installed wheel and standalone HTML were smoke-tested. Browser test log
 and original screenshots are preserved under docs. Windows runtime and larger
 network scaling have not yet been independently validated.
+
+### Interface refinement (V2.0.0a7)
+
+The monitoring workspace now uses a restrained engineering-console design with
+a compact readout strip, searchable/filterable asset register, clearer selection
+state and responsive navigation. Scientific evidence and simulation datasets
+are unchanged. See [interface refinement and test results](docs/UI_REDESIGN.md).

@@ -30,6 +30,11 @@ def main():
         expect(page.locator("#network-svg .map-edge")).to_have_count(29)
         expect(page.locator("#kpi-assets")).to_have_text("51")
         expect(page.locator("#asset-picker")).to_have_value("J-08")
+        page.locator("#asset-register summary").click();expect(page.locator("#register-body tbody tr")).to_have_count(51)
+        page.locator("#register-filter").select_option("valve");expect(page.locator("#register-body tbody tr")).to_have_count(1)
+        page.locator("#register-search").fill("missing asset");expect(page.locator("#register-body")).to_contain_text("No matching assets")
+        page.locator("#register-search").fill("");page.get_by_role("button",name="Inspect V-01").click();expect(page.locator("#asset-card h3")).to_have_text("V-01")
+        page.locator("#register-filter").select_option("all");page.locator("#asset-register").scroll_into_view_if_needed();page.screenshot(path=str(a.out/"asset_register.png"),full_page=True);page.locator("#asset-register summary").click();page.locator("#asset-picker").select_option("J-08");page.evaluate("window.scrollTo(0,0)")
         expect(page.locator("#hour-label")).to_have_text("00:00")
         page.screenshot(path=str(a.out/"monitoring_desktop.png"),full_page=True)
         page.locator("#asset-picker").select_option("PU-01");expect(page.locator("#asset-card h3")).to_have_text("PU-01")
@@ -79,6 +84,6 @@ def main():
         assert not mobile_errors,mobile_errors
         browser.close()
     measurements.sort()
-    result={"status":"passed","desktop":"1440x1000","mobile":"390x844","checks":["full node/link map","all asset types","mouse and keyboard selection","metric layer","zoom","timeline slider and replay","scenario update","CSV download","comparison","model filters","frozen example and uncertainty interval","evidence","error recovery","mobile layout"],"browser_errors":0,"request_count":50,"median_http_ms":measurements[25],"p95_http_ms":measurements[47],"scenario_response_bytes":len(body)}
+    result={"status":"passed","desktop":"1440x1000","mobile":"390x844","checks":["full node/link map","asset register search and filtering","all asset types","mouse and keyboard selection","metric layer","zoom","timeline slider and replay","scenario update","CSV download","comparison","model filters","frozen example and uncertainty interval","evidence","error recovery","mobile layout"],"browser_errors":0,"request_count":50,"median_http_ms":measurements[25],"p95_http_ms":measurements[47],"scenario_response_bytes":len(body)}
     (a.out/"browser_test.json").write_text(json.dumps(result,indent=2));print(json.dumps(result,indent=2))
 if __name__=="__main__":main()
