@@ -2,7 +2,7 @@
 
 ### Hydraulic Intelligence Research Workbench · Phase 3 Scientific Validation
 
-> **Status: development checkpoint (2.0.0a8).** The canonical runtime is modular; a separate public benchmark and leakage-aware evaluation path have been implemented. This is an offline research application, not a controller, verified hydraulic optimization system, or field-certified decision aid.
+> **Status: development checkpoint (2.0.0a9).** The canonical runtime is modular; a separate public benchmark and leakage-aware evaluation path have been implemented. This is an offline research application, not a controller, verified hydraulic optimization system, or field-certified decision aid.
 
 **Author:** Amir Mohammad Mahmoudian
 **Baseline:** v1 repository commit `8dab7d7e61344fde53101f5a8055da11b15b3741`
@@ -225,3 +225,13 @@ Five map metric layers, reading/flow-direction overlays, expandable schematic,
 asset connections and descriptive statistics, per-asset export, network pressure
 envelope/demand/distribution charts and aligned asset-level scenario comparison
 are now available. [Design and validation notes](docs/UI_WORKBENCH_DETAILS.md).
+
+### Night-mode Workbench (V2.0.0a9)
+
+Choose **System**, **Light** or **Night** in the top bar. The selection persists
+where browser storage is available, and System follows the device preference.
+A dedicated SVG palette preserves chart/legend consistency; the comparison
+trace also uses dash encoding. The selected asset, scenario and replay time
+remain unchanged during a theme switch. [Theme implementation and validation](docs/UI_NIGHT_MODE.md).
+
+![Night monitoring view](docs/screenshots/network_dark.jpg)

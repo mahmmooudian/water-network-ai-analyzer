@@ -91,3 +91,6 @@ benchmarks/phase3/followup/*.parquet
 !docs/PHASE5_BROWSER_TEST.json
 !docs/UI_REDESIGN_BROWSER_TEST.json
 !docs/UI_WORKBENCH_BROWSER_TEST.json
+
+!docs/UI_NIGHT_THEME_TEST.json
+!docs/UI_NIGHT_BROWSER_REGRESSION.json
