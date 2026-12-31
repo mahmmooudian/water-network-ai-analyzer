@@ -1,0 +1,238 @@
+{
+  "bounds": {
+    "sigma-0.25|0.25": [
+      [
+        13.0,
+        0.11924290117525636,
+        1.1724594113893816
+      ],
+      [
+        49.0,
+        0.3252136675177811,
+        1.5969026562682205
+      ]
+    ],
+    "sigma-0.25|0.5": [
+      [
+        13.0,
+        0.13668765326866603,
+        1.0030321386203531
+      ],
+      [
+        49.0,
+        0.3117893732658661,
+        1.4308809225359584
+      ]
+    ],
+    "sigma-0.75|0.25": [
+      [
+        13.0,
+        0.31951196744953125,
+        1.1724594113893816
+      ],
+      [
+        49.0,
+        1.0759988898280564,
+        1.5969026562682205
+      ]
+    ],
+    "sigma-0.75|0.5": [
+      [
+        13.0,
+        0.48300877737252645,
+        1.0030321386203531
+      ],
+      [
+        49.0,
+        1.0457787570957557,
+        1.4308809225359584
+      ]
+    ],
+    "sigma-0|0.25": [
+      [
+        13.0,
+        -0.0028004669720205445,
+        1.1724594113893816
+      ],
+      [
+        49.0,
+        0.033932291573719,
+        1.5969026562682205
+      ]
+    ],
+    "sigma-0|0.5": [
+      [
+        13.0,
+        -0.0023930239820176983,
+        1.0030321386203531
+      ],
+      [
+        49.0,
+        0.03246183057887918,
+        1.4308809225359584
+      ]
+    ]
+  },
+  "calibration": {
+    "sigma-0.25|0.25": {
+      "adaptive": 2.4589739396750923,
+      "calibration_graphs": 4,
+      "fixed": 0.2701390645707846
+    },
+    "sigma-0.25|0.5": {
+      "adaptive": 1.9757724791645617,
+      "calibration_graphs": 4,
+      "fixed": 0.21115750015599133
+    },
+    "sigma-0.75|0.25": {
+      "adaptive": 2.360927194397568,
+      "calibration_graphs": 4,
+      "fixed": 0.9288270779933328
+    },
+    "sigma-0.75|0.5": {
+      "adaptive": 1.8421844577277773,
+      "calibration_graphs": 4,
+      "fixed": 0.6401984666736951
+    },
+    "sigma-0|0.25": {
+      "adaptive": 2.3358013778475835,
+      "calibration_graphs": 4,
+      "fixed": 0.13552034609529073
+    },
+    "sigma-0|0.5": {
+      "adaptive": 2.148126124369224,
+      "calibration_graphs": 4,
+      "fixed": 0.12393189156432527
+    }
+  },
+  "classification": "declared",
+  "data_hashes": {
+    "calibration": "de0b2bc044af6de390e58d108033c8dfaebc906cea41ff20f55bf8b2d69c84ac",
+    "selection": "a8d812e9bcdd32e857ea903c21d362fa237267d6e24eac2bfe6722544a59e477",
+    "train": "32a69d1019af7b44e099cac92ed01cadbc0f4f6bdcf25f22dd443413e11aeaa4"
+  },
+  "protocol_hash": "2afe6c190151157a67055258b18f3e9799f930f4699daf75e9cdddf1db5a9035",
+  "scope": "New entirely artificial passive toy simulations and separate abstract graph scaling study; read-only estimates; no actual infrastructure, field decisions, or control",
+  "selected": {
+    "sigma-0": "harmonic",
+    "sigma-0.25": "head-mean",
+    "sigma-0.75": "head-mean"
+  },
+  "selection_scores": {
+    "sigma-0": {
+      "harmonic": {
+        "macro_ratio": 1.0,
+        "worst_ratio": 1.0
+      },
+      "head-mean": {
+        "macro_ratio": 2.4737758873305937,
+        "worst_ratio": 4.0087452797711265
+      },
+      "head-median": {
+        "macro_ratio": 1.7499527235899164,
+        "worst_ratio": 3.470451914190496
+      },
+      "soft-1-0.03-0.1": {
+        "macro_ratio": 1.56453140710375,
+        "worst_ratio": 2.5770996919762714
+      },
+      "soft-1-0.03-1.0": {
+        "macro_ratio": 1.1624919882632627,
+        "worst_ratio": 1.4291101645354556
+      },
+      "soft-1-0.15-0.1": {
+        "macro_ratio": 1.607168100209605,
+        "worst_ratio": 3.0900752171732315
+      },
+      "soft-2-0.03-0.1": {
+        "macro_ratio": 1.099146580951453,
+        "worst_ratio": 1.1857831068785196
+      },
+      "soft-2-0.03-1.0": {
+        "macro_ratio": 0.9345510817779867,
+        "worst_ratio": 1.0129520599456305
+      },
+      "soft-2-0.15-0.1": {
+        "macro_ratio": 1.3427519845898723,
+        "worst_ratio": 2.090998305403589
+      }
+    },
+    "sigma-0.25": {
+      "harmonic": {
+        "macro_ratio": 1.0,
+        "worst_ratio": 1.0
+      },
+      "head-mean": {
+        "macro_ratio": 0.6117555470717023,
+        "worst_ratio": 0.7404166798237587
+      },
+      "head-median": {
+        "macro_ratio": 0.7023906030611127,
+        "worst_ratio": 0.8313221976115482
+      },
+      "soft-1-0.03-0.1": {
+        "macro_ratio": 0.6377853845413133,
+        "worst_ratio": 0.7472426432073008
+      },
+      "soft-1-0.03-1.0": {
+        "macro_ratio": 0.7623782871259666,
+        "worst_ratio": 0.804211935586783
+      },
+      "soft-1-0.15-0.1": {
+        "macro_ratio": 0.6758143203185218,
+        "worst_ratio": 0.7988171028364217
+      },
+      "soft-2-0.03-0.1": {
+        "macro_ratio": 0.7744476481963171,
+        "worst_ratio": 0.8074974711762916
+      },
+      "soft-2-0.03-1.0": {
+        "macro_ratio": 1.156353878382692,
+        "worst_ratio": 1.1736224959530452
+      },
+      "soft-2-0.15-0.1": {
+        "macro_ratio": 0.6602442380072144,
+        "worst_ratio": 0.7436053850396404
+      }
+    },
+    "sigma-0.75": {
+      "harmonic": {
+        "macro_ratio": 1.0,
+        "worst_ratio": 1.0
+      },
+      "head-mean": {
+        "macro_ratio": 0.5739944627815237,
+        "worst_ratio": 0.6503549100931423
+      },
+      "head-median": {
+        "macro_ratio": 0.6845934528358261,
+        "worst_ratio": 0.7501294219503915
+      },
+      "soft-1-0.03-0.1": {
+        "macro_ratio": 0.6227636573293336,
+        "worst_ratio": 0.6846207091381296
+      },
+      "soft-1-0.03-1.0": {
+        "macro_ratio": 0.7542073264818228,
+        "worst_ratio": 0.7892533136040724
+      },
+      "soft-1-0.15-0.1": {
+        "macro_ratio": 0.6601118247460199,
+        "worst_ratio": 0.7264633854930904
+      },
+      "soft-2-0.03-0.1": {
+        "macro_ratio": 0.7647477720603679,
+        "worst_ratio": 0.8198030461998753
+      },
+      "soft-2-0.03-1.0": {
+        "macro_ratio": 1.1587273300190966,
+        "worst_ratio": 1.181117007943096
+      },
+      "soft-2-0.15-0.1": {
+        "macro_ratio": 0.6510608069151668,
+        "worst_ratio": 0.7059666101960406
+      }
+    }
+  },
+  "threshold": 0.0493122135365879
+}

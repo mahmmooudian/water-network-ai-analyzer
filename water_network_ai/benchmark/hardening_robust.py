@@ -113,6 +113,26 @@ def evaluate(p,base,out):
     print(global_.to_string(index=False),flush=True)
     write_json(out/"run_manifest.json",{"freeze_sha256":sha256_file(out/"freeze.json"),"blind_manifest_sha256":sha256_file(base/"blind"/"manifest.json"),"scenarios":len(p["graphs"]["blind"])*p["scenarios_per_graph"],"paired_cells":len(frame),"files":{n:sha256_file(out/n) for n in ("selection.csv","calibration.csv","blind_scenario_metrics.csv","blind_summary.csv","macro_summary.csv")},"selected":f["selected"],"scope":p["scope"]})
 
+def qualified_estimate(item,p,frozen,declared_sigma):
+    """Research-only policy for already validated artificial benchmark items.
+    Unknown or diagnostically unsupported inputs withhold numeric output.
+    Accepted estimates are UNVERIFIED, never operational recommendations.
+    """
+    if p.get("classification")!="declared" or frozen.get("classification")!="declared" or frozen.get("protocol_hash")!=canonical_hash(p):
+        raise ValueError("Requires matching declared-noise research protocol")
+    try:category=cls(item,frozen["threshold"],declared_sigma,"declared")
+    except ValueError:return {"status":"WITHHELD_UNKNOWN_NOISE","estimate":None,"lower":None,"upper":None}
+    key=f"{category}|{item['fraction']}";q=frozen["calibration"].get(key)
+    if q is None or key not in frozen["bounds"]:
+        return {"status":"WITHHELD_NO_CALIBRATION","estimate":None,"lower":None,"upper":None}
+    lo,hi=np.asarray(frozen["bounds"][key]);d=np.asarray([len(item["mask"]),spread(item),item["descriptors"][-1]])
+    if not np.isfinite(d).all() or not ((lo<=d)&(d<=hi)).all():
+        return {"status":"WITHHELD_OUT_OF_SUPPORT","estimate":None,"lower":None,"upper":None}
+    y=estimator(item,frozen["selected"][category]);r=q["adaptive"]*scale(item)
+    hidden=~item["mask"];lower=y.copy();upper=y.copy();lower[:,hidden]-=r;upper[:,hidden]+=r
+    if not (np.isfinite(lower).all() and np.isfinite(upper).all()):raise ValueError("Nonfinite estimate interval")
+    return {"status":"ESTIMATE_UNVERIFIED","estimate":y,"lower":lower,"upper":upper}
+
 def scale_benchmark(out):
     """Abstract graph numerical kernel only, not hydraulic network scaling."""
     rng=np.random.default_rng(22991);rows=[]

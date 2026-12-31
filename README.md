@@ -10,7 +10,7 @@
 ![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white)
 ![License](https://img.shields.io/badge/License-MIT-64748B?style=for-the-badge)
 
-![Release candidate](https://img.shields.io/badge/Version-2.0.0rc1-176B82)
+![Release candidate](https://img.shields.io/badge/Version-2.0.0rc2-176B82)
 ![Scope](https://img.shields.io/badge/Scope-Synthetic_research-DAA35F)
 ![Tests](https://img.shields.io/badge/Local_validation-See_evidence-64748B)
 
@@ -76,7 +76,30 @@ All values below are measured on simulation or artificial cases, not observed fi
 | Passive numerical suite | independent analytic reference | 192/192 accepted solver runs | 96 distinct cases, separate from the demo |
 | Fault-injection suite | expected withholding | 552/552 withheld | Missing or invalid required evidence blocks certification |
 
-The aggregate study covers 5,000 simulated scenarios across five benchmark networks. The graph study adds 1,200 scenarios on 12 artificial graphs. The external aggregate studies include severe distribution and calibration failures; the evidence does **not** establish generalization to unseen or real-world networks. Read the original reports before reusing the numbers.
+The aggregate study covers 5,000 simulated scenarios across five benchmark networks. The original graph study adds 1,200 scenarios on 12 artificial graphs; the RC2 study below adds new, independent toy graphs. The external aggregate studies include severe distribution and calibration failures; the evidence does **not** establish generalization to unseen or real-world networks. Read the original reports before reusing the numbers.
+
+## Independent Scientific Hardening (RC2)
+
+Three sequential, preregistered artificial graph studies generated 54 independent
+graph instances (1,620 scenarios; 6,480 snapshots). Each trial froze selection and
+calibration before generating its six blind graphs; negative trials are retained.
+The third trial distinguishes **declared synthetic measurement noise** from
+unknown noise; it does not infer sensor reliability from the same test labels.
+
+| Third trial, six new graph instances | Harmonic MAE | Selected MAE | Adaptive coverage (all) | In-support coverage | In-support fraction |
+|---|---:|---:|---:|---:|---:|
+| σ = 0 m | 0.00487 m | 0.00487 m | 94.2% | 98.8% | 45.3% |
+| σ = 0.25 m | 0.12409 m | 0.08259 m | 80.0% | 93.4% | 58.9% |
+| σ = 0.75 m | 0.36768 m | 0.19488 m | 88.9% | 95.8% | 58.9% |
+
+The policy retains harmonic when the declared noise is zero and uses mean-head
+reconstruction at the two tested noise levels. This is a conditional, synthetic
+finding, not universal architectural superiority. Exact graph-paired sign-flip
+diagnostics do not remain significant after Holm correction. Unknown noise or
+out-of-support inputs withhold estimates; in-support results remain explicitly
+unverified. Sparse algebra was checked against the dense reference and measured
+on 4,096 abstract nodes; this is a numerical-kernel test, not full operational
+network scaling. See [RC2 hardening report](docs/RC2_SCIENTIFIC_HARDENING.md).
 
 ## Monitoring Studio
 

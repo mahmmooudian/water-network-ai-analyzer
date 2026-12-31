@@ -1,0 +1,18 @@
+{
+  "blind_manifest_sha256": "4a076f08e798f2c53a10aebcc5b4f0c8ab7d0f50eb5ded3cfa0d204541a1704c",
+  "files": {
+    "blind_scenario_metrics.csv": "c823d74a60b1320eb97b456ff0e0e0c13d1abf05f1ca9145496c50c6eb6cb149",
+    "blind_summary.csv": "58322393289c651e81c03caa42e9b0febf0407c10e70a1ae54d7abc27a98b1e7",
+    "calibration.csv": "aca63df906b37baf4bd82f734fecf645506eae04e1c5e982135ab86be8f9ee13",
+    "macro_summary.csv": "2248953655281ec5f7d248597bcf6dd6a5c45eb5504453ca4c0d4cc5d29c957e",
+    "selection.csv": "f923aae2035f884c22cea15f3593943f166619b127f7b1a43f1ed2a1fc0da5e7"
+  },
+  "freeze_sha256": "9688dfe4dd83ffb03d17bd55338b23980ceb536ae6852eac8187b8f2c78c20d3",
+  "paired_cells": 1080,
+  "scenarios": 180,
+  "scope": "New entirely artificial passive toy simulations and separate abstract graph scaling study; read-only estimates; no actual infrastructure, field decisions, or control",
+  "selected": {
+    "dispersed": "soft-1-0.15-0.1",
+    "quiet": "harmonic"
+  }
+}

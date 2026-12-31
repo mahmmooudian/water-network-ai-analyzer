@@ -109,7 +109,8 @@ def research():
     p3=pd.read_csv(r/"phase3/clean_summary.csv")
     g=pd.read_csv(r/"gnn_comparison/macro_metrics.csv")
     p4=[json.loads((r/k/"run_manifest.json").read_text()) for k in ("phase4_initial","phase4","phase4_fresh")]
-    return {"examples":model_examples(),"aggregate":p3[(p3.partition.isin(["fresh_reserve","fresh_external"]))][["track","partition","variant","candidate","mae","scenario_coverage","mean_width"]].to_dict("records"),
+    from water_network_ai.benchmark.hardening_evidence import summarize
+    return {"hardening":summarize(ROOT),"examples":model_examples(),"aggregate":p3[(p3.partition.isin(["fresh_reserve","fresh_external"]))][["track","partition","variant","candidate","mae","scenario_coverage","mean_width"]].to_dict("records"),
             "graph":g[(g.noise==0)&(g.family.isin(["pressure_mean","head_mean","harmonic_head","mlp","gcn","sage","sage_harmonic"]))][["profile","partition","family","mae","coverage","width"]].to_dict("records"),
             "verification":{"initial":p4[0],"remediated":p4[1],"fresh":p4[2],"status":"VERIFIED_SYNTHETIC_NUMERICAL","scope":"Passive analytic toy cases only; separate from monitoring demo."},
             "notes":["Aggregate models: reserve evidence applies to simulated known networks; external coverage failed.","Weighted GraphSAGE-Harmonic reduces error in known-network synthetic scenarios, but loses to harmonic on unseen topologies.","The 22-node monitoring demo includes active asset types not covered by the passive Phase 4 verification. It is labeled unverified simulation.","No field validation, live connection or autonomous operational action."]}

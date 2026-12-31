@@ -58,12 +58,27 @@ def verify(profile):
     for item in store.research.graph:
         origin=graph[(item.profile,item.partition,item.family)]
         assert all(same(getattr(item,key),origin[key]) for key in ("mae","coverage","width"))
+    hardening={}
+    for trial in ("hardening","hardening_robust","hardening_declared"):
+        base=ROOT/"benchmarks"/trial;res=ROOT/"results"/trial;run=read(res/"run_manifest.json");frozen=read(res/"freeze.json")
+        hashed(res/"freeze.json",run["freeze_sha256"])
+        hashed(base/"blind"/"manifest.json",run["blind_manifest_sha256"])
+        for role,digest in frozen["data_hashes"].items():hashed(base/role/"manifest.json",digest)
+        for role in ("train","selection","calibration","blind"):
+            for name,info in read(base/role/"manifest.json")["files"].items():hashed(base/role/(name+".npz"),info["sha256"])
+        for name,digest in {**run["files"],**run.get("exploratory_diagnostics",{})}.items():hashed(res/name,digest)
+        for row in rows(res/"macro_summary.csv"):hardening[(trial,float(row["noise"]))]=row
+    for item in store.research.hardening:
+        origin=hardening[(item.trial,item.noise_m)]
+        assert all(same(getattr(item,key),origin[key]) for key in ("harmonic_mae","selected_mae","fixed_coverage","adaptive_coverage","fixed_width","adaptive_width","support_rate"))
+        if item.supported_coverage is not None:assert same(item.supported_coverage,origin["supported_coverage"])
+    assert len(store.research.hardening)==len(hardening)==9
     accepted=numeric["phase4"]["accepted_engine_runs"]+numeric["phase4_fresh"]["accepted_engine_runs"]
     faults=numeric["phase4"]["faults_withheld"]+numeric["phase4_fresh"]["faults_withheld"]
     assert accepted==192 and faults==552
     a=numeric["phase4"]["case_count"]+numeric["phase4_fresh"]["case_count"]
     assert a==96
-    return {"status":"passed","profile":profile,"hashes_verified":len(checks),"optional_missing":absent,"aggregate_records_reconciled":len(store.research.aggregate),"graph_records_reconciled":len(store.research.graph),"passive_case_count":a,"solver_runs_accepted":accepted,"faults_withheld":faults,"scientific_scope":"Recorded synthetic evidence; integrity/reconciliation only, not new experiments."}
+    return {"status":"passed","profile":profile,"hashes_verified":len(checks),"optional_missing":absent,"aggregate_records_reconciled":len(store.research.aggregate),"graph_records_reconciled":len(store.research.graph),"hardening_records_reconciled":len(store.research.hardening),"passive_case_count":a,"solver_runs_accepted":accepted,"faults_withheld":faults,"scientific_scope":"Recorded synthetic evidence; integrity/reconciliation only, not new experiments."}
 
 if __name__=="__main__":
     parser=argparse.ArgumentParser();parser.add_argument("--profile",choices=["public","full"],required=True);parser.add_argument("--output",type=Path)

@@ -1,0 +1,13 @@
+{
+  "status": "passed",
+  "profile": "full",
+  "hashes_verified": 159,
+  "optional_missing": [],
+  "aggregate_records_reconciled": 12,
+  "graph_records_reconciled": 28,
+  "hardening_records_reconciled": 9,
+  "passive_case_count": 96,
+  "solver_runs_accepted": 192,
+  "faults_withheld": 552,
+  "scientific_scope": "Recorded synthetic evidence; integrity/reconciliation only, not new experiments."
+}

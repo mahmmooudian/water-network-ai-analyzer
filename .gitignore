@@ -100,3 +100,10 @@ benchmarks/phase3/followup/*.parquet
 !docs/PHASE6_THEME_TEST.json
 /browser-results/
 /dist/
+!benchmarks/hardening/*/*.json
+!benchmarks/hardening_robust/*/*.json
+!benchmarks/hardening_declared/*/*.json
+!results/hardening/*.json
+!results/hardening_robust/*.json
+!results/hardening_declared/*.json
+!docs/RC2_*.json

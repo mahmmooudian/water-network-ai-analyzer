@@ -148,12 +148,25 @@ class ModelExample(Strict):
                 raise ValueError("Invalid example interval")
         return self
 
+class HardeningMetric(Strict):
+    trial:Literal["hardening","hardening_robust","hardening_declared"]
+    noise_m:Literal[0.,.25,.75]
+    harmonic_mae:float=Field(ge=0.)
+    selected_mae:float=Field(ge=0.)
+    fixed_coverage:float=Field(ge=0.,le=1.)
+    adaptive_coverage:float=Field(ge=0.,le=1.)
+    fixed_width:float=Field(ge=0.)
+    adaptive_width:float=Field(ge=0.)
+    support_rate:float=Field(ge=0.,le=1.)
+    supported_coverage:float|None=Field(default=None,ge=0.,le=1.)
+
 class Research(Strict):
     examples:list[ModelExample]
     aggregate:list[AggregateMetric]
     graph:list[GraphMetric]
     verification:VerificationEvidence
     notes:list[str]
+    hardening:list[HardeningMetric]=Field(default_factory=list)
 
 @dataclass(frozen=True)
 class Store:

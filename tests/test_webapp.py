@@ -70,6 +70,8 @@ class WebTests(unittest.TestCase):
         self.assertEqual(v["verification"]["fresh"]["faults_withheld"],276)
         self.assertTrue(v["graph"]);self.assertTrue(v["aggregate"]);self.assertEqual(len(v["examples"]),4)
         self.assertTrue(all(x["evidence_status"]=="ESTIMATE_UNVERIFIED" for x in v["examples"]))
+        self.assertEqual(len(v["hardening"]),9)
+        self.assertEqual({x["trial"] for x in v["hardening"]},{"hardening","hardening_robust","hardening_declared"})
     def test_integrity_rejects_tampering(self):
         import shutil
         with tempfile.TemporaryDirectory() as t:

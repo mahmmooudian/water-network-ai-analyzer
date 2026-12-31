@@ -1,0 +1,47 @@
+{
+  "files": {
+    "cal01": {
+      "kind": "chords",
+      "max": 69.23021697998047,
+      "min": 43.011478424072266,
+      "n": 18,
+      "scenarios": 30,
+      "seed": 962913,
+      "sha256": "3cbee2a028eb6991fbeaca2c23510f6f715906855c1618f8dbd213b6adb6f57b",
+      "steps": 4
+    },
+    "cal02": {
+      "kind": "mesh",
+      "max": 68.6789321899414,
+      "min": 44.322120666503906,
+      "n": 26,
+      "scenarios": 30,
+      "seed": 963934,
+      "sha256": "59b1ecb5a8503ae97aef847fb747a4731127cdda82cd89bdb99b161f7f1a602c",
+      "steps": 4
+    },
+    "cal03": {
+      "kind": "chords",
+      "max": 67.58592224121094,
+      "min": 43.24201583862305,
+      "n": 34,
+      "scenarios": 30,
+      "seed": 964955,
+      "sha256": "566b1df81ff8e490dd5fd1c46fcd6a50e4c387a1146f75e47ed792145671f357",
+      "steps": 4
+    },
+    "cal04": {
+      "kind": "mesh",
+      "max": 69.22169494628906,
+      "min": 43.45866012573242,
+      "n": 46,
+      "scenarios": 30,
+      "seed": 965976,
+      "sha256": "8d05306eaf56df89db9b47a907a7e68938ae5301c2a2ae05ad96772c078e4b57",
+      "steps": 4
+    }
+  },
+  "protocol_hash": "3574b350ce622cd39e72e2d9db68edaede778a0c774b39860fc64b0ce401b3e0",
+  "role": "calibration",
+  "scope": "New entirely artificial passive toy simulations and separate abstract graph scaling study; read-only estimates; no actual infrastructure, field decisions, or control"
+}

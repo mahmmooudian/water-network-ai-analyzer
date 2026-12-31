@@ -1,0 +1,85 @@
+{
+  "calibration": {
+    "0.25": {
+      "adaptive": 1.9360137295108801,
+      "fixed": 0.32552141934773715
+    },
+    "0.5": {
+      "adaptive": 1.8973827782043413,
+      "fixed": 0.30207375207193365
+    }
+  },
+  "coef": [
+    0.023517995285247405,
+    -0.017831000244484817,
+    -0.001176327111586842,
+    0.002393565249131827,
+    0.0028821598988790944,
+    0.0004431757019907143,
+    0.003388991045669933,
+    1.8940235236416023e-06,
+    -6.511194199250153e-05,
+    -0.00515585744661432
+  ],
+  "data_hashes": {
+    "calibration": "fa8507cdbd3e7de8afa1f5c13064383fbeb7187fc090071792eaa9635b3a0f3d",
+    "selection": "0679dab08845d867c30ec42fc46701946d6ff2767e97fe41574c9d8bd25f5f87",
+    "train": "9175eb4034cfc5510a60a44f6d7da28bdd76fee4eb3c6b93026a34006110ac23"
+  },
+  "descriptor_bounds": [
+    [
+      15.2,
+      0.19444444444444442,
+      -0.00776107587096883,
+      0.9689997864512238
+    ],
+    [
+      48.8,
+      0.5277777777777778,
+      0.08657952731123078,
+      1.7936962216189976
+    ]
+  ],
+  "protocol_hash": "3574b350ce622cd39e72e2d9db68edaede778a0c774b39860fc64b0ce401b3e0",
+  "roles": {
+    "calibration": 4,
+    "selection": 4,
+    "train": 4
+  },
+  "scope": "New entirely artificial passive toy simulations and separate abstract graph scaling study; read-only estimates; no actual infrastructure, field decisions, or control",
+  "selected": "spectral-2-0.03",
+  "selection_scores": {
+    "harmonic": {
+      "macro_ratio": 1.0,
+      "worst_ratio": 1.0
+    },
+    "residual-0.25": {
+      "macro_ratio": 0.9946763695393641,
+      "worst_ratio": 1.0136003415749837
+    },
+    "residual-0.5": {
+      "macro_ratio": 0.9938124675410569,
+      "worst_ratio": 1.0301250049451878
+    },
+    "residual-1.0": {
+      "macro_ratio": 1.0026623973083901,
+      "worst_ratio": 1.0710644537135403
+    },
+    "spectral-1-0.03": {
+      "macro_ratio": 1.0945532943691234,
+      "worst_ratio": 1.211450567422979
+    },
+    "spectral-1-0.15": {
+      "macro_ratio": 1.3253701604428896,
+      "worst_ratio": 1.729243226788191
+    },
+    "spectral-2-0.03": {
+      "macro_ratio": 0.9375436728147325,
+      "worst_ratio": 0.9997526907861433
+    },
+    "spectral-2-0.15": {
+      "macro_ratio": 0.9658616580669042,
+      "worst_ratio": 1.01360717636656
+    }
+  }
+}
