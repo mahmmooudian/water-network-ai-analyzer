@@ -32,6 +32,12 @@ def make_graph(kind,n,seed):
     elif kind=="branch":
         edges={(int((i-1)//2),i) for i in range(1,n)}
         for i in range(1,n-2,5):edges.add((i,i+2))
+    elif kind=="banded":
+        for i in range(0,n-2,2):edges.add((i,i+2))
+        for i in range(1,n-5,5):edges.add((i,i+5))
+    elif kind=="hub":
+        edges={(0,i) for i in range(1,n)}
+        for i in range(1,n-1,3):edges.add((i,i+1))
     else:raise ValueError("Unknown synthetic family")
     return sorted(edges)
 

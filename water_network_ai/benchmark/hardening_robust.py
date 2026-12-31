@@ -41,7 +41,12 @@ def estimator(item,family):
 def spread(item):
     return float(np.mean(np.std(item["obs"][:,item["mask"]]+item["z"][item["mask"]],axis=1)))
 
-def cls(item,threshold):return "quiet" if spread(item)<=threshold else "dispersed"
+def cls(item,threshold,noise=0.,mode="inferred"):
+    if mode=="declared":
+        if noise not in (0.,.25,.75):raise ValueError("Unknown declared synthetic noise level")
+        return f"sigma-{noise:g}"
+    if mode!="inferred":raise ValueError("Unknown classification mode")
+    return "quiet" if spread(item)<=threshold else "dispersed"
 def names(p):return ["harmonic","head-mean","head-median"]+[f"soft-{o}-{tau}-{mu}" for o,tau,mu in p["soft_candidates"]]
 def scale(item):
     head=item["obs"][:,item["mask"]]+item["z"][item["mask"]];sd=np.std(head,axis=1,keepdims=True)
@@ -59,18 +64,18 @@ def freeze(p,base,out):
         for item in dataset(p,base,"selection",noise):
             for fam in names(p):
                 mae,_,_=metrics(item,estimator(item,fam))
-                selection.append(dict(graph=item["graph"],noise=noise,scenario=item["scenario"],fraction=item["fraction"],inferred_class=cls(item,threshold),family=fam,mae=mae))
+                selection.append(dict(graph=item["graph"],noise=noise,scenario=item["scenario"],fraction=item["fraction"],inferred_class=cls(item,threshold,noise,p.get("classification","inferred")),family=fam,mae=mae))
     frame=pd.DataFrame(selection);chosen={};scores={}
     for category,g in frame.groupby("inferred_class"):
         m=g.groupby(["graph","noise","family"]).mae.mean().unstack()
         ratios=m.div(m.harmonic.clip(lower=1e-9),axis=0)
         scores[category]={name:{"worst_ratio":float(ratios[name].max()),"macro_ratio":float(ratios[name].mean())} for name in ratios}
         chosen[category]=min(scores[category],key=lambda k:(scores[category][k]["worst_ratio"],scores[category][k]["macro_ratio"],k))
-    for category in ("quiet","dispersed"):chosen.setdefault(category,"harmonic")
+    for category in (("sigma-0","sigma-0.25","sigma-0.75") if p.get("classification")=="declared" else ("quiet","dispersed")):chosen.setdefault(category,"harmonic")
     cal=[]
     for noise in p["noise_m"]:
         for item in dataset(p,base,"calibration",noise):
-            category=cls(item,threshold);mae,maxerr,norm=metrics(item,estimator(item,chosen[category]))
+            category=cls(item,threshold,noise,p.get("classification","inferred"));mae,maxerr,norm=metrics(item,estimator(item,chosen[category]))
             cal.append(dict(graph=item["graph"],noise=noise,scenario=item["scenario"],fraction=item["fraction"],inferred_class=category,mae=mae,max_error=maxerr,normalized=norm,n=len(item["mask"]),spread=spread(item),graph_scale=item["descriptors"][-1]))
     c=pd.DataFrame(cal);quantiles={};bounds={}
     for (cat,f),group in c.groupby(["inferred_class","fraction"]):
@@ -84,7 +89,7 @@ def freeze(p,base,out):
         v=group[["n","spread","graph_scale"]].to_numpy();lo=v.min(0);hi=v.max(0);pad=.1*np.maximum(hi-lo,1e-8)
         bounds[key]=[(lo-pad).tolist(),(hi+pad).tolist()]
     out.mkdir(parents=True,exist_ok=True);frame.to_csv(out/"selection.csv",index=False);c.to_csv(out/"calibration.csv",index=False)
-    f={"protocol_hash":canonical_hash(p),"data_hashes":{r:sha256_file(base/r/"manifest.json") for r in ("train","selection","calibration")},"threshold":threshold,"selected":chosen,"selection_scores":scores,"calibration":quantiles,"bounds":bounds,"scope":p["scope"]}
+    f={"protocol_hash":canonical_hash(p),"data_hashes":{r:sha256_file(base/r/"manifest.json") for r in ("train","selection","calibration")},"threshold":threshold,"classification":p.get("classification","inferred"),"selected":chosen,"selection_scores":scores,"calibration":quantiles,"bounds":bounds,"scope":p["scope"]}
     write_json(out/"freeze.json",f);print("FROZEN",chosen,threshold,quantiles,flush=True)
 
 def evaluate(p,base,out):
@@ -93,7 +98,7 @@ def evaluate(p,base,out):
     records=[]
     for noise in p["noise_m"]:
         for item in dataset(p,base,"blind",noise):
-            category=cls(item,f["threshold"]);family=f["selected"][category];key=f"{category}|{item['fraction']}"
+            category=cls(item,f["threshold"],noise,p.get("classification","inferred"));family=f["selected"][category];key=f"{category}|{item['fraction']}"
             mae,err,norm=metrics(item,estimator(item,family));base_mae,_,_=metrics(item,item["harm"])
             q=f["calibration"].get(key);support=False
             if q and key in f["bounds"]:
